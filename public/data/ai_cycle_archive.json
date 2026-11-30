@@ -2554,6 +2554,189 @@
       "editorial_policy": "grounded-editorial-v1",
       "editorial_removed_clauses": 0,
       "reviewed_at": "2026-11-28T14:43:11.349345+00:00"
+    },
+    {
+      "status": "completed",
+      "model": "qwen3.6:35b-a3b",
+      "route": "qwen3.6:35b-a3b",
+      "prompt_version": "dlt-ai-cycle-v6",
+      "generated_at": "2026-11-30T14:06:34.000981+00:00",
+      "input_hash": "c0e69983b109320ecdeb1df66082044535457af575f8cd81d61513d3fb4e441b",
+      "sections": {
+        "overview": {
+          "text": "本方案基于算法冻结的候选池进行评审，核心在于解释评分模型对结构特征的取舍逻辑。单注前区奇偶比3:2与和值93的组合，在候选对比中得分最高，体现了策略基础与结构贴合度的加权偏好，而非对特定号码概率的提升。候选排名显示该组合在综合评估中优于其他备选，但分数本身不代表中奖概率。复式方案通过扩展前区至8码、后区至4码，以1008元追加成本换取336注覆盖，其取舍在于用预算增加换取结构多样性，而非提高单注命中率。历史频率与遗漏值仅作为输入指标参与评分计算，不暗示回补或趋势延续，实际开奖结果独立于历史数据分布。",
+          "evidence_ids": [
+            "single_selection",
+            "candidate_comparison",
+            "compound_budget",
+            "history_window",
+            "single_structure",
+            "compound_structure"
+          ]
+        },
+        "single_reason": {
+          "text": "本方案评审聚焦于评分模型的结构贴合度与历史表现权重的取舍。正式单注前区奇偶比3:2及和值93，在候选比较中虽非极值，但通过single_selection可知其综合分46.14位列第一，主要得益于结构贴合50.0的高分项，表明算法优先保障形态与历史分布的兼容性而非追求极端偏差。前区号码如single_front_12和single_front_24遗漏值仅为1期，显示策略倾向于保留近期活跃号以维持评分稳定性，这与候选中部分高遗漏号码形成对比，体现了在有限预算下对高频信号的路径依赖。后区选取single_back_4与single_back_8分别对应高频与中等遗漏，虽未覆盖极端冷号，但符合单注策略对确定性信号的集中投入，牺牲了复式覆盖的广度以换取单注评分的集中度。",
+          "evidence_ids": [
+            "single_selection",
+            "single_structure",
+            "single_front_12",
+            "single_front_24",
+            "single_identity"
+          ]
+        },
+        "compound_reason": {
+          "text": "本方案采用8+4复式结构，核心取舍在于以成本换取覆盖度。前区选取融合了高频活跃号与适度遗漏号，如引用指标显示部分号码近期出现频次较高，而另一些则处于特定遗漏区间，这种组合旨在平衡短期热度与中期回补的可能性，而非依赖单一趋势。后区配置同样兼顾了不同遗漏阶段的号码，试图通过扩大样本空间来应对随机性。然而，展开336注带来的1008元追加成本显著增加了资金压力，这要求在评审时必须权衡投入产出比。结构上奇偶各半且跨度固定，体现了对分布均匀性的追求，但这也限制了在极端偏态开奖时的适应性。评分模型虽赋予该组合较高排名，但这仅反映历史统计特征的重合度，不能转化为中奖概率的提升。",
+          "evidence_ids": [
+            "compound_budget",
+            "compound_structure",
+            "compound_front_10",
+            "compound_back_9",
+            "compound_identity"
+          ]
+        },
+        "risk": {
+          "text": "本方案的核心风险在于评分模型对结构贴合度的过度依赖。单注前区奇偶比3:2及和值93被赋予较高权重（evidence_ids: single_structure, single_selection），这导致算法倾向于选择形态均衡的号码，而忽略了极端离散分布的可能性。若实际开奖呈现两端发散或极度集中，该结构优势将转化为劣势，评分排名虽高但实际命中率可能偏低。此外，复式方案通过扩大前区覆盖至8码、后区至4码来增加容错率（evidence_ids: compound_budget, compound_structure），但这直接导致投注成本显著上升。在独立随机事件中，历史高频号的出现频率并不预示未来中奖概率，当前遗漏值差异巨大表明冷热搭配缺乏必然的回补逻辑，仅能作为统计样本的孤立性参考，无法提供稳定性保障。",
+          "evidence_ids": [
+            "single_structure",
+            "single_selection",
+            "compound_budget",
+            "compound_structure",
+            "uncertainty",
+            "history_window"
+          ]
+        },
+        "next_focus": {
+          "text": "结合上期复盘对结构离散度的检验，本期需关注前区跨度与和值在极端形态下的评分模型适应性。单注结构呈现中低位密集分布，若实际开奖向两端发散，现有算法的结构贴合度将面临挑战，这揭示了其在捕捉非连续形态时的局限性。后区选取涵盖高频号但遗漏值差异巨大，表明冷热搭配在独立随机事件中缺乏必然的回补逻辑，应关注其作为随机样本的孤立性而非连续性。",
+          "evidence_ids": [
+            "single_structure",
+            "compound_structure",
+            "previous_review",
+            "history_window",
+            "single_identity",
+            "compound_identity"
+          ]
+        }
+      },
+      "model_evidence_ids": {
+        "overview": [
+          "single_selection",
+          "candidate_comparison",
+          "compound_budget",
+          "history_window"
+        ],
+        "single_reason": [
+          "single_selection",
+          "single_structure",
+          "single_front_12",
+          "single_front_24"
+        ],
+        "compound_reason": [
+          "compound_budget",
+          "compound_structure",
+          "compound_front_10",
+          "compound_back_9"
+        ],
+        "risk": [
+          "single_structure",
+          "single_selection",
+          "compound_budget",
+          "compound_structure"
+        ],
+        "next_focus": [
+          "single_structure",
+          "compound_structure",
+          "previous_review"
+        ]
+      },
+      "evidence_policy": "model-plus-canonical-v1",
+      "kind": "analysis",
+      "issue": "26138",
+      "identity": {
+        "target_issue": "26138",
+        "single": {
+          "front": [
+            5,
+            12,
+            19,
+            24,
+            33
+          ],
+          "back": [
+            4,
+            8
+          ]
+        },
+        "compound": {
+          "format": "8+4",
+          "front": [
+            5,
+            10,
+            12,
+            14,
+            17,
+            19,
+            24,
+            33
+          ],
+          "back": [
+            1,
+            4,
+            8,
+            9
+          ]
+        }
+      },
+      "history_cutoff": "26137",
+      "evidence": {
+        "history_window": "样本50期，截止26137期，目标26138期。",
+        "selection_role": "号码由现有算法构造并已冻结；本次AI负责综合分析、候选评审和解释，不重新选号，不把候选的随机构造冒称为AI选号。",
+        "uncertainty": "每期开奖相互独立；历史频率和评分不是中奖概率；不保证任何组合中奖。",
+        "single_identity": "已冻结正式单注：前区[5, 12, 19, 24, 33]，后区[4, 8]。",
+        "compound_identity": "已冻结复式：前区[5, 10, 12, 14, 17, 19, 24, 33]，后区[1, 4, 8, 9]。",
+        "single_front_5": "前区 05：近50期出现6次，当前遗漏10期。",
+        "single_front_12": "前区 12：近50期出现11次，当前遗漏1期。",
+        "single_front_19": "前区 19：近50期出现7次，当前遗漏6期。",
+        "single_front_24": "前区 24：近50期出现9次，当前遗漏1期。",
+        "single_front_33": "前区 33：近50期出现8次，当前遗漏2期。",
+        "single_back_4": "后区 04：近50期出现11次，当前遗漏2期。",
+        "single_back_8": "后区 08：近50期出现7次，当前遗漏1期。",
+        "single_structure": "前区奇数3个、偶数2个，和值93，跨度28。",
+        "compound_front_5": "前区 05：近50期出现6次，当前遗漏10期。",
+        "compound_front_10": "前区 10：近50期出现11次，当前遗漏0期。",
+        "compound_front_12": "前区 12：近50期出现11次，当前遗漏1期。",
+        "compound_front_14": "前区 14：近50期出现12次，当前遗漏8期。",
+        "compound_front_17": "前区 17：近50期出现11次，当前遗漏0期。",
+        "compound_front_19": "前区 19：近50期出现7次，当前遗漏6期。",
+        "compound_front_24": "前区 24：近50期出现9次，当前遗漏1期。",
+        "compound_front_33": "前区 33：近50期出现8次，当前遗漏2期。",
+        "compound_back_1": "后区 01：近50期出现10次，当前遗漏1期。",
+        "compound_back_4": "后区 04：近50期出现11次，当前遗漏2期。",
+        "compound_back_8": "后区 08：近50期出现7次，当前遗漏1期。",
+        "compound_back_9": "后区 09：近50期出现16次，当前遗漏3期。",
+        "compound_structure": "前区奇数4个、偶数4个，和值134，跨度28。",
+        "single_selection": "正式单注综合分46.14，候选排名1；策略基础60.0、历史表现50.0、近期表现14.29、结构贴合50.0。分数不是概率。",
+        "candidate_comparison": "候选1：前区[7, 12, 18, 20, 29]、后区[8, 12]，综合分41.65，排名5；候选2：前区[3, 5, 10, 20, 24]、后区[1, 3]，综合分39.6，排名6；候选3：前区[2, 11, 14, 20, 28]、后区[5, 9]，综合分41.72，排名4；候选4：前区[14, 13, 3, 22, 21]、后区[7, 12]，综合分43.02，排名3；候选5：前区[4, 11, 19, 26, 33]、后区[5, 8]，综合分46.14，排名1；候选6：前区[5, 12, 19, 24, 33]、后区[4, 8]，综合分46.14，排名1",
+        "compound_budget": "复式8+4，展开336注，基本投注672元，全部追加合计1008元。",
+        "previous_review": "上期AI复盘26136的关注点：针对第26136期，需重点审视前区跨度与和值的离散度对评分模型的检验作用。当前单注结构呈现中低位密集分布特征，若实际开奖向两端发散，现有评分模型的结构贴合度将面临挑战，这揭示了算法在捕捉极端形态时的局限性。后区选取虽涵盖高频号，但遗漏值差异巨大，表明冷热搭配在独立随机事件中缺乏必然的回补逻辑，应关注其作为随机样本的孤立性而非连续性。这只是分析参考，不是已实施的权重变更。"
+      },
+      "previous_review": {
+        "issue": "26136",
+        "record_hash": "969b681e6c23cb963e6acc23abd10dbe787abae88fd8eaf375335f733d65ad25",
+        "next_focus": {
+          "text": "针对第26136期，需重点审视前区跨度与和值的离散度对评分模型的检验作用。当前单注结构呈现中低位密集分布特征，若实际开奖向两端发散，现有评分模型的结构贴合度将面临挑战，这揭示了算法在捕捉极端形态时的局限性。后区选取虽涵盖高频号，但遗漏值差异巨大，表明冷热搭配在独立随机事件中缺乏必然的回补逻辑，应关注其作为随机样本的孤立性而非连续性。",
+          "evidence_ids": [
+            "structure_comparison",
+            "prior_analysis",
+            "draw"
+          ]
+        }
+      },
+      "created_before_draw": true,
+      "historical_data_hash": "a51fe557d15a1780f20139bece49c35a035bb2cd849e9f9d5a9d8e2a5f2a0560",
+      "raw_source_hash": "d6054a16bfc15f4cec59016be58b4e9daade60b3b8f10531ce32e74411945fa3",
+      "editorial_policy": "grounded-editorial-v1",
+      "editorial_removed_clauses": 0,
+      "reviewed_at": "2026-11-30T14:06:34.002237+00:00"
     }
   ],
   "reviews": [
@@ -10195,6 +10378,185 @@
       },
       "created_before_draw": true,
       "historical_data_hash": "3fd2ed48bc2e2cb7781b7d7e3c3d5bcd220d41dd695cf216fa0c4a10ac49b503"
+    },
+    "d6054a16bfc15f4cec59016be58b4e9daade60b3b8f10531ce32e74411945fa3": {
+      "status": "completed",
+      "model": "qwen3.6:35b-a3b",
+      "route": "qwen3.6:35b-a3b",
+      "prompt_version": "dlt-ai-cycle-v6",
+      "generated_at": "2026-11-30T14:06:34.000981+00:00",
+      "input_hash": "c0e69983b109320ecdeb1df66082044535457af575f8cd81d61513d3fb4e441b",
+      "sections": {
+        "overview": {
+          "text": "本方案基于算法冻结的候选池进行评审，核心在于解释评分模型对结构特征的取舍逻辑。单注前区奇偶比3:2与和值93的组合，在候选对比中得分最高，体现了策略基础与结构贴合度的加权偏好，而非对特定号码概率的提升。候选排名显示该组合在综合评估中优于其他备选，但分数本身不代表中奖概率。复式方案通过扩展前区至8码、后区至4码，以1008元追加成本换取336注覆盖，其取舍在于用预算增加换取结构多样性，而非提高单注命中率。历史频率与遗漏值仅作为输入指标参与评分计算，不暗示回补或趋势延续，实际开奖结果独立于历史数据分布。",
+          "evidence_ids": [
+            "single_selection",
+            "candidate_comparison",
+            "compound_budget",
+            "history_window",
+            "single_structure",
+            "compound_structure"
+          ]
+        },
+        "single_reason": {
+          "text": "本方案评审聚焦于评分模型的结构贴合度与历史表现权重的取舍。正式单注前区奇偶比3:2及和值93，在候选比较中虽非极值，但通过single_selection可知其综合分46.14位列第一，主要得益于结构贴合50.0的高分项，表明算法优先保障形态与历史分布的兼容性而非追求极端偏差。前区号码如single_front_12和single_front_24遗漏值仅为1期，显示策略倾向于保留近期活跃号以维持评分稳定性，这与候选中部分高遗漏号码形成对比，体现了在有限预算下对高频信号的路径依赖。后区选取single_back_4与single_back_8分别对应高频与中等遗漏，虽未覆盖极端冷号，但符合单注策略对确定性信号的集中投入，牺牲了复式覆盖的广度以换取单注评分的集中度。",
+          "evidence_ids": [
+            "single_selection",
+            "single_structure",
+            "single_front_12",
+            "single_front_24",
+            "single_identity"
+          ]
+        },
+        "compound_reason": {
+          "text": "本方案采用8+4复式结构，核心取舍在于以成本换取覆盖度。前区选取融合了高频活跃号与适度遗漏号，如引用指标显示部分号码近期出现频次较高，而另一些则处于特定遗漏区间，这种组合旨在平衡短期热度与中期回补的可能性，而非依赖单一趋势。后区配置同样兼顾了不同遗漏阶段的号码，试图通过扩大样本空间来应对随机性。然而，展开336注带来的1008元追加成本显著增加了资金压力，这要求在评审时必须权衡投入产出比。结构上奇偶各半且跨度固定，体现了对分布均匀性的追求，但这也限制了在极端偏态开奖时的适应性。评分模型虽赋予该组合较高排名，但这仅反映历史统计特征的重合度，不能转化为中奖概率的提升。",
+          "evidence_ids": [
+            "compound_budget",
+            "compound_structure",
+            "compound_front_10",
+            "compound_back_9",
+            "compound_identity"
+          ]
+        },
+        "risk": {
+          "text": "本方案的核心风险在于评分模型对结构贴合度的过度依赖。单注前区奇偶比3:2及和值93被赋予较高权重（evidence_ids: single_structure, single_selection），这导致算法倾向于选择形态均衡的号码，而忽略了极端离散分布的可能性。若实际开奖呈现两端发散或极度集中，该结构优势将转化为劣势，评分排名虽高但实际命中率可能偏低。此外，复式方案通过扩大前区覆盖至8码、后区至4码来增加容错率（evidence_ids: compound_budget, compound_structure），但这直接导致投注成本显著上升。在独立随机事件中，历史高频号的出现频率并不预示未来中奖概率，当前遗漏值差异巨大表明冷热搭配缺乏必然的回补逻辑，仅能作为统计样本的孤立性参考，无法提供稳定性保障。",
+          "evidence_ids": [
+            "single_structure",
+            "single_selection",
+            "compound_budget",
+            "compound_structure",
+            "uncertainty",
+            "history_window"
+          ]
+        },
+        "next_focus": {
+          "text": "结合上期复盘对结构离散度的检验，本期需关注前区跨度与和值在极端形态下的评分模型适应性。单注结构呈现中低位密集分布，若实际开奖向两端发散，现有算法的结构贴合度将面临挑战，这揭示了其在捕捉非连续形态时的局限性。后区选取涵盖高频号但遗漏值差异巨大，表明冷热搭配在独立随机事件中缺乏必然的回补逻辑，应关注其作为随机样本的孤立性而非连续性。",
+          "evidence_ids": [
+            "single_structure",
+            "compound_structure",
+            "previous_review",
+            "history_window",
+            "single_identity",
+            "compound_identity"
+          ]
+        }
+      },
+      "model_evidence_ids": {
+        "overview": [
+          "single_selection",
+          "candidate_comparison",
+          "compound_budget",
+          "history_window"
+        ],
+        "single_reason": [
+          "single_selection",
+          "single_structure",
+          "single_front_12",
+          "single_front_24"
+        ],
+        "compound_reason": [
+          "compound_budget",
+          "compound_structure",
+          "compound_front_10",
+          "compound_back_9"
+        ],
+        "risk": [
+          "single_structure",
+          "single_selection",
+          "compound_budget",
+          "compound_structure"
+        ],
+        "next_focus": [
+          "single_structure",
+          "compound_structure",
+          "previous_review"
+        ]
+      },
+      "evidence_policy": "model-plus-canonical-v1",
+      "kind": "analysis",
+      "issue": "26138",
+      "identity": {
+        "target_issue": "26138",
+        "single": {
+          "front": [
+            5,
+            12,
+            19,
+            24,
+            33
+          ],
+          "back": [
+            4,
+            8
+          ]
+        },
+        "compound": {
+          "format": "8+4",
+          "front": [
+            5,
+            10,
+            12,
+            14,
+            17,
+            19,
+            24,
+            33
+          ],
+          "back": [
+            1,
+            4,
+            8,
+            9
+          ]
+        }
+      },
+      "history_cutoff": "26137",
+      "evidence": {
+        "history_window": "样本50期，截止26137期，目标26138期。",
+        "selection_role": "号码由现有算法构造并已冻结；本次AI负责综合分析、候选评审和解释，不重新选号，不把候选的随机构造冒称为AI选号。",
+        "uncertainty": "每期开奖相互独立；历史频率和评分不是中奖概率；不保证任何组合中奖。",
+        "single_identity": "已冻结正式单注：前区[5, 12, 19, 24, 33]，后区[4, 8]。",
+        "compound_identity": "已冻结复式：前区[5, 10, 12, 14, 17, 19, 24, 33]，后区[1, 4, 8, 9]。",
+        "single_front_5": "前区 05：近50期出现6次，当前遗漏10期。",
+        "single_front_12": "前区 12：近50期出现11次，当前遗漏1期。",
+        "single_front_19": "前区 19：近50期出现7次，当前遗漏6期。",
+        "single_front_24": "前区 24：近50期出现9次，当前遗漏1期。",
+        "single_front_33": "前区 33：近50期出现8次，当前遗漏2期。",
+        "single_back_4": "后区 04：近50期出现11次，当前遗漏2期。",
+        "single_back_8": "后区 08：近50期出现7次，当前遗漏1期。",
+        "single_structure": "前区奇数3个、偶数2个，和值93，跨度28。",
+        "compound_front_5": "前区 05：近50期出现6次，当前遗漏10期。",
+        "compound_front_10": "前区 10：近50期出现11次，当前遗漏0期。",
+        "compound_front_12": "前区 12：近50期出现11次，当前遗漏1期。",
+        "compound_front_14": "前区 14：近50期出现12次，当前遗漏8期。",
+        "compound_front_17": "前区 17：近50期出现11次，当前遗漏0期。",
+        "compound_front_19": "前区 19：近50期出现7次，当前遗漏6期。",
+        "compound_front_24": "前区 24：近50期出现9次，当前遗漏1期。",
+        "compound_front_33": "前区 33：近50期出现8次，当前遗漏2期。",
+        "compound_back_1": "后区 01：近50期出现10次，当前遗漏1期。",
+        "compound_back_4": "后区 04：近50期出现11次，当前遗漏2期。",
+        "compound_back_8": "后区 08：近50期出现7次，当前遗漏1期。",
+        "compound_back_9": "后区 09：近50期出现16次，当前遗漏3期。",
+        "compound_structure": "前区奇数4个、偶数4个，和值134，跨度28。",
+        "single_selection": "正式单注综合分46.14，候选排名1；策略基础60.0、历史表现50.0、近期表现14.29、结构贴合50.0。分数不是概率。",
+        "candidate_comparison": "候选1：前区[7, 12, 18, 20, 29]、后区[8, 12]，综合分41.65，排名5；候选2：前区[3, 5, 10, 20, 24]、后区[1, 3]，综合分39.6，排名6；候选3：前区[2, 11, 14, 20, 28]、后区[5, 9]，综合分41.72，排名4；候选4：前区[14, 13, 3, 22, 21]、后区[7, 12]，综合分43.02，排名3；候选5：前区[4, 11, 19, 26, 33]、后区[5, 8]，综合分46.14，排名1；候选6：前区[5, 12, 19, 24, 33]、后区[4, 8]，综合分46.14，排名1",
+        "compound_budget": "复式8+4，展开336注，基本投注672元，全部追加合计1008元。",
+        "previous_review": "上期AI复盘26136的关注点：针对第26136期，需重点审视前区跨度与和值的离散度对评分模型的检验作用。当前单注结构呈现中低位密集分布特征，若实际开奖向两端发散，现有评分模型的结构贴合度将面临挑战，这揭示了算法在捕捉极端形态时的局限性。后区选取虽涵盖高频号，但遗漏值差异巨大，表明冷热搭配在独立随机事件中缺乏必然的回补逻辑，应关注其作为随机样本的孤立性而非连续性。。这只是分析参考，不是已实施的权重变更。"
+      },
+      "previous_review": {
+        "issue": "26136",
+        "record_hash": "969b681e6c23cb963e6acc23abd10dbe787abae88fd8eaf375335f733d65ad25",
+        "next_focus": {
+          "text": "针对第26136期，需重点审视前区跨度与和值的离散度对评分模型的检验作用。当前单注结构呈现中低位密集分布特征，若实际开奖向两端发散，现有评分模型的结构贴合度将面临挑战，这揭示了算法在捕捉极端形态时的局限性。后区选取虽涵盖高频号，但遗漏值差异巨大，表明冷热搭配在独立随机事件中缺乏必然的回补逻辑，应关注其作为随机样本的孤立性而非连续性。",
+          "evidence_ids": [
+            "structure_comparison",
+            "prior_analysis",
+            "draw"
+          ]
+        }
+      },
+      "created_before_draw": true,
+      "historical_data_hash": "a51fe557d15a1780f20139bece49c35a035bb2cd849e9f9d5a9d8e2a5f2a0560"
     }
   }
 }

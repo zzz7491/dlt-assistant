@@ -3548,5 +3548,122 @@
       5,
       8
     ]
+  },
+  {
+    "date": "2026-11-30",
+    "target_issue": "26138",
+    "strategy": "A-均衡统计型",
+    "idx": 0,
+    "front": [
+      7,
+      12,
+      18,
+      20,
+      29
+    ],
+    "back": [
+      8,
+      12
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "target_issue": "26138",
+    "strategy": "B-冷热组合型",
+    "idx": 0,
+    "front": [
+      3,
+      5,
+      10,
+      20,
+      24
+    ],
+    "back": [
+      1,
+      3
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "target_issue": "26138",
+    "strategy": "C-AI智能型",
+    "idx": 0,
+    "front": [
+      2,
+      11,
+      14,
+      20,
+      28
+    ],
+    "back": [
+      5,
+      9
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "target_issue": "26138",
+    "strategy": "D-综合评分型",
+    "idx": 0,
+    "front": [
+      14,
+      13,
+      3,
+      22,
+      21
+    ],
+    "back": [
+      7,
+      12
+    ],
+    "model_version": "C-2-D-v1",
+    "score_total": 41.71,
+    "basis": {
+      "heat": 17.43,
+      "missing": 80.0,
+      "trend": 48.66,
+      "inherit": 0.0,
+      "structure": {
+        "inherit_match": 56.16,
+        "odd_even_match": 35.8,
+        "big_small_match": 0.0,
+        "zone_match": 20.23,
+        "sum_span_match": 100.0
+      }
+    }
+  },
+  {
+    "date": "2026-11-30",
+    "target_issue": "26138",
+    "strategy": "E-走势AI型",
+    "idx": 0,
+    "front": [
+      4,
+      11,
+      19,
+      26,
+      33
+    ],
+    "back": [
+      5,
+      8
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "target_issue": "26138",
+    "strategy": "F-综合AI型",
+    "idx": 0,
+    "front": [
+      5,
+      12,
+      19,
+      24,
+      33
+    ],
+    "back": [
+      4,
+      8
+    ]
   }
 ]
