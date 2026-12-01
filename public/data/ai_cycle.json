@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "game_id": "dlt",
-  "updated_at": "2026-12-01T13:55:31.953631+00:00",
+  "updated_at": "2026-12-01T18:25:56.640683+00:00",
   "analysis": {
     "status": "completed",
     "model": "qwen3.6:35b-a3b",
@@ -367,7 +367,7 @@
       },
       "reflection": {
         "empty_content": 12,
-        "json_parse": 3
+        "json_parse": 4
       },
       "analysis": {
         "unverified_numeric": 14,
@@ -377,26 +377,19 @@
       }
     },
     "last_failure": {
-      "at": "2026-12-01T14:04:06.290132+00:00",
+      "at": "2026-12-01T18:28:01.187750+00:00",
       "kind": "reflection",
       "section": "-",
-      "category": "empty_content",
-      "reason": "empty_content"
+      "category": "json_parse",
+      "reason": "json_or_schema_error"
     },
     "run_failures": [
       {
-        "at": "2026-12-01T14:01:27.364185+00:00",
+        "at": "2026-12-01T18:28:01.187750+00:00",
         "kind": "reflection",
         "section": "-",
         "category": "json_parse",
         "reason": "json_or_schema_error"
-      },
-      {
-        "at": "2026-12-01T14:04:06.290132+00:00",
-        "kind": "reflection",
-        "section": "-",
-        "category": "empty_content",
-        "reason": "empty_content"
       }
     ]
   }
