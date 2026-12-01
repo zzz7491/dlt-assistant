@@ -5200,6 +5200,177 @@
           "on_issue": "26133"
         }
       }
+    },
+    {
+      "status": "completed",
+      "model": "qwen3.6:35b-a3b",
+      "route": "qwen3.6:35b-a3b",
+      "prompt_version": "dlt-ai-cycle-v6",
+      "generated_at": "2026-12-01T04:24:47.874086+00:00",
+      "input_hash": "159cdc7d3b0b28f9f6bf9a6e73604a0078030a227cb570a6f453d83fd71e000a",
+      "sections": {
+        "summary": {
+          "text": "本期单注与复式均未中奖，核心在于评分模型对结构特征的过度拟合。前区跨度31与和值103的组合在single_structure指标中因贴合历史常态分布获高分，但实际开奖前区和值60偏离极大（偏差43），暴露了算法在捕捉极端离散形态时的局限性。后区选取5与8分别对应长遗漏与即时开出状态，这种冷热极端的搭配在compound_budget的复式覆盖中被放大，旨在通过增加样本量对冲单一结构失效风险。然而，结构贴合度不等于号码命中，当实际开奖呈现非典型分布时，现有评分体系的有效性面临挑战，需关注算法对非连续分布的捕捉能力不足。",
+          "evidence_ids": [
+            "single_frozen",
+            "structure_comparison",
+            "prior_analysis",
+            "compound_outcome"
+          ]
+        },
+        "reason_check": {
+          "text": "本次核验对照prior_analysis中关于结构离散度与评分权重的论述。证据single_selection显示综合分45.29，其高权重源于对前区跨度31及和值103的特定形态偏好，这体现了算法在候选比较中优先考量号码分布的离散度而非热度累积的取舍逻辑。然而，结构_comparison指出推荐前区和值103与实际60存在绝对偏差43，证明评分模型对结构贴合度的依赖在面对极端集中或分散形态时存在局限。prior_analysis提及后区选取5与8对应长遗漏与即时开出状态，这种冷热极端的搭配在独立随机事件中缺乏必然联系，仅反映历史样本中的相对合理性。single_reason强调策略基础60.0的高权重支撑了评分排名，但这并非中奖概率保证，而是对长期统计规律的依赖高于短期波动。综上，评分高低仅体现结构特征在算法中的优先级，而非实际命中能力，需警惕模型对非典型分布捕捉能力的不足。",
+          "evidence_ids": [
+            "single_frozen",
+            "structure_comparison",
+            "prior_analysis",
+            "single_outcome"
+          ]
+        },
+        "limitations": {
+          "text": "本期单注前区跨度31与和值103的组合，在single_structure指标中体现为对中段区域集中覆盖的偏好，该结构因贴合历史常态分布获得高分，但限制了应对极端离散形态的能力。后区选取5与8分别对应long_omission与zero_omission状态，这种冷热极端的搭配旨在通过高遗漏号的潜在回补预期平衡高频号稳定性，尽管在独立随机事件中二者并无必然联系。综合分45.29使其在候选列表中排名靠前，主要得益于strategy_base的高权重支撑，反映了算法对长期统计规律的依赖高于短期波动。然而，该评分并非中奖概率的保证，其局限性在于无法预测独立事件的具体走向，仅能反映号码组合在历史样本中的相对合理性，需警惕将结构贴合度误读为预测优势。",
+          "evidence_ids": [
+            "single_frozen",
+            "prior_analysis",
+            "structure_comparison"
+          ]
+        },
+        "next_focus": {
+          "text": "结合上期复盘对结构离散度的检验，本期需关注前区跨度与和值在极端形态下的评分模型适应性。单注前区跨度31、和值103呈现中低位密集特征，若实际开奖向两端发散，现有结构贴合度指标将面临挑战，这揭示了算法在捕捉非连续分布时的局限性。后区选取涵盖高频号但遗漏差异巨大，表明冷热搭配在独立随机事件中缺乏必然回补逻辑，应将其视为孤立样本而非连续性信号。",
+          "evidence_ids": [
+            "structure_comparison",
+            "prior_analysis",
+            "draw"
+          ]
+        }
+      },
+      "model_evidence_ids": {
+        "summary": [
+          "single_frozen",
+          "structure_comparison",
+          "prior_analysis",
+          "compound_outcome"
+        ],
+        "reason_check": [
+          "single_frozen",
+          "structure_comparison",
+          "prior_analysis",
+          "single_outcome"
+        ],
+        "limitations": [
+          "single_frozen",
+          "prior_analysis",
+          "structure_comparison"
+        ],
+        "next_focus": [
+          "structure_comparison",
+          "prior_analysis"
+        ]
+      },
+      "evidence_policy": "model-plus-canonical-v1",
+      "kind": "review",
+      "issue": "26137",
+      "identity": {
+        "issue": "26137",
+        "single": {
+          "front": [
+            3,
+            13,
+            24,
+            29,
+            34
+          ],
+          "back": [
+            5,
+            8
+          ]
+        },
+        "actual": {
+          "front": [
+            1,
+            6,
+            10,
+            17,
+            26
+          ],
+          "back": [
+            2,
+            5
+          ]
+        },
+        "snapshot_hash": "51da5f75c57d3589a7f43a4a395dddb6196dd1585a60f7c26dd108a112f7e590",
+        "compound": {
+          "format": "8+4",
+          "front": [
+            3,
+            10,
+            12,
+            13,
+            14,
+            24,
+            29,
+            34
+          ],
+          "back": [
+            4,
+            5,
+            8,
+            9
+          ]
+        }
+      },
+      "evidence": {
+        "single_outcome": "展开1注，命中分布（前区+后区）：0+1命中1注；奖级：未中奖；基本成本2元，税前基本奖金0元。是假设投注结算，不是客户真实收益。",
+        "draw": "实际开奖前区[1, 6, 10, 17, 26]，后区[2, 5]；期号26137，日期2026-11-30。",
+        "single_frozen": "当期冻结单注前区[3, 13, 24, 29, 34]，后区[5, 8]；当时评分45.29；当期冻结记录完整性已校验。",
+        "uncertainty": "本次结果不能证明预测能力或策略优势；不能把命中等级当作中奖奖级；成本与回报均为按公告结算的假设投注，不是客户真实投注。",
+        "original_statistical_basis": "本期推荐理由暂未生成（缺少可追溯的统计依据）。",
+        "structure_comparison": "推荐前区和值103、实际和值60，绝对偏差43；推荐前区奇数3个，实际前区奇数2个。结构贴合不等于号码命中。",
+        "compound_outcome": "展开336注，命中分布（前区+后区）：0+0命中63注、0+1命中63注、1+0命中105注、1+1命中105注；奖级：未中奖；基本成本672元，税前基本奖金0元。是假设投注结算，不是客户真实收益。",
+        "prior_analysis": "overview：本方案基于算法冻结的候选池进行评审，核心在于解释评分模型对结构特征的取舍逻辑。正式单注前区跨度31与和值103的组合，在single_structure指标中体现为奇偶比3:2的特定形态，该结构在single_selection的综合分45.29中占据重要权重，表明算法优先考量了号码分布的离散度而非单纯的热度累积。对比candidate_comparison中的其他高排名候选，如候选4综合分43.89，其差异主要源于对前区奇偶平衡度的不同处理，本方案选择了更偏向中高位分散的结构以应对可能的跨度波动。后区选取5和8，分别对应single_back_5的长遗漏与single_back_8的即时开出状态，这种冷热极端的搭配在compound_budget的复式覆盖中被进一步放大，体现了通过增加样本量来对冲单一结构失效风险的策略。然而，这种对特定结构贴合度的依赖，也意味着若实际开奖呈现极端集中或分散形态，现有评分体系的结构评价将面临挑战，需关注算法在捕捉非典型分布时的局限性。；single_reason：本方案评审聚焦于结构贴合度与历史表现的权衡。前区跨度31与和值103体现了对中段区域的集中覆盖，这种结构在评分模型中因贴合历史常态分布而获得高分，但同时也限制了应对极端离散形态的能力。后区选取5与8的组合，分别对应长遗漏与零遗漏状态，这种冷热极端的搭配旨在通过高遗漏号的潜在回补预期来平衡高频号的稳定性，尽管在独立随机事件中二者并无必然联系。综合分45.29使其在候选列表中排名靠前，主要得益于策略基础60.0的高权重支撑，这反映了算法对长期统计规律的依赖高于短期波动。然而，该评分并非中奖概率的保证，其局限性在于无法预测独立事件的具体走向，仅能反映号码组合在历史样本中的相对合理性。；compound_reason：本方案采用8+4复式结构，核心取舍在于通过扩大前区覆盖范围以应对评分模型对结构贴合度的刚性要求。证据single_selection显示正式单注综合分最高，但其结构特征在候选比较中并非唯一最优，因此利用evidence_ids中的compound_budget所指的336注展开，旨在平衡策略基础与历史表现的权重冲突。引用evidence_ids中的compound_structure可知，前区奇偶比5:2及和值139的设计，意在修正单注可能存在的分布偏差，但这也导致了投注成本的显著上升。通过对比evidence_ids中的candidate_comparison，可见该复式覆盖了多个高评分候选的交集区域，这种冗余设计牺牲了资金效率，换取了对结构离散度的容错空间，体现了在固定算法约束下，以预算换取确定性的典型取舍逻辑。；risk：本方案的核心风险在于结构离散度与评分模型的潜在冲突。前区跨度31与和值103构成的形态，在候选比较中虽获高分，但若实际开奖向两端发散，将暴露算法捕捉极端形态的局限性（evidence_ids: [structure_comparison]）。后区选取涵盖高频号，但遗漏值差异巨大，表明冷热搭配在独立随机事件中缺乏必然的回补逻辑，应关注其作为随机样本的孤立性而非连续性（evidence_ids: [prior_analysis]）。这种取舍揭示了评分模型对特定结构贴合度的依赖，一旦实际开奖偏离该结构，现有评分体系的有效性将面临挑战。；next_focus：结合上期复盘对结构离散度的检验，本期需关注前区跨度与和值在极端形态下的评分模型适应性。单注前区跨度31、和值103呈现中低位密集特征，若实际开奖向两端发散，现有结构贴合度指标将面临挑战，这揭示了算法在捕捉非连续分布时的局限性。后区选取涵盖高频号但遗漏差异巨大，表明冷热搭配在独立随机事件中缺乏必然回补逻辑，应将其视为孤立样本而非连续性信号。",
+        "reason_audit": "必须对照上述真实事前AI理由逐项核验；区分可观察的结构是否满足和未被证实的未来倾向，不得用事后走势编新理由。"
+      },
+      "settlement": {
+        "single": {
+          "matches": {
+            "0+1": 1
+          },
+          "prizes": [],
+          "tickets": 1,
+          "basic_cost_yuan": 2,
+          "basic_payout_yuan": "0",
+          "all_additional_cost_yuan": 3,
+          "all_additional_payout_yuan": "0",
+          "payout_status": "verified",
+          "rule_version": "26014-seven-tiers",
+          "rule_source": "https://m.lottery.gov.cn/ksjz/m/yxgz_dlt/",
+          "simulation": true
+        },
+        "compound": {
+          "matches": {
+            "0+0": 63,
+            "0+1": 63,
+            "1+0": 105,
+            "1+1": 105
+          },
+          "prizes": [],
+          "tickets": 336,
+          "basic_cost_yuan": 672,
+          "basic_payout_yuan": "0",
+          "all_additional_cost_yuan": 1008,
+          "all_additional_payout_yuan": "0",
+          "payout_status": "verified",
+          "rule_version": "26014-seven-tiers",
+          "rule_source": "https://m.lottery.gov.cn/ksjz/m/yxgz_dlt/",
+          "simulation": true
+        }
+      },
+      "has_pre_draw_ai": true,
+      "prior_analysis_hash": "e013ab9dfa854f633016f5547c7d381ed142e0fa76c3c0ccac834e7fdc0e5f63",
+      "raw_source_hash": "92cdfcc66e04b58e25ed54bf358d85e01dc398b9d6d677fe56cb37c50f97f7c4",
+      "editorial_policy": "grounded-editorial-v1",
+      "editorial_removed_clauses": 0,
+      "reviewed_at": "2026-12-01T04:24:47.875290+00:00"
     }
   ],
   "raw_model_records": {
@@ -10557,6 +10728,173 @@
       },
       "created_before_draw": true,
       "historical_data_hash": "a51fe557d15a1780f20139bece49c35a035bb2cd849e9f9d5a9d8e2a5f2a0560"
+    },
+    "92cdfcc66e04b58e25ed54bf358d85e01dc398b9d6d677fe56cb37c50f97f7c4": {
+      "status": "completed",
+      "model": "qwen3.6:35b-a3b",
+      "route": "qwen3.6:35b-a3b",
+      "prompt_version": "dlt-ai-cycle-v6",
+      "generated_at": "2026-12-01T04:24:47.874086+00:00",
+      "input_hash": "159cdc7d3b0b28f9f6bf9a6e73604a0078030a227cb570a6f453d83fd71e000a",
+      "sections": {
+        "summary": {
+          "text": "本期单注与复式均未中奖，核心在于评分模型对结构特征的过度拟合。前区跨度31与和值103的组合在single_structure指标中因贴合历史常态分布获高分，但实际开奖前区和值60偏离极大（偏差43），暴露了算法在捕捉极端离散形态时的局限性。后区选取5与8分别对应长遗漏与即时开出状态，这种冷热极端的搭配在compound_budget的复式覆盖中被放大，旨在通过增加样本量对冲单一结构失效风险。然而，结构贴合度不等于号码命中，当实际开奖呈现非典型分布时，现有评分体系的有效性面临挑战，需关注算法对非连续分布的捕捉能力不足。",
+          "evidence_ids": [
+            "single_frozen",
+            "structure_comparison",
+            "prior_analysis",
+            "compound_outcome"
+          ]
+        },
+        "reason_check": {
+          "text": "本次核验对照prior_analysis中关于结构离散度与评分权重的论述。证据single_selection显示综合分45.29，其高权重源于对前区跨度31及和值103的特定形态偏好，这体现了算法在候选比较中优先考量号码分布的离散度而非热度累积的取舍逻辑。然而，结构_comparison指出推荐前区和值103与实际60存在绝对偏差43，证明评分模型对结构贴合度的依赖在面对极端集中或分散形态时存在局限。prior_analysis提及后区选取5与8对应长遗漏与即时开出状态，这种冷热极端的搭配在独立随机事件中缺乏必然联系，仅反映历史样本中的相对合理性。single_reason强调策略基础60.0的高权重支撑了评分排名，但这并非中奖概率保证，而是对长期统计规律的依赖高于短期波动。综上，评分高低仅体现结构特征在算法中的优先级，而非实际命中能力，需警惕模型对非典型分布捕捉能力的不足。",
+          "evidence_ids": [
+            "single_frozen",
+            "structure_comparison",
+            "prior_analysis",
+            "single_outcome"
+          ]
+        },
+        "limitations": {
+          "text": "本期单注前区跨度31与和值103的组合，在single_structure指标中体现为对中段区域集中覆盖的偏好，该结构因贴合历史常态分布获得高分，但限制了应对极端离散形态的能力。后区选取5与8分别对应long_omission与zero_omission状态，这种冷热极端的搭配旨在通过高遗漏号的潜在回补预期平衡高频号稳定性，尽管在独立随机事件中二者并无必然联系。综合分45.29使其在候选列表中排名靠前，主要得益于strategy_base的高权重支撑，反映了算法对长期统计规律的依赖高于短期波动。然而，该评分并非中奖概率的保证，其局限性在于无法预测独立事件的具体走向，仅能反映号码组合在历史样本中的相对合理性，需警惕将结构贴合度误读为预测优势。",
+          "evidence_ids": [
+            "single_frozen",
+            "prior_analysis",
+            "structure_comparison"
+          ]
+        },
+        "next_focus": {
+          "text": "结合上期复盘对结构离散度的检验，本期需关注前区跨度与和值在极端形态下的评分模型适应性。单注前区跨度31、和值103呈现中低位密集特征，若实际开奖向两端发散，现有结构贴合度指标将面临挑战，这揭示了算法在捕捉非连续分布时的局限性。后区选取涵盖高频号但遗漏差异巨大，表明冷热搭配在独立随机事件中缺乏必然回补逻辑，应将其视为孤立样本而非连续性信号。",
+          "evidence_ids": [
+            "structure_comparison",
+            "prior_analysis",
+            "draw"
+          ]
+        }
+      },
+      "model_evidence_ids": {
+        "summary": [
+          "single_frozen",
+          "structure_comparison",
+          "prior_analysis",
+          "compound_outcome"
+        ],
+        "reason_check": [
+          "single_frozen",
+          "structure_comparison",
+          "prior_analysis",
+          "single_outcome"
+        ],
+        "limitations": [
+          "single_frozen",
+          "prior_analysis",
+          "structure_comparison"
+        ],
+        "next_focus": [
+          "structure_comparison",
+          "prior_analysis"
+        ]
+      },
+      "evidence_policy": "model-plus-canonical-v1",
+      "kind": "review",
+      "issue": "26137",
+      "identity": {
+        "issue": "26137",
+        "single": {
+          "front": [
+            3,
+            13,
+            24,
+            29,
+            34
+          ],
+          "back": [
+            5,
+            8
+          ]
+        },
+        "actual": {
+          "front": [
+            1,
+            6,
+            10,
+            17,
+            26
+          ],
+          "back": [
+            2,
+            5
+          ]
+        },
+        "snapshot_hash": "51da5f75c57d3589a7f43a4a395dddb6196dd1585a60f7c26dd108a112f7e590",
+        "compound": {
+          "format": "8+4",
+          "front": [
+            3,
+            10,
+            12,
+            13,
+            14,
+            24,
+            29,
+            34
+          ],
+          "back": [
+            4,
+            5,
+            8,
+            9
+          ]
+        }
+      },
+      "evidence": {
+        "single_outcome": "展开1注，命中分布（前区+后区）：0+1命中1注；奖级：未中奖；基本成本2元，税前基本奖金0元。是假设投注结算，不是客户真实收益。",
+        "draw": "实际开奖前区[1, 6, 10, 17, 26]，后区[2, 5]；期号26137，日期2026-11-30。",
+        "single_frozen": "当期冻结单注前区[3, 13, 24, 29, 34]，后区[5, 8]；当时评分45.29；当期冻结记录完整性已校验。",
+        "uncertainty": "本次结果不能证明预测能力或策略优势；不能把命中等级当作中奖奖级；成本与回报均为按公告结算的假设投注，不是客户真实投注。",
+        "original_statistical_basis": "本期推荐理由暂未生成（缺少可追溯的统计依据）。",
+        "structure_comparison": "推荐前区和值103、实际和值60，绝对偏差43；推荐前区奇数3个，实际前区奇数2个。结构贴合不等于号码命中。",
+        "compound_outcome": "展开336注，命中分布（前区+后区）：0+0命中63注、0+1命中63注、1+0命中105注、1+1命中105注；奖级：未中奖；基本成本672元，税前基本奖金0元。是假设投注结算，不是客户真实收益。",
+        "prior_analysis": "overview：本方案基于算法冻结的候选池进行评审，核心在于解释评分模型对结构特征的取舍逻辑。正式单注前区跨度31与和值103的组合，在single_structure指标中体现为奇偶比3:2的特定形态，该结构在single_selection的综合分45.29中占据重要权重，表明算法优先考量了号码分布的离散度而非单纯的热度累积。对比candidate_comparison中的其他高排名候选，如候选4综合分43.89，其差异主要源于对前区奇偶平衡度的不同处理，本方案选择了更偏向中高位分散的结构以应对可能的跨度波动。后区选取5和8，分别对应single_back_5的长遗漏与single_back_8的即时开出状态，这种冷热极端的搭配在compound_budget的复式覆盖中被进一步放大，体现了通过增加样本量来对冲单一结构失效风险的策略。然而，这种对特定结构贴合度的依赖，也意味着若实际开奖呈现极端集中或分散形态，现有评分体系的结构评价将面临挑战，需关注算法在捕捉非典型分布时的局限性。；single_reason：本方案评审聚焦于结构贴合度与历史表现的权衡。前区跨度31与和值103体现了对中段区域的集中覆盖，这种结构在评分模型中因贴合历史常态分布而获得高分，但同时也限制了应对极端离散形态的能力。后区选取5与8的组合，分别对应长遗漏与零遗漏状态，这种冷热极端的搭配旨在通过高遗漏号的潜在回补预期来平衡高频号的稳定性，尽管在独立随机事件中二者并无必然联系。综合分45.29使其在候选列表中排名靠前，主要得益于策略基础60.0的高权重支撑，这反映了算法对长期统计规律的依赖高于短期波动。然而，该评分并非中奖概率的保证，其局限性在于无法预测独立事件的具体走向，仅能反映号码组合在历史样本中的相对合理性。；compound_reason：本方案采用8+4复式结构，核心取舍在于通过扩大前区覆盖范围以应对评分模型对结构贴合度的刚性要求。证据single_selection显示正式单注综合分最高，但其结构特征在候选比较中并非唯一最优，因此利用evidence_ids中的compound_budget所指的336注展开，旨在平衡策略基础与历史表现的权重冲突。引用evidence_ids中的compound_structure可知，前区奇偶比5:2及和值139的设计，意在修正单注可能存在的分布偏差，但这也导致了投注成本的显著上升。通过对比evidence_ids中的candidate_comparison，可见该复式覆盖了多个高评分候选的交集区域，这种冗余设计牺牲了资金效率，换取了对结构离散度的容错空间，体现了在固定算法约束下，以预算换取确定性的典型取舍逻辑。；risk：本方案的核心风险在于结构离散度与评分模型的潜在冲突。前区跨度31与和值103构成的形态，在候选比较中虽获高分，但若实际开奖向两端发散，将暴露算法捕捉极端形态的局限性（evidence_ids: [structure_comparison]）。后区选取涵盖高频号，但遗漏值差异巨大，表明冷热搭配在独立随机事件中缺乏必然的回补逻辑，应关注其作为随机样本的孤立性而非连续性（evidence_ids: [prior_analysis]）。这种取舍揭示了评分模型对特定结构贴合度的依赖，一旦实际开奖偏离该结构，现有评分体系的有效性将面临挑战。；next_focus：结合上期复盘对结构离散度的检验，本期需关注前区跨度与和值在极端形态下的评分模型适应性。单注前区跨度31、和值103呈现中低位密集特征，若实际开奖向两端发散，现有结构贴合度指标将面临挑战，这揭示了算法在捕捉非连续分布时的局限性。后区选取涵盖高频号但遗漏差异巨大，表明冷热搭配在独立随机事件中缺乏必然回补逻辑，应将其视为孤立样本而非连续性信号。",
+        "reason_audit": "必须对照上述真实事前AI理由逐项核验；区分可观察的结构是否满足和未被证实的未来倾向，不得用事后走势编新理由。"
+      },
+      "settlement": {
+        "single": {
+          "matches": {
+            "0+1": 1
+          },
+          "prizes": [],
+          "tickets": 1,
+          "basic_cost_yuan": 2,
+          "basic_payout_yuan": "0",
+          "all_additional_cost_yuan": 3,
+          "all_additional_payout_yuan": "0",
+          "payout_status": "verified",
+          "rule_version": "26014-seven-tiers",
+          "rule_source": "https://m.lottery.gov.cn/ksjz/m/yxgz_dlt/",
+          "simulation": true
+        },
+        "compound": {
+          "matches": {
+            "0+0": 63,
+            "0+1": 63,
+            "1+0": 105,
+            "1+1": 105
+          },
+          "prizes": [],
+          "tickets": 336,
+          "basic_cost_yuan": 672,
+          "basic_payout_yuan": "0",
+          "all_additional_cost_yuan": 1008,
+          "all_additional_payout_yuan": "0",
+          "payout_status": "verified",
+          "rule_version": "26014-seven-tiers",
+          "rule_source": "https://m.lottery.gov.cn/ksjz/m/yxgz_dlt/",
+          "simulation": true
+        }
+      },
+      "has_pre_draw_ai": true,
+      "prior_analysis_hash": "e013ab9dfa854f633016f5547c7d381ed142e0fa76c3c0ccac834e7fdc0e5f63"
     }
   }
 }

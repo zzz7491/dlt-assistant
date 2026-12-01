@@ -2,10 +2,10 @@
   "schema_version": 1,
   "counts": {
     "review": {
-      "unverified_numeric": 66
+      "unverified_numeric": 68
     },
     "reflection": {
-      "empty_content": 10,
+      "empty_content": 11,
       "json_parse": 2
     },
     "analysis": {
@@ -16,27 +16,6 @@
     }
   },
   "events": [
-    {
-      "at": "2026-11-25T22:55:57.459061+00:00",
-      "kind": "review",
-      "section": "merged",
-      "category": "unverified_numeric",
-      "reason": "unverified_numeric_next_focus_9"
-    },
-    {
-      "at": "2026-11-25T22:56:05.475946+00:00",
-      "kind": "review",
-      "section": "merged",
-      "category": "unverified_numeric",
-      "reason": "unverified_numeric_next_focus_9"
-    },
-    {
-      "at": "2026-11-25T22:56:10.066858+00:00",
-      "kind": "review",
-      "section": "merged",
-      "category": "unverified_numeric",
-      "reason": "unverified_numeric_next_focus_9"
-    },
     {
       "at": "2026-11-25T22:56:14.653698+00:00",
       "kind": "review",
@@ -225,18 +204,39 @@
       "section": "merged",
       "category": "unverified_numeric",
       "reason": "unverified_numeric_risk_0"
+    },
+    {
+      "at": "2026-12-01T04:24:30.311074+00:00",
+      "kind": "review",
+      "section": "merged",
+      "category": "unverified_numeric",
+      "reason": "unverified_numeric_summary_0"
+    },
+    {
+      "at": "2026-12-01T04:24:39.145805+00:00",
+      "kind": "review",
+      "section": "merged",
+      "category": "unverified_numeric",
+      "reason": "unverified_numeric_limitations_31"
+    },
+    {
+      "at": "2026-12-01T04:27:54.864802+00:00",
+      "kind": "reflection",
+      "section": "-",
+      "category": "empty_content",
+      "reason": "empty_content"
     }
   ],
   "last_statuses": {
-    "review": "invalid_response",
+    "review": "completed",
     "analysis": "completed"
   },
-  "updated_at": "2026-11-30T14:06:34.005920+00:00",
+  "updated_at": "2026-12-01T04:27:54.875491+00:00",
   "last_failure": {
-    "at": "2026-11-30T14:06:21.787557+00:00",
-    "kind": "analysis",
-    "section": "merged",
-    "category": "unverified_numeric",
-    "reason": "unverified_numeric_risk_0"
+    "at": "2026-12-01T04:27:54.864802+00:00",
+    "kind": "reflection",
+    "section": "-",
+    "category": "empty_content",
+    "reason": "empty_content"
   }
 }
