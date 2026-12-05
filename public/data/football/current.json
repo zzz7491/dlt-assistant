@@ -139,62 +139,28 @@
       "home_rank": 18,
       "away_rank": 1,
       "probabilities": {
-        "3": 0.2564,
+        "3": 0.2815,
         "1": 0.2412,
-        "0": 0.5024
+        "0": 0.4773
       },
       "factors": {
         "available": [
           "market",
           "home_away",
-          "ranking",
-          "recent_form",
-          "head_to_head",
-          "rest_days"
+          "ranking"
         ],
         "unavailable": [
-          "injuries"
+          "recent_form",
+          "injuries",
+          "rest_days",
+          "head_to_head"
         ],
-        "uncertainty": 0.754,
-        "data_completeness": 0.8571
+        "uncertainty": 0.8042,
+        "data_completeness": 0.4286
       },
       "primary": "0",
       "secondary": "3",
-      "confidence": 0.246,
-      "dynamics": {
-        "home": {
-          "form_last10": {
-            "played": 10,
-            "w": 2,
-            "d": 4,
-            "l": 4,
-            "points": 10,
-            "gf": 13,
-            "ga": 15
-          },
-          "rest_days": 7,
-          "last_match_date": "2026-10-10"
-        },
-        "away": {
-          "form_last10": {
-            "played": 10,
-            "w": 8,
-            "d": 2,
-            "l": 0,
-            "points": 26,
-            "gf": 25,
-            "ga": 12
-          },
-          "rest_days": 6,
-          "last_match_date": "2026-10-11"
-        },
-        "head_to_head": {
-          "meetings": 5,
-          "home_wins": 2,
-          "draws": 1,
-          "away_wins": 2
-        }
-      },
+      "confidence": 0.1958,
       "sfc_choices": [
         "0"
       ]

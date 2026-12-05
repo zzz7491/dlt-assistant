@@ -1,83 +1,5 @@
 {
   "days": {
-    "2026-11-19": {
-      "sale_date": "2026-11-19",
-      "matches": {
-        "周四001": {
-          "code": "周四001",
-          "mid": "1317047",
-          "league": "巴西甲",
-          "home": "维多利亚",
-          "away": "布拉干RB",
-          "kickoff": "2026-11-20T06:30:00+08:00",
-          "handicap": 1,
-          "spf_pick": "0",
-          "spf_label": "客胜",
-          "rq_pick": "3",
-          "rq_label": "让胜",
-          "score": null,
-          "spf_result": null,
-          "rq_result": null,
-          "spf_hit": null,
-          "rq_hit": null
-        },
-        "周四002": {
-          "code": "周四002",
-          "mid": "1317041",
-          "league": "巴西甲",
-          "home": "圣保罗",
-          "away": "弗鲁米嫩",
-          "kickoff": "2026-11-20T08:30:00+08:00",
-          "handicap": -1,
-          "spf_pick": "0",
-          "spf_label": "客胜",
-          "rq_pick": "0",
-          "rq_label": "让负",
-          "score": null,
-          "spf_result": null,
-          "rq_result": null,
-          "spf_hit": null,
-          "rq_hit": null
-        },
-        "周四003": {
-          "code": "周四003",
-          "mid": "1350991",
-          "league": "美职",
-          "home": "奥兰多",
-          "away": "辛辛那提",
-          "kickoff": "2026-11-20T08:30:00+08:00",
-          "handicap": -1,
-          "spf_pick": "3",
-          "spf_label": "主胜",
-          "rq_pick": "0",
-          "rq_label": "让负",
-          "score": null,
-          "spf_result": null,
-          "rq_result": null,
-          "spf_hit": null,
-          "rq_hit": null
-        },
-        "周四004": {
-          "code": "周四004",
-          "mid": "1350992",
-          "league": "美职",
-          "home": "西雅图",
-          "away": "盐湖城",
-          "kickoff": "2026-11-20T11:00:00+08:00",
-          "handicap": -1,
-          "spf_pick": "3",
-          "spf_label": "主胜",
-          "rq_pick": "0",
-          "rq_label": "让负",
-          "score": null,
-          "spf_result": null,
-          "rq_result": null,
-          "spf_hit": null,
-          "rq_hit": null
-        }
-      },
-      "parlays": []
-    },
     "2026-11-20": {
       "sale_date": "2026-11-20",
       "matches": {
@@ -4443,11 +4365,14 @@
           "spf_label": "客胜",
           "rq_pick": "0",
           "rq_label": "让负",
-          "score": null,
-          "spf_result": null,
-          "rq_result": null,
-          "spf_hit": null,
-          "rq_hit": null
+          "score": [
+            4,
+            4
+          ],
+          "spf_result": "1",
+          "rq_result": "3",
+          "spf_hit": false,
+          "rq_hit": false
         },
         "周六018": {
           "code": "周六018",
@@ -4461,11 +4386,14 @@
           "spf_label": "主胜",
           "rq_pick": "0",
           "rq_label": "让负",
-          "score": null,
-          "spf_result": null,
-          "rq_result": null,
-          "spf_hit": null,
-          "rq_hit": null
+          "score": [
+            2,
+            1
+          ],
+          "spf_result": "3",
+          "rq_result": "1",
+          "spf_hit": true,
+          "rq_hit": false
         },
         "周六019": {
           "code": "周六019",
@@ -4479,11 +4407,14 @@
           "spf_label": "客胜",
           "rq_pick": "0",
           "rq_label": "让负",
-          "score": null,
-          "spf_result": null,
-          "rq_result": null,
-          "spf_hit": null,
-          "rq_hit": null
+          "score": [
+            2,
+            2
+          ],
+          "spf_result": "1",
+          "rq_result": "3",
+          "spf_hit": false,
+          "rq_hit": false
         },
         "周六020": {
           "code": "周六020",
@@ -4827,7 +4758,7 @@
               "pick_label": "客胜"
             }
           ],
-          "hit": null
+          "hit": false
         },
         {
           "name": "进取3串1",
