@@ -81,10 +81,13 @@ def _ai_fallback_notice(reason: str) -> None:
 
 def _base_allowed(base: str) -> bool:
     # Same allowlist as scripts/ai_cycle.py: OpenRouter, the owner's
-    # Cloudflare-Tunnel endpoint, or the owner's Mac over Tailscale Serve
+    # Cloudflare-Tunnel endpoint, the owner's authenticated public relay
+    # (ai.mootlsv.com — added to ai_cycle.py 2026-11-01, synced here
+    # 2026-12-06 after the football copy was found stranded without it),
+    # or the owner's Mac over Tailscale Serve
     # (mingmac-studio.<tailnet>.ts.net). Keeps the API key from ever being
     # sent to an arbitrary endpoint.
-    if base in ("https://openrouter.ai/api/v1", "https://ai.585351.xyz/v1"):
+    if base in ("https://openrouter.ai/api/v1", "https://ai.585351.xyz/v1", "https://ai.mootlsv.com:9443/v1"):
         return True
     return bool(re.fullmatch(r"https://mingmac-studio\.[a-z0-9-]+\.ts\.net/v1", base or ""))
 
