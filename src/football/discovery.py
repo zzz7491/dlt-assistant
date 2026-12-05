@@ -277,9 +277,13 @@ def find_on_sale_issue(current: int, now: datetime) -> tuple[int, str]:
     deadlines; the featured one is the issue whose deadline comes
     first, whether its number is below or above the repository's
     current issue. Candidates come from the okooo index tabs and the
-    tabs on the repository issue's own page, within a small window
-    around the current issue. A candidate counts only when its page
-    shows a sale deadline still in the future.
+    tabs on the repository issue's own page. There is deliberately no
+    upper bound on tabulated candidates: the repository anchor file
+    can lag arbitrarily far behind (it is restored to its committed
+    bytes every CI run), and a fixed +8 window stranded discovery at
+    issue 26143 for five weeks in Oct–Dec 2026. A candidate counts
+    only when its own page shows a sale deadline still in the future,
+    and downstream validate_issue checks remain in force.
     """
     candidates: set[int] = set(range(current - 3, current + 9))
     pages: dict[int, str] = {}
@@ -293,9 +297,10 @@ def find_on_sale_issue(current: int, now: datetime) -> tuple[int, str]:
             pages[current] = html
     best: tuple[datetime, int, str] | None = None
     for number in sorted(candidates):
-        # Look a little behind (a still-open earlier issue) and further
-        # ahead, so a lagging repository file cannot strand discovery.
-        if not (current - 3 <= number <= current + 8):
+        # Look a little behind (a still-open earlier issue); ahead is
+        # unbounded for tabulated candidates so a lagging repository
+        # file cannot strand discovery (see docstring).
+        if number < current - 3:
             continue
         try:
             html = pages.get(number) or _fetch(ISSUE_URL.format(issue=number))
