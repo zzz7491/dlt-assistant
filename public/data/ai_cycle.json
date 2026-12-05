@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "game_id": "dlt",
-  "updated_at": "2026-12-05T14:08:25.243612+00:00",
+  "updated_at": "2026-12-05T21:35:55.350126+00:00",
   "analysis": {
     "status": "completed",
     "model": "qwen3.6:35b-a3b",
@@ -390,7 +390,8 @@
       },
       "reflection": {
         "empty_content": 13,
-        "json_parse": 5
+        "json_parse": 5,
+        "http": 1
       },
       "analysis": {
         "unverified_numeric": 14,
@@ -400,40 +401,19 @@
       }
     },
     "last_failure": {
-      "at": "2026-12-05T14:14:44.288572+00:00",
+      "at": "2026-12-05T21:35:57.288347+00:00",
       "kind": "reflection",
       "section": "-",
-      "category": "empty_content",
-      "reason": "empty_content"
+      "category": "http",
+      "reason": "http_404"
     },
     "run_failures": [
       {
-        "at": "2026-12-05T14:09:36.578540+00:00",
-        "kind": "review",
-        "section": "merged",
-        "category": "forbidden",
-        "reason": "unsupported_interpretation_6"
-      },
-      {
-        "at": "2026-12-05T14:12:16.890399+00:00",
-        "kind": "review",
-        "section": "merged",
-        "category": "unverified_numeric",
-        "reason": "unverified_numeric_reason_check_0"
-      },
-      {
-        "at": "2026-12-05T14:13:15.764820+00:00",
+        "at": "2026-12-05T21:35:57.288347+00:00",
         "kind": "reflection",
         "section": "-",
-        "category": "json_parse",
-        "reason": "json_or_schema_error"
-      },
-      {
-        "at": "2026-12-05T14:14:44.288572+00:00",
-        "kind": "reflection",
-        "section": "-",
-        "category": "empty_content",
-        "reason": "empty_content"
+        "category": "http",
+        "reason": "http_404"
       }
     ]
   }
