@@ -1,16 +1,86 @@
 {
   "strategies": [
     {
+      "strategy": "F-综合AI型",
+      "periods": 17,
+      "avg_hits": 0.94,
+      "avg_hits_sub": 0.59,
+      "dist": {
+        "1": 9,
+        "0": 5,
+        "2": 2,
+        "3": 1
+      },
+      "recent": [
+        {
+          "issue": "26139",
+          "hits": 1.0,
+          "hits_sub": 1.0
+        },
+        {
+          "issue": "26138",
+          "hits": 2.0,
+          "hits_sub": 1.0
+        },
+        {
+          "issue": "26137",
+          "hits": 0.0,
+          "hits_sub": 1.0
+        },
+        {
+          "issue": "26136",
+          "hits": 3.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26135",
+          "hits": 1.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26134",
+          "hits": 1.0,
+          "hits_sub": 1.0
+        },
+        {
+          "issue": "26133",
+          "hits": 1.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26132",
+          "hits": 1.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26131",
+          "hits": 0.0,
+          "hits_sub": 2.0
+        },
+        {
+          "issue": "26130",
+          "hits": 0.0,
+          "hits_sub": 0.0
+        }
+      ],
+      "sample_warning": false
+    },
+    {
       "strategy": "E-走势AI型",
-      "periods": 8,
-      "avg_hits": 1.0,
-      "avg_hits_sub": 0.5,
+      "periods": 9,
+      "avg_hits": 0.89,
+      "avg_hits_sub": 0.44,
       "dist": {
         "2": 2,
         "1": 4,
-        "0": 2
+        "0": 3
       },
       "recent": [
+        {
+          "issue": "26139",
+          "hits": 0.0,
+          "hits_sub": 0.0
+        },
         {
           "issue": "26138",
           "hits": 1.0,
@@ -55,194 +125,65 @@
       "sample_warning": true
     },
     {
-      "strategy": "F-综合AI型",
-      "periods": 16,
-      "avg_hits": 0.94,
-      "avg_hits_sub": 0.56,
-      "dist": {
-        "1": 8,
-        "0": 5,
-        "2": 2,
-        "3": 1
-      },
-      "recent": [
-        {
-          "issue": "26138",
-          "hits": 2.0,
-          "hits_sub": 1.0
-        },
-        {
-          "issue": "26137",
-          "hits": 0.0,
-          "hits_sub": 1.0
-        },
-        {
-          "issue": "26136",
-          "hits": 3.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26135",
-          "hits": 1.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26134",
-          "hits": 1.0,
-          "hits_sub": 1.0
-        },
-        {
-          "issue": "26133",
-          "hits": 1.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26132",
-          "hits": 1.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26131",
-          "hits": 0.0,
-          "hits_sub": 2.0
-        },
-        {
-          "issue": "26130",
-          "hits": 0.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26129",
-          "hits": 2.0,
-          "hits_sub": 2.0
-        }
-      ],
-      "sample_warning": false
-    },
-    {
       "strategy": "D-综合评分型",
-      "periods": 45,
-      "avg_hits": 0.76,
-      "avg_hits_sub": 0.36,
+      "periods": 46,
+      "avg_hits": 0.78,
+      "avg_hits_sub": 0.35,
       "dist": {
         "0": 18,
         "1": 22,
-        "2": 3,
+        "2": 4,
         "3": 2
       },
       "recent": [
         {
-          "issue": "26138",
-          "hits": 0.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26137",
-          "hits": 1.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26136",
-          "hits": 0.0,
-          "hits_sub": 1.0
-        },
-        {
-          "issue": "26135",
-          "hits": 0.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26134",
-          "hits": 3.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26133",
-          "hits": 1.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26132",
-          "hits": 3.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26131",
-          "hits": 1.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26130",
-          "hits": 1.0,
-          "hits_sub": 1.0
-        },
-        {
-          "issue": "26129",
-          "hits": 1.0,
-          "hits_sub": 1.0
-        }
-      ],
-      "sample_warning": false
-    },
-    {
-      "strategy": "C-AI智能型",
-      "periods": 16,
-      "avg_hits": 0.75,
-      "avg_hits_sub": 0.5,
-      "dist": {
-        "1": 10,
-        "0": 5,
-        "2": 1
-      },
-      "recent": [
-        {
-          "issue": "26138",
-          "hits": 0.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26137",
-          "hits": 1.0,
-          "hits_sub": 1.0
-        },
-        {
-          "issue": "26136",
-          "hits": 1.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26135",
-          "hits": 0.0,
-          "hits_sub": 1.0
-        },
-        {
-          "issue": "26134",
-          "hits": 1.0,
-          "hits_sub": 1.0
-        },
-        {
-          "issue": "26133",
-          "hits": 1.0,
-          "hits_sub": 1.0
-        },
-        {
-          "issue": "26132",
-          "hits": 1.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26131",
-          "hits": 0.0,
-          "hits_sub": 1.0
-        },
-        {
-          "issue": "26130",
-          "hits": 1.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26129",
+          "issue": "26139",
           "hits": 2.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26138",
+          "hits": 0.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26137",
+          "hits": 1.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26136",
+          "hits": 0.0,
+          "hits_sub": 1.0
+        },
+        {
+          "issue": "26135",
+          "hits": 0.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26134",
+          "hits": 3.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26133",
+          "hits": 1.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26132",
+          "hits": 3.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26131",
+          "hits": 1.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26130",
+          "hits": 1.0,
           "hits_sub": 1.0
         }
       ],
@@ -250,15 +191,20 @@
     },
     {
       "strategy": "B-冷热组合型",
-      "periods": 46,
-      "avg_hits": 0.74,
+      "periods": 47,
+      "avg_hits": 0.77,
       "avg_hits_sub": 0.28,
       "dist": {
         "0": 21,
         "1": 16,
-        "2": 9
+        "2": 10
       },
       "recent": [
+        {
+          "issue": "26139",
+          "hits": 2.0,
+          "hits_sub": 0.0
+        },
         {
           "issue": "26138",
           "hits": 1.0,
@@ -303,26 +249,90 @@
           "issue": "26130",
           "hits": 2.0,
           "hits_sub": 0.0
+        }
+      ],
+      "sample_warning": false
+    },
+    {
+      "strategy": "C-AI智能型",
+      "periods": 17,
+      "avg_hits": 0.76,
+      "avg_hits_sub": 0.47,
+      "dist": {
+        "1": 11,
+        "0": 5,
+        "2": 1
+      },
+      "recent": [
+        {
+          "issue": "26139",
+          "hits": 1.0,
+          "hits_sub": 0.0
         },
         {
-          "issue": "26129",
+          "issue": "26138",
+          "hits": 0.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26137",
+          "hits": 1.0,
+          "hits_sub": 1.0
+        },
+        {
+          "issue": "26136",
+          "hits": 1.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26135",
           "hits": 0.0,
           "hits_sub": 1.0
+        },
+        {
+          "issue": "26134",
+          "hits": 1.0,
+          "hits_sub": 1.0
+        },
+        {
+          "issue": "26133",
+          "hits": 1.0,
+          "hits_sub": 1.0
+        },
+        {
+          "issue": "26132",
+          "hits": 1.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26131",
+          "hits": 0.0,
+          "hits_sub": 1.0
+        },
+        {
+          "issue": "26130",
+          "hits": 1.0,
+          "hits_sub": 0.0
         }
       ],
       "sample_warning": false
     },
     {
       "strategy": "A-均衡统计型",
-      "periods": 46,
-      "avg_hits": 0.67,
-      "avg_hits_sub": 0.33,
+      "periods": 47,
+      "avg_hits": 0.66,
+      "avg_hits_sub": 0.32,
       "dist": {
-        "0": 21,
+        "0": 22,
         "1": 19,
         "2": 6
       },
       "recent": [
+        {
+          "issue": "26139",
+          "hits": 0.0,
+          "hits_sub": 0.0
+        },
         {
           "issue": "26138",
           "hits": 0.0,
@@ -367,11 +377,6 @@
           "issue": "26130",
           "hits": 0.0,
           "hits_sub": 0.0
-        },
-        {
-          "issue": "26129",
-          "hits": 0.0,
-          "hits_sub": 1.0
         }
       ],
       "sample_warning": false
@@ -383,5 +388,5 @@
     "main_max": 5
   },
   "disclaimer": "命中统计仅为历史娱乐回顾；彩票开奖为独立随机事件，不代表任何预测依据。",
-  "updated_at": "2026-12-05 10:05:53"
+  "updated_at": "2026-12-05 14:07:53"
 }
