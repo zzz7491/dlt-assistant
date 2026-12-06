@@ -1,3 +1,14 @@
+## 2026-12-06 — 足彩断档五周治本（白名单对齐＋期号解搁浅＋本地模型兜底）
+
+- 现象：足彩自 2026-10-24 后无一次全绿运行，正式站自约 10-30 起一直展示已开奖的 26143 期，26152–26178 共 27 期未发布，当前 26179 亦未发；AI 解读自 26150 期起缺失。此故障不在任何看守清单内、discovery 与 AI 双双静默降级，由新设产出核对岗 2026-12-06 首检抓获，诊断报告见仓库外档案（emergency-plans/dlt-football-failure-20261206.md）。
+- 根因一（AI 白名单漂移）：scripts/football_cycle.py 的 _base_allowed 漏了自家认证中继 https://ai.mootlsv.com:9443/v1（大乐透副本 ai_cycle.py 2026-11-01 已加，足彩副本从未同步），共用密钥 DLT_AI_BASE_URL 已切中继，足彩每轮配置校验即被拒（base-mismatch），ai 永远 pending，生产验收步必挂。修复：补入中继地址与大乐透副本对齐（提交 25d6451）。
+- 根因二（期号锚点搁浅）：data/football/current_issue.json 被 CI 逻辑恢复为签出字节、在 git 里永锚 26143；src/football/discovery.py 只接受 [current−3, current+8] 窗口候选，真实期号过 26151 后窗口内再无未停售期，每轮 DiscoveryError 静默回退 26143。修复（案 B）：页签候选取消上界（下界 current−3 保留），候选仍须过「自身页面停售时间在未来」＋下游 validate_issue 双校验、取停售最早一期；探测集小窗口不动（提交 6f421f5）。配套一次性把锚点文件推进到 26179（提交 76e4a11），顺修归档 26140 条目年份脏数据（_with_year 误推 2027 → 2026）。
+- 根因三（密钥模型名过期）：白名单修复后请求到达网关，但密钥 DLT_AI_MODEL 仍是已退役的旧模型名，网关回 HTTP 404 model not found（Qwen4 换代后旧名下线、网关保名映射未覆盖）。治本须更新仓库密钥（待所有者处理）；先行自愈：football_cycle 本地路由在配置名失败后自动以当前生产模型 qwen4:35b-a3b-local 重试一次（提交 fa458f6），并把该兜底尝试的令牌预算提至 8000——2400 时推理模型耗尽预算、未吐 JSON 即失败（提交 c8f658a）。
+- 验证：足彩模块 40 项测试全过；全量 504 项测试失败集合与改动前基线逐项相同（49 项既有环境性失败），零新增回归；本地以锚点 26143 复跑 discovery 直接 switched 到 26179。生产运行 47587889651（c8f658a）全绿——自 2026-10-24 以来首次 success；正式站 /api/football-current 已为 26179 期、ai.status=completed、14 场齐全，生产验收脚本同口径复核通过，大乐透数据隔离断言通过。
+- 未落地（遗留）：.github/workflows/football-analysis.yml 的超时 12→20 分钟＋提交步推送竞态重试（push 失败 pull --rebase 重试）已备好（本地提交 c05c6a2），但 GitHub App 无 workflows 权限、API 推送被 403 拒绝，须所有者以本人凭据推送该文件或给 App 增授 workflows 权限。今晚三轮运行耗时均在 12 分钟内但余量薄，超时问题仍在。
+- 回补（所有者 2026-12-06 定版）：26152–26178 只补开奖信息、不补 AI 分析与推荐。提取脚本已备（workspace/dlt-line/backfill_draws.py），但本机出口被澳客 WAF 限流（HTTP 405，密集抓取后触发），待限流解除或换国内出口再跑；数据将落 data/football/draw_backfill.json 并同步 public 副本，归档结算链不掺入（防伪造命中统计）。
+- 回滚：revert 上述各提交即恢复；锚点文件回退 26143 亦可（discovery 已可从任意锚点自愈）。
+
 ## 2026-11-28 — 大乐透复盘 review 补 canonical 证据补挂（修复连三晚 invalid_response）
 
 - 现象：26135 期复盘连续三晚（11-25/26/27）statuses.review=invalid_response，diag 同因 unverified_numeric_next_focus_9；分析与出号不受影响。
