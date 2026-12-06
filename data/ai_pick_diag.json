@@ -2,24 +2,24 @@
  "schema_version": 1,
  "counts": {
   "ssq": {
-   "trend_segment_failed": 750,
-   "trend_degraded_last_segment_only": 150,
-   "trend_skipped_all_segments_failed": 4
+   "trend_segment_failed": 760,
+   "trend_degraded_last_segment_only": 152,
+   "trend_skipped_all_segments_failed": 6
   },
   "fc3d": {
-   "trend_segment_failed": 750,
-   "trend_degraded_last_segment_only": 150,
-   "trend_skipped_all_segments_failed": 4
+   "trend_segment_failed": 760,
+   "trend_degraded_last_segment_only": 152,
+   "trend_skipped_all_segments_failed": 6
   },
   "pl3": {
-   "trend_segment_failed": 750,
-   "trend_degraded_last_segment_only": 150,
-   "trend_skipped_all_segments_failed": 4
+   "trend_segment_failed": 760,
+   "trend_degraded_last_segment_only": 152,
+   "trend_skipped_all_segments_failed": 6
   },
   "pl5": {
-   "trend_segment_failed": 750,
-   "trend_degraded_last_segment_only": 150,
-   "trend_skipped_all_segments_failed": 4
+   "trend_segment_failed": 760,
+   "trend_degraded_last_segment_only": 152,
+   "trend_skipped_all_segments_failed": 6
   },
   "dlt": {
    "trend_segment_failed": 230,
@@ -29,185 +29,185 @@
  },
  "events": [
   {
-   "at": "2026-12-05T22:08:19.245511+00:00",
+   "at": "2026-12-06T00:02:26.352992+00:00",
    "game": "fc3d",
    "event": "trend_degraded_last_segment_only",
    "detail": ""
   },
   {
-   "at": "2026-12-05T22:08:20.419427+00:00",
+   "at": "2026-12-06T00:02:27.391483+00:00",
    "game": "fc3d",
    "event": "trend_skipped_all_segments_failed",
    "detail": ""
   },
   {
-   "at": "2026-12-05T22:08:29.220149+00:00",
+   "at": "2026-12-06T00:02:35.245017+00:00",
    "game": "pl3",
    "event": "trend_segment_failed",
    "detail": "segment 1/5"
   },
   {
-   "at": "2026-12-05T22:08:31.565302+00:00",
+   "at": "2026-12-06T00:02:37.208183+00:00",
    "game": "pl3",
    "event": "trend_segment_failed",
    "detail": "segment 2/5"
   },
   {
-   "at": "2026-12-05T22:08:33.847486+00:00",
+   "at": "2026-12-06T00:02:40.064581+00:00",
    "game": "pl3",
    "event": "trend_segment_failed",
    "detail": "segment 3/5"
   },
   {
-   "at": "2026-12-05T22:08:36.214934+00:00",
+   "at": "2026-12-06T00:02:42.067325+00:00",
    "game": "pl3",
    "event": "trend_segment_failed",
    "detail": "segment 4/5"
   },
   {
-   "at": "2026-12-05T22:08:38.584482+00:00",
+   "at": "2026-12-06T00:02:44.053030+00:00",
    "game": "pl3",
    "event": "trend_segment_failed",
    "detail": "segment 5/5"
   },
   {
-   "at": "2026-12-05T22:08:38.585129+00:00",
+   "at": "2026-12-06T00:02:44.053729+00:00",
    "game": "pl3",
    "event": "trend_degraded_last_segment_only",
    "detail": ""
   },
   {
-   "at": "2026-12-05T22:08:39.823343+00:00",
+   "at": "2026-12-06T00:02:45.231147+00:00",
    "game": "pl3",
    "event": "trend_skipped_all_segments_failed",
    "detail": ""
   },
   {
-   "at": "2026-12-05T22:08:44.498249+00:00",
+   "at": "2026-12-06T00:02:49.059845+00:00",
    "game": "pl3",
    "event": "trend_segment_failed",
    "detail": "segment 1/5"
   },
   {
-   "at": "2026-12-05T22:08:46.790267+00:00",
+   "at": "2026-12-06T00:02:51.296950+00:00",
    "game": "pl3",
    "event": "trend_segment_failed",
    "detail": "segment 2/5"
   },
   {
-   "at": "2026-12-05T22:08:49.097273+00:00",
+   "at": "2026-12-06T00:02:53.501122+00:00",
    "game": "pl3",
    "event": "trend_segment_failed",
    "detail": "segment 3/5"
   },
   {
-   "at": "2026-12-05T22:08:51.413731+00:00",
+   "at": "2026-12-06T00:02:55.544810+00:00",
    "game": "pl3",
    "event": "trend_segment_failed",
    "detail": "segment 4/5"
   },
   {
-   "at": "2026-12-05T22:08:53.724433+00:00",
+   "at": "2026-12-06T00:02:57.489395+00:00",
    "game": "pl3",
    "event": "trend_segment_failed",
    "detail": "segment 5/5"
   },
   {
-   "at": "2026-12-05T22:08:53.725029+00:00",
+   "at": "2026-12-06T00:02:57.490072+00:00",
    "game": "pl3",
    "event": "trend_degraded_last_segment_only",
    "detail": ""
   },
   {
-   "at": "2026-12-05T22:08:54.865282+00:00",
+   "at": "2026-12-06T00:02:58.552869+00:00",
    "game": "pl3",
    "event": "trend_skipped_all_segments_failed",
    "detail": ""
   },
   {
-   "at": "2026-12-05T22:09:04.425093+00:00",
+   "at": "2026-12-06T00:03:06.645877+00:00",
    "game": "pl5",
    "event": "trend_segment_failed",
    "detail": "segment 1/5"
   },
   {
-   "at": "2026-12-05T22:09:06.739533+00:00",
+   "at": "2026-12-06T00:03:08.684135+00:00",
    "game": "pl5",
    "event": "trend_segment_failed",
    "detail": "segment 2/5"
   },
   {
-   "at": "2026-12-05T22:09:09.057089+00:00",
+   "at": "2026-12-06T00:03:10.802054+00:00",
    "game": "pl5",
    "event": "trend_segment_failed",
    "detail": "segment 3/5"
   },
   {
-   "at": "2026-12-05T22:09:11.387755+00:00",
+   "at": "2026-12-06T00:03:13.227302+00:00",
    "game": "pl5",
    "event": "trend_segment_failed",
    "detail": "segment 4/5"
   },
   {
-   "at": "2026-12-05T22:09:13.745518+00:00",
+   "at": "2026-12-06T00:03:15.404077+00:00",
    "game": "pl5",
    "event": "trend_segment_failed",
    "detail": "segment 5/5"
   },
   {
-   "at": "2026-12-05T22:09:13.746134+00:00",
+   "at": "2026-12-06T00:03:15.404669+00:00",
    "game": "pl5",
    "event": "trend_degraded_last_segment_only",
    "detail": ""
   },
   {
-   "at": "2026-12-05T22:09:14.870076+00:00",
+   "at": "2026-12-06T00:03:17.325335+00:00",
    "game": "pl5",
    "event": "trend_skipped_all_segments_failed",
    "detail": ""
   },
   {
-   "at": "2026-12-05T22:09:19.514011+00:00",
+   "at": "2026-12-06T00:03:21.756959+00:00",
    "game": "pl5",
    "event": "trend_segment_failed",
    "detail": "segment 1/5"
   },
   {
-   "at": "2026-12-05T22:09:21.839854+00:00",
+   "at": "2026-12-06T00:03:23.775285+00:00",
    "game": "pl5",
    "event": "trend_segment_failed",
    "detail": "segment 2/5"
   },
   {
-   "at": "2026-12-05T22:09:24.196371+00:00",
+   "at": "2026-12-06T00:03:25.926691+00:00",
    "game": "pl5",
    "event": "trend_segment_failed",
    "detail": "segment 3/5"
   },
   {
-   "at": "2026-12-05T22:09:26.551664+00:00",
+   "at": "2026-12-06T00:03:27.877360+00:00",
    "game": "pl5",
    "event": "trend_segment_failed",
    "detail": "segment 4/5"
   },
   {
-   "at": "2026-12-05T22:09:28.861280+00:00",
+   "at": "2026-12-06T00:03:29.876521+00:00",
    "game": "pl5",
    "event": "trend_segment_failed",
    "detail": "segment 5/5"
   },
   {
-   "at": "2026-12-05T22:09:28.861949+00:00",
+   "at": "2026-12-06T00:03:29.877201+00:00",
    "game": "pl5",
    "event": "trend_degraded_last_segment_only",
    "detail": ""
   },
   {
-   "at": "2026-12-05T22:09:30.090635+00:00",
+   "at": "2026-12-06T00:03:31.136299+00:00",
    "game": "pl5",
    "event": "trend_skipped_all_segments_failed",
    "detail": ""
   }
  ],
- "updated_at": "2026-12-05T22:09:30.090649+00:00"
+ "updated_at": "2026-12-06T00:03:31.136315+00:00"
 }
