@@ -3786,40 +3786,6 @@
   {
     "date": "2026-12-05",
     "target_issue": "26140",
-    "strategy": "A-均衡统计型",
-    "idx": 0,
-    "front": [
-      2,
-      3,
-      5,
-      24,
-      29
-    ],
-    "back": [
-      4,
-      10
-    ]
-  },
-  {
-    "date": "2026-12-05",
-    "target_issue": "26140",
-    "strategy": "B-冷热组合型",
-    "idx": 0,
-    "front": [
-      1,
-      3,
-      11,
-      13,
-      24
-    ],
-    "back": [
-      6,
-      12
-    ]
-  },
-  {
-    "date": "2026-12-05",
-    "target_issue": "26140",
     "strategy": "C-AI智能型",
     "idx": 0,
     "front": [
@@ -3833,38 +3799,6 @@
       4,
       9
     ]
-  },
-  {
-    "date": "2026-12-05",
-    "target_issue": "26140",
-    "strategy": "D-综合评分型",
-    "idx": 0,
-    "front": [
-      2,
-      11,
-      14,
-      27,
-      35
-    ],
-    "back": [
-      7,
-      12
-    ],
-    "model_version": "C-2-D-v1",
-    "score_total": 41.64,
-    "basis": {
-      "heat": 15.86,
-      "missing": 80.0,
-      "trend": 50.17,
-      "inherit": 0.0,
-      "structure": {
-        "inherit_match": 56.16,
-        "odd_even_match": 35.9,
-        "big_small_match": 0.0,
-        "zone_match": 20.04,
-        "sum_span_match": 100.0
-      }
-    }
   },
   {
     "date": "2026-12-05",
@@ -3899,5 +3833,71 @@
       5,
       12
     ]
+  },
+  {
+    "date": "2026-12-06",
+    "target_issue": "26140",
+    "strategy": "A-均衡统计型",
+    "idx": 0,
+    "front": [
+      2,
+      3,
+      5,
+      24,
+      29
+    ],
+    "back": [
+      4,
+      10
+    ]
+  },
+  {
+    "date": "2026-12-06",
+    "target_issue": "26140",
+    "strategy": "B-冷热组合型",
+    "idx": 0,
+    "front": [
+      1,
+      3,
+      11,
+      13,
+      24
+    ],
+    "back": [
+      6,
+      12
+    ]
+  },
+  {
+    "date": "2026-12-06",
+    "target_issue": "26140",
+    "strategy": "D-综合评分型",
+    "idx": 0,
+    "front": [
+      2,
+      11,
+      14,
+      27,
+      35
+    ],
+    "back": [
+      7,
+      12
+    ],
+    "model_version": "C-2-D-v1",
+    "score_total": 41.64,
+    "basis": {
+      "heat": 15.86,
+      "missing": 80.0,
+      "trend": 50.17,
+      "inherit": 0.0,
+      "structure": {
+        "inherit_match": 56.16,
+        "odd_even_match": 35.9,
+        "big_small_match": 0.0,
+        "zone_match": 20.04,
+        "sum_span_match": 100.0
+      }
+    }
   }
 ]

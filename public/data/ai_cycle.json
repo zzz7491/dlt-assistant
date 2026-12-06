@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "game_id": "dlt",
-  "updated_at": "2026-12-05T21:35:55.350126+00:00",
+  "updated_at": "2026-12-06T09:43:54.887844+00:00",
   "analysis": {
     "status": "completed",
     "model": "qwen3.6:35b-a3b",
@@ -391,7 +391,7 @@
       "reflection": {
         "empty_content": 13,
         "json_parse": 5,
-        "http": 1
+        "http": 2
       },
       "analysis": {
         "unverified_numeric": 14,
@@ -401,7 +401,7 @@
       }
     },
     "last_failure": {
-      "at": "2026-12-05T21:35:57.288347+00:00",
+      "at": "2026-12-06T09:43:57.358458+00:00",
       "kind": "reflection",
       "section": "-",
       "category": "http",
@@ -409,7 +409,7 @@
     },
     "run_failures": [
       {
-        "at": "2026-12-05T21:35:57.288347+00:00",
+        "at": "2026-12-06T09:43:57.358458+00:00",
         "kind": "reflection",
         "section": "-",
         "category": "http",
