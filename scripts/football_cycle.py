@@ -164,8 +164,13 @@ def _request_ai(plan: dict, review: dict | None = None) -> dict:
         # local model name. The proper long-term fix is updating the
         # DLT_AI_MODEL secret; this keeps the cycle self-healing until
         # then, exactly like the multi-attempt free-route chain below.
+        # The fallback gets a much larger token budget: Qwen4 is a
+        # reasoning model, and at 2400 tokens its first real run spent
+        # the whole budget before emitting any JSON ("AI response did
+        # not contain a JSON object"); ai_cycle's per-section calls on
+        # the same model succeed with headroom to spare.
         if local and route != "qwen4:35b-a3b-local":
-            attempts.append(("qwen4:35b-a3b-local", True, 2400))
+            attempts.append(("qwen4:35b-a3b-local", True, 8000))
     else:
         attempts = [
             ("dots-studio/dots-3-note-preview:free", True, 2400),
