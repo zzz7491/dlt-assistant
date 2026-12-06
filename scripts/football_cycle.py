@@ -155,6 +155,17 @@ def _request_ai(plan: dict, review: dict | None = None) -> dict:
     # the per-model daily free quota (HTTP 429 free-models-per-day).
     if local or route != "openrouter/free":
         attempts = [(route, True, 2400)]
+        # Local-route model fallback (2026-12-06): the configured route
+        # name is a repository secret last set for the retired
+        # qwen3.6 model; after the Qwen4 cutover the owner's gateway /
+        # Ollama answers it with HTTP 404 "model not found", which left
+        # every football AI section pending. On the local route, if the
+        # configured name fails, retry once with the current production
+        # local model name. The proper long-term fix is updating the
+        # DLT_AI_MODEL secret; this keeps the cycle self-healing until
+        # then, exactly like the multi-attempt free-route chain below.
+        if local and route != "qwen4:35b-a3b-local":
+            attempts.append(("qwen4:35b-a3b-local", True, 2400))
     else:
         attempts = [
             ("dots-studio/dots-3-note-preview:free", True, 2400),
