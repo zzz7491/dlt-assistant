@@ -1,3 +1,12 @@
+## 2026-12-07 — 足彩 cancelled 先行缓解（ai_pick 硬超时＋模型名兜底对齐，不动工作流）
+
+- 现象：2026-12-06 大修复后足彩慢轮次仍撞 job 的 timeout-minutes: 12 硬顶被 cancelled（12-06 16:52 run 47630162991、12-07 06:01 run 47707517403，两轮均死在第 8 步「写入 D1」途中、总时长恰 12m15s）；诊断见仓库外档案 football-cancel-diagnosis-20261207.md。治本仍是所有者推送 c05c6a2（超时 12→20＋推送竞态重试），本轮只做不动工作流文件的先行缓解：只降撞顶概率、不清零。
+- 缓解一（硬超时＋可降级，src/common/ai_pick.py）：公共入口 pick/pick_trend/synthesize 进入时设 60 秒总预算（CALL_BUDGET_SECS，嵌套调用共用最外层截止）；_call/_chat_text 每次 HTTP 请求超时被剩余预算封顶、单请求不再超过 60 秒（旧本地通道为 100 秒）；预算耗尽即返回 None 跳过 AI 出号，调用方走 A/B 静态路径完成本轮写入。走势分段链预算耗尽时剩余段按既有 P5 缺段降级处理。复盘通道 src/common/review_cycle.py 的 request_improvement 同步对齐：三次反馈重试共用 60 秒总预算、单请求超时封顶，耗尽抛 RuntimeError 由调用方 fail-open。
+- 缓解二（模型名兜底对齐）：核查确认 fa458f6 的本地路由兜底此前只覆盖 scripts/football_cycle.py，ai_pick 的 _env_chain 未覆盖——DLT_AI_MODEL 旧名在网关保名映射缺席时会被 404、ai_pick 各策略静默全灭。已补齐：_env_chain 在本地路由（非 OpenRouter）且已配置模型名时，把当前生产模型 qwen4:35b-a3b-local 追加为兜底 attempt（首选成功时不触发）；request_improvement 通道侧失败时下一次尝试顺延到兜底名。治本仍是更新 DLT_AI_MODEL 密钥本身（待所有者处理）。
+- 验证：足彩四件套测试（test_football_module/test_football_ai_route/test_ai_pick_trend_degrade/test_review_cycle，共 49 项）全过；全量 504 项失败集合与改动前基线逐项相同（49 项既有环境性失败），零新增回归。针对性自验：挂死端点下 pick() 在预算内降级返回 None、逐请求超时被剩余预算封顶（实测序列 2s/1s @预算 3s）；request_improvement 预算耗尽按时抛 call_budget_exhausted 走 fail-open。
+- 待生产观察：推送后下一轮足彩运行的 conclusion、总时长与步 8 时长，结果补记于诊断文件「缓解执行」节，不提前宣称见效。
+- 回滚：revert 本提交即恢复（均为超时封顶与兜底追加，不改出号口径与数据结构）。
+
 ## 2026-12-06 — 足彩断档五周治本（白名单对齐＋期号解搁浅＋本地模型兜底）
 
 - 现象：足彩自 2026-10-24 后无一次全绿运行，正式站自约 10-30 起一直展示已开奖的 26143 期，26152–26178 共 27 期未发布，当前 26179 亦未发；AI 解读自 26150 期起缺失。此故障不在任何看守清单内、discovery 与 AI 双双静默降级，由新设产出核对岗 2026-12-06 首检抓获，诊断报告见仓库外档案（emergency-plans/dlt-football-failure-20261206.md）。
