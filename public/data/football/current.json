@@ -3,7 +3,7 @@
   "sale_start": "2026-12-04T20:00:00+08:00",
   "sale_end": "2026-12-06T21:30:00+08:00",
   "draw_date": "2026-12-07",
-  "status": "on_sale",
+  "status": "settled",
   "matches": [
     {
       "order": 1,
@@ -19,28 +19,62 @@
       "home_rank": 13,
       "away_rank": 16,
       "probabilities": {
-        "3": 0.4118,
+        "3": 0.4149,
         "1": 0.2822,
-        "0": 0.306
+        "0": 0.3029
       },
       "factors": {
         "available": [
           "market",
           "home_away",
-          "ranking"
+          "ranking",
+          "recent_form",
+          "head_to_head",
+          "rest_days"
         ],
         "unavailable": [
-          "recent_form",
-          "injuries",
-          "rest_days",
-          "head_to_head"
+          "injuries"
         ],
-        "uncertainty": 0.8942,
-        "data_completeness": 0.4286
+        "uncertainty": 0.908,
+        "data_completeness": 0.8571
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.1058,
+      "confidence": 0.112,
+      "dynamics": {
+        "home": {
+          "form_last10": {
+            "played": 10,
+            "w": 4,
+            "d": 2,
+            "l": 4,
+            "points": 14,
+            "gf": 12,
+            "ga": 15
+          },
+          "rest_days": 3,
+          "last_match_date": "2026-12-03"
+        },
+        "away": {
+          "form_last10": {
+            "played": 10,
+            "w": 2,
+            "d": 5,
+            "l": 3,
+            "points": 11,
+            "gf": 9,
+            "ga": 10
+          },
+          "rest_days": 2,
+          "last_match_date": "2026-12-04"
+        },
+        "head_to_head": {
+          "meetings": 43,
+          "home_wins": 22,
+          "draws": 8,
+          "away_wins": 13
+        }
+      },
       "sfc_choices": [
         "3",
         "1"
@@ -134,62 +168,28 @@
       "home_rank": 10,
       "away_rank": 1,
       "probabilities": {
-        "3": 0.2523,
+        "3": 0.2303,
         "1": 0.2722,
-        "0": 0.4755
+        "0": 0.4975
       },
       "factors": {
         "available": [
           "market",
           "home_away",
-          "ranking",
-          "recent_form",
-          "head_to_head",
-          "rest_days"
+          "ranking"
         ],
         "unavailable": [
-          "injuries"
+          "recent_form",
+          "injuries",
+          "rest_days",
+          "head_to_head"
         ],
-        "uncertainty": 0.8167,
-        "data_completeness": 0.8571
+        "uncertainty": 0.7747,
+        "data_completeness": 0.4286
       },
       "primary": "0",
       "secondary": "1",
-      "confidence": 0.2033,
-      "dynamics": {
-        "home": {
-          "form_last10": {
-            "played": 10,
-            "w": 5,
-            "d": 2,
-            "l": 3,
-            "points": 17,
-            "gf": 16,
-            "ga": 10
-          },
-          "rest_days": 3,
-          "last_match_date": "2026-12-04"
-        },
-        "away": {
-          "form_last10": {
-            "played": 10,
-            "w": 4,
-            "d": 6,
-            "l": 0,
-            "points": 18,
-            "gf": 15,
-            "ga": 10
-          },
-          "rest_days": 4,
-          "last_match_date": "2026-12-03"
-        },
-        "head_to_head": {
-          "meetings": 63,
-          "home_wins": 14,
-          "draws": 21,
-          "away_wins": 28
-        }
-      },
+      "confidence": 0.2253,
       "sfc_choices": [
         "0",
         "1"
@@ -209,62 +209,28 @@
       "home_rank": 16,
       "away_rank": 4,
       "probabilities": {
-        "3": 0.1788,
+        "3": 0.1833,
         "1": 0.2263,
-        "0": 0.5949
+        "0": 0.5904
       },
       "factors": {
         "available": [
           "market",
           "home_away",
-          "ranking",
-          "recent_form",
-          "head_to_head",
-          "rest_days"
+          "ranking"
         ],
         "unavailable": [
-          "injuries"
+          "recent_form",
+          "injuries",
+          "rest_days",
+          "head_to_head"
         ],
-        "uncertainty": 0.6514,
-        "data_completeness": 0.8571
+        "uncertainty": 0.6359,
+        "data_completeness": 0.4286
       },
       "primary": "0",
       "secondary": "1",
-      "confidence": 0.3686,
-      "dynamics": {
-        "home": {
-          "form_last10": {
-            "played": 10,
-            "w": 2,
-            "d": 2,
-            "l": 6,
-            "points": 8,
-            "gf": 9,
-            "ga": 19
-          },
-          "rest_days": 8,
-          "last_match_date": "2026-11-28"
-        },
-        "away": {
-          "form_last10": {
-            "played": 10,
-            "w": 6,
-            "d": 2,
-            "l": 2,
-            "points": 20,
-            "gf": 17,
-            "ga": 15
-          },
-          "rest_days": 3,
-          "last_match_date": "2026-12-03"
-        },
-        "head_to_head": {
-          "meetings": 46,
-          "home_wins": 15,
-          "draws": 18,
-          "away_wins": 13
-        }
-      },
+      "confidence": 0.3641,
       "sfc_choices": [
         "0"
       ]
@@ -500,28 +466,62 @@
       "home_rank": 4,
       "away_rank": 19,
       "probabilities": {
-        "3": 0.7608,
+        "3": 0.7528,
         "1": 0.1481,
-        "0": 0.0911
+        "0": 0.0991
       },
       "factors": {
         "available": [
           "market",
           "home_away",
-          "ranking"
+          "ranking",
+          "recent_form",
+          "head_to_head",
+          "rest_days"
         ],
         "unavailable": [
-          "recent_form",
-          "injuries",
-          "rest_days",
-          "head_to_head"
+          "injuries"
         ],
-        "uncertainty": 0.3873,
-        "data_completeness": 0.4286
+        "uncertainty": 0.3953,
+        "data_completeness": 0.8571
       },
       "primary": "3",
       "secondary": "1",
-      "confidence": 0.6127,
+      "confidence": 0.6047,
+      "dynamics": {
+        "home": {
+          "form_last10": {
+            "played": 10,
+            "w": 7,
+            "d": 0,
+            "l": 3,
+            "points": 21,
+            "gf": 22,
+            "ga": 16
+          },
+          "rest_days": 6,
+          "last_match_date": "2026-12-01"
+        },
+        "away": {
+          "form_last10": {
+            "played": 10,
+            "w": 2,
+            "d": 1,
+            "l": 7,
+            "points": 7,
+            "gf": 9,
+            "ga": 21
+          },
+          "rest_days": 9,
+          "last_match_date": "2026-11-28"
+        },
+        "head_to_head": {
+          "meetings": 39,
+          "home_wins": 23,
+          "draws": 8,
+          "away_wins": 8
+        }
+      },
       "sfc_choices": [
         "3"
       ]
@@ -730,62 +730,28 @@
       "home_rank": 12,
       "away_rank": 6,
       "probabilities": {
-        "3": 0.367,
+        "3": 0.4082,
         "1": 0.2556,
-        "0": 0.3774
+        "0": 0.3362
       },
       "factors": {
         "available": [
           "market",
           "home_away",
-          "ranking",
-          "recent_form",
-          "head_to_head",
-          "rest_days"
+          "ranking"
         ],
         "unavailable": [
-          "injuries"
+          "recent_form",
+          "injuries",
+          "rest_days",
+          "head_to_head"
         ],
-        "uncertainty": 0.9896,
-        "data_completeness": 0.8571
+        "uncertainty": 0.928,
+        "data_completeness": 0.4286
       },
       "primary": "0",
       "secondary": "3",
-      "confidence": 0.0104,
-      "dynamics": {
-        "home": {
-          "form_last10": {
-            "played": 10,
-            "w": 2,
-            "d": 3,
-            "l": 5,
-            "points": 9,
-            "gf": 17,
-            "ga": 21
-          },
-          "rest_days": 7,
-          "last_match_date": "2026-11-30"
-        },
-        "away": {
-          "form_last10": {
-            "played": 10,
-            "w": 5,
-            "d": 2,
-            "l": 3,
-            "points": 17,
-            "gf": 16,
-            "ga": 9
-          },
-          "rest_days": 9,
-          "last_match_date": "2026-11-28"
-        },
-        "head_to_head": {
-          "meetings": 29,
-          "home_wins": 14,
-          "draws": 9,
-          "away_wins": 6
-        }
-      },
+      "confidence": 0.072,
       "sfc_choices": [
         "0"
       ]
@@ -971,17 +937,38 @@
       "url": "https://www.okooo.com/zucai/26179/"
     }
   },
+  "results": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "3",
+    "1",
+    "3",
+    "3",
+    "0",
+    "0",
+    "0",
+    "3",
+    "3",
+    "3"
+  ],
   "ai": {
     "status": "completed",
     "title": "AI 综合分析",
     "sections": {
-      "overview": "第26179期方案结构复核与风险提示\n\n---\n\n## 一、期次与时间约束\n\n- 期号：第26179期，共14场，场次身份已与官方公告固定。\n- 停售时间：2026-12-06 21:30（北京时间）。\n- 提示：停售前须再次核对官方是否发生场次延期、改期或替换；本评审只基于给定证据，不引入任何场外信息。\n\n---\n\n## 二、证据边界：本评审能说什么、不能说什么\n\n**方法链条（给定）**：市场相对概率 → 同联赛排名差 → 主客场保守先验 → 用结果差距衡量分歧。\n\n必须明确三点：\n\n1. 上述输出是**方案内部的相对排序与分歧度量**，用于决定“哪几场值得多花注数”，**不是真实胜率**，也不能换算成命中率承诺。\n2. 本期**11/14场**具备市场、排名、主客场、近期状态、休息天数、交锋记录六类因子；**伤停因缺乏结构化可靠来源，整体不参与计算**。这意味着所有结论都建立在“阵容信息缺位”的前提上。\n3. 给定证据**未指明哪3场因子不全**。这是本次复核最需要人工补齐的缺口（见第六节）。\n\n---\n\n## 三、14场方案结构核算（算术自洽）\n\n| 项目 | 数值 | 核算式",
-      "r9_reason": "任选九只保留相对置信差更清晰的9场：2、3、4、5、6、7、8、10、11场。",
-      "risk": "足球赛果受阵容、临场状态和突发事件影响；指数会变化，任何方案均不保证中奖，停售前应复核官方场次调整。",
-      "sfc_reason": "14场方案对分歧最大的5场采用双选，其余采用单选；共展开32注，基本金额64元。"
+      "overview": "本期方案已冻结并完成赛后核验：14场覆盖命中9/14，任选九命中4/9。以下只做**事前取舍的逻辑复盘**，不追加、不修改任何号码，也不对未给出的赛果做任何推断。",
+      "r9_reason": "任选九只保留2、3、4、5、6、7、8、10、11场，理由是这9场的相对置信差更清晰。但11场同时出现在重点防范名单中，说明R9池的筛选标准与14场双选标准存在口径冲突——防范名单代表分歧大、不确定性高，而R9要求9场全对，把高不确定性场次留在池内会显著拉低整体命中概率。",
+      "review": "## 一、口径与边界\n\n本复盘只使用给定证据：市场相对概率、同联赛排名差、主客场保守先验、近期状态、休息天数、交锋记录。**伤停无结构化来源，未参与计算**；14场中有4场信息不全。相对概率是辅助比较工具，不是真实胜率，这一点在解释结果时同样成立。\n\n## 二、14场方案的结构逻辑\n\n方案形态是 **5场双选 + 9场单选 = 2^5 = 32注，基本金额64元**。这是一个典型的\"低成本广覆盖\"结构：\n\n- 双选场次全部投放在分歧度量最大的5场（1、3、9、11、14），即市场倾向、排名差、主客场先验三者方向不一致或差距过小的对阵；\n- 其余9场按相对置信差较大的方向做单选，用最小的成本换取对\"清晰场\"的完整覆盖；\n- 32注覆盖的是3^14种结果组合中的32种，**覆盖容量本身就很薄**——这是事前就确定的结构性事实，不是赛后才能发现的问题。\n\n换句话说，这套方案的设计前提是：9个单选场全部走对，5个双选场至少各中一个。只要单选场出现5个意外，方案即告失守。9/14的结果说明实际失守场次达到了这个结构性上限。\n\n## 三、五场双选的事前理由\n\n给定证据未提供逐场因子数值，因此只能复",
+      "risk": "足球赛果受阵容、临场状态和突发事件影响；指数会变化，任何方案均不保证中奖。本期伤停未纳入计算，4场信息不全，属于事前已知盲区。停售前应复核官方场次调整。本复盘不承诺中奖，也不构成对未来说明。",
+      "sfc_reason": "14场对分歧最大的5场（1埃弗顿vs富勒姆、3热刺vs阿森纳、9赫塔费vs巴伦西亚、11特鲁瓦vs里昂、14法马利vs维塞乌）采用双选，其余9场单选，共32注64元。双选场次的选择依据是市场相对概率、排名差与主客场先验三者给出的方向不一致或差距过小，属于事前分歧度量的直接输出。"
     }
   },
   "review": {
-    "status": "pending"
+    "status": "completed",
+    "sfc_hits": 9,
+    "sfc_total": 14,
+    "ren9_hits": 4,
+    "ren9_total": 9
   }
 }
