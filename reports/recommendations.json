@@ -3899,5 +3899,88 @@
         "sum_span_match": 100.0
       }
     }
+  },
+  {
+    "date": "2026-12-07",
+    "target_issue": "26141",
+    "strategy": "A-均衡统计型",
+    "idx": 0,
+    "front": [
+      11,
+      14,
+      22,
+      28,
+      29
+    ],
+    "back": [
+      6,
+      9
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "target_issue": "26141",
+    "strategy": "B-冷热组合型",
+    "idx": 0,
+    "front": [
+      2,
+      11,
+      16,
+      24,
+      25
+    ],
+    "back": [
+      4,
+      12
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "target_issue": "26141",
+    "strategy": "D-综合评分型",
+    "idx": 0,
+    "front": [
+      25,
+      11,
+      14,
+      22,
+      21
+    ],
+    "back": [
+      9,
+      7
+    ],
+    "model_version": "C-2-D-v1",
+    "score_total": 41.71,
+    "basis": {
+      "heat": 16.86,
+      "missing": 80.0,
+      "trend": 49.43,
+      "inherit": 0.0,
+      "structure": {
+        "inherit_match": 56.16,
+        "odd_even_match": 35.9,
+        "big_small_match": 0.0,
+        "zone_match": 19.95,
+        "sum_span_match": 100.0
+      }
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "target_issue": "26141",
+    "strategy": "F-综合AI型",
+    "idx": 0,
+    "front": [
+      11,
+      14,
+      22,
+      25,
+      29
+    ],
+    "back": [
+      6,
+      9
+    ]
   }
 ]

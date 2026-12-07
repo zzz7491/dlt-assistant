@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "game_id": "dlt",
-  "updated_at": "2026-12-07T10:50:54.708411+00:00",
+  "updated_at": "2026-12-07T14:00:40.609387+00:00",
   "analysis": {
     "status": "completed",
     "model": "qwen3.6:35b-a3b",
@@ -379,14 +379,18 @@
     "reviewed_at": "2026-12-05T14:12:32.085469+00:00"
   },
   "statuses": {
-    "review": "completed",
-    "analysis": "completed"
+    "review": "http_404",
+    "analysis": "http_404"
+  },
+  "degraded": {
+    "analysis": "review_stale"
   },
   "diag": {
     "counts": {
       "review": {
         "unverified_numeric": 69,
-        "forbidden": 1
+        "forbidden": 1,
+        "http": 1
       },
       "reflection": {
         "empty_content": 13,
@@ -397,21 +401,29 @@
         "unverified_numeric": 14,
         "forbidden": 1,
         "schema": 3,
-        "promise": 1
+        "promise": 1,
+        "http": 1
       }
     },
     "last_failure": {
-      "at": "2026-12-07T10:50:57.012676+00:00",
-      "kind": "reflection",
-      "section": "-",
+      "at": "2026-12-07T14:00:44.130519+00:00",
+      "kind": "analysis",
+      "section": "overview",
       "category": "http",
       "reason": "http_404"
     },
     "run_failures": [
       {
-        "at": "2026-12-07T10:50:57.012676+00:00",
-        "kind": "reflection",
-        "section": "-",
+        "at": "2026-12-07T14:00:42.600979+00:00",
+        "kind": "review",
+        "section": "summary",
+        "category": "http",
+        "reason": "http_404"
+      },
+      {
+        "at": "2026-12-07T14:00:44.130519+00:00",
+        "kind": "analysis",
+        "section": "overview",
         "category": "http",
         "reason": "http_404"
       }
