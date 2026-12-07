@@ -24,12 +24,53 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import urllib.request
 import urllib.error
 
 BASE_URL_FALLBACK = "https://openrouter.ai/api/v1"
 MODEL_FALLBACK = "deepseek/deepseek-chat"
+LOCAL_MODEL_FALLBACK = "qwen4:35b-a3b-local"
 TIMEOUT_SECS = 60
+
+# 单次调用硬超时（2026-12-07，足彩 cancelled 先行缓解）：公共入口
+# （pick / pick_trend / synthesize）进入时给整次调用设 CALL_BUDGET_SECS
+# 的总截止，_call / _chat_text 的每次 HTTP 请求超时被剩余预算封顶，
+# 单请求本身也不超过 TIMEOUT_SECS；预算耗尽即放弃本次 AI 出号返回
+# None（调用方走静态路径完成本轮），不许拖住调用方整轮。背景：足彩
+# 工作流 job 硬顶 12 分钟，步 8 的四彩种钩子经 Tailscale 调本地模型，
+# 旧版单请求超时 100s 且多层重试叠加，慢轮次把步 8 拖过 job 上限被
+# cancelled（诊断 football-cancel-diagnosis-20261207）。嵌套调用
+# （pick_trend → 分段研判 → _call）共用最外层截止，不叠加预算。
+CALL_BUDGET_SECS = 60
+_deadline: float | None = None
+
+
+class _call_budget:
+    """最外层公共调用设定总截止；内层嵌套调用共用同一截止。"""
+
+    def __enter__(self):
+        global _deadline
+        self._outer = _deadline
+        if _deadline is None:
+            _deadline = time.monotonic() + CALL_BUDGET_SECS
+        return self
+
+    def __exit__(self, *exc):
+        global _deadline
+        _deadline = self._outer
+        return False
+
+
+def _budget_timeout(cap: int) -> int | None:
+    """本次 HTTP 请求可用超时（秒）：无预算时为 cap；有预算时被剩余
+    时间封顶；预算耗尽返回 None，调用方应立即放弃本次 AI 调用。"""
+    if _deadline is None:
+        return cap
+    remaining = _deadline - time.monotonic()
+    if remaining <= 0:
+        return None
+    return max(1, min(cap, int(remaining)))
 
 # 各彩种出号规则（与现有代码的合法范围一致）
 RULES = {
@@ -91,6 +132,14 @@ def _env_chain(local: bool = False) -> tuple[str | None, str, list[str]]:
     models = [model_env] if model_env else []
     if base.startswith("https://openrouter.ai") and MODEL_FALLBACK not in models:
         models.append(MODEL_FALLBACK)
+    if models and not base.startswith("https://openrouter.ai") \
+            and LOCAL_MODEL_FALLBACK not in models:
+        # 本地路由模型名兜底（2026-12-07，与 scripts/football_cycle.py
+        # fa458f6 对齐，此前 ai_pick 路径未覆盖）：DLT_AI_MODEL 密钥仍是
+        # Qwen4 换代时退役的旧名，网关保名映射不在时本地路由以 404 拒掉
+        # 首选名，ai_pick 各策略会静默全灭；把当前生产模型名追加为兜底
+        # attempt（首选成功时不触发）。治本仍是更新 DLT_AI_MODEL 密钥。
+        models.append(LOCAL_MODEL_FALLBACK)
     return (key or None), base, models
 
 
@@ -219,7 +268,8 @@ def pick(game_id: str, target_issue: str | None, summary: dict) -> dict | None:
     summary 由调用方按各彩种现有 A/B 统计口径构造（见模块 docstring），
     本函数只负责 prompt 组装、调用、校验。
     """
-    return _call(game_id, target_issue, _build_prompt(game_id, str(target_issue or "?"), summary), "C-AI智能型", local=True)
+    with _call_budget():
+        return _call(game_id, target_issue, _build_prompt(game_id, str(target_issue or "?"), summary), "C-AI智能型", local=True)
 
 
 SEGMENT_SIZE = 60
@@ -296,6 +346,9 @@ def _chat_text(key: str, base: str, models: list, prompt: str, max_tokens: int =
     for model in models:
         for _attempt in (1, 2):
             try:
+                timeout = _budget_timeout(TIMEOUT_SECS)
+                if timeout is None:
+                    return None
                 _pl = {
                     "model": model,
                     "temperature": 0.3,
@@ -307,7 +360,7 @@ def _chat_text(key: str, base: str, models: list, prompt: str, max_tokens: int =
                 }
                 if _is_local_base(base):
                     _pl["reasoning_effort"] = "none"
-                body = _post_json(url, _headers(key), _pl, timeout=100)
+                body = _post_json(url, _headers(key), _pl, timeout=timeout)
                 choices = body.get("choices") or []
                 text = ((choices[0].get("message") or {}).get("content") or "").strip() if choices else ""
                 if text:
@@ -355,6 +408,13 @@ def _pick_trend_segmented(game_id: str, target_issue: str, trend: dict) -> dict 
     if _is_local_base(base):
         digest_models = [os.environ.get("DLT_AI_DIGEST_MODEL") or "gemma3:27b"]
     for i in range(total):
+        if _budget_timeout(TIMEOUT_SECS) is None:
+            # 单次调用预算耗尽：剩余段不再发起请求，按缺段降级出号。
+            missing.extend(range(i + 1, total + 1))
+            _note_diag(game_id, "trend_segment_failed",
+                       f"budget exhausted before segment {i + 1}/{total}")
+            print(f"[ai_pick] {game_id} 走势分段预算耗尽，剩余 {total - i} 段按缺段降级")
+            break
         seg = _trend_segment(trend, i * SEGMENT_SIZE, min(n, (i + 1) * SEGMENT_SIZE))
         text = _chat_text(key, base, digest_models, _segment_prompt(game_id, i, total, seg))
         if not text:
@@ -462,7 +522,8 @@ def synthesize(game_id: str, target_issue: str, picks: list[dict],
                    "在不违反号码规则与结构均衡的前提下，合成时优先满足这条改进。")
     if prompt_sink is not None:
         prompt_sink.append(prompt)
-    result = _call(game_id, target_issue, prompt, "综合AI型")
+    with _call_budget():
+        result = _call(game_id, target_issue, prompt, "综合AI型")
     if result is not None:
         result["strategy"] = "F-综合AI型"
     else:
@@ -476,9 +537,10 @@ def pick_trend(game_id: str, target_issue: str | None, trend: dict) -> dict | No
     无密钥/失败返回 None（调用方跳过该策略）。
     """
     _key, base, _models = _env_chain()
-    if _key and _is_local_base(base):
-        return _pick_trend_segmented(game_id, str(target_issue or "?"), trend)
-    return _call(game_id, target_issue, _build_trend_prompt(game_id, str(target_issue or "?"), trend), "走势AI型")
+    with _call_budget():
+        if _key and _is_local_base(base):
+            return _pick_trend_segmented(game_id, str(target_issue or "?"), trend)
+        return _call(game_id, target_issue, _build_trend_prompt(game_id, str(target_issue or "?"), trend), "走势AI型")
 
 
 def _call(game_id: str, target_issue: str | None, prompt: str, tag: str, local: bool = False) -> dict | None:
@@ -501,6 +563,10 @@ def _call(game_id: str, target_issue: str | None, prompt: str, tag: str, local: 
     for model in models:
         for attempt in (1, 2):
             try:
+                timeout = _budget_timeout(TIMEOUT_SECS)
+                if timeout is None:
+                    print(f"[ai_pick] {game_id} 单次调用预算耗尽，跳过 {tag}（降级）")
+                    return None
                 _payload = {
                     "model": model,
                     "temperature": 0.2,
@@ -518,7 +584,7 @@ def _call(game_id: str, target_issue: str | None, prompt: str, tag: str, local: 
                 body = _post_json(
                     url,
                     headers,
-                    timeout=100 if chan == "local" else TIMEOUT_SECS,
+                    timeout=timeout,
                     payload=_payload,
                 )
                 choices = body.get("choices") or []

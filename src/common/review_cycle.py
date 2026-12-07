@@ -24,6 +24,7 @@ import datetime
 import json
 import re
 import subprocess
+import time
 from decimal import Decimal
 from pathlib import Path
 
@@ -179,10 +180,19 @@ def request_improvement(game_id: str, facts: dict, prior: dict | None) -> dict:
     url = f"{base}/chat/completions"
     last = "provider_unavailable"
     feedback = "首次请求"
+    # 单次调用硬超时（2026-12-07，与 ai_pick 的 CALL_BUDGET_SECS 对齐）：
+    # 三次反馈重试共用一个总预算，单请求超时被剩余预算封顶；预算耗尽
+    # 即抛 RuntimeError 由调用方 fail-open，不许拖住写 D1 的整轮。
+    deadline = time.monotonic() + ai_pick.CALL_BUDGET_SECS
+    model_idx = 0
     for _attempt in range(3):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            last = "call_budget_exhausted"
+            break
         try:
             payload = {
-                "model": models[0],
+                "model": models[model_idx],
                 "temperature": 0.2,
                 "max_tokens": 800,
                 "messages": [
@@ -192,7 +202,8 @@ def request_improvement(game_id: str, facts: dict, prior: dict | None) -> dict:
             }
             if not base.startswith("https://openrouter.ai"):
                 payload["reasoning_effort"] = "none"
-            body = ai_pick._post_json(url, ai_pick._headers(key), payload, timeout=100)
+            body = ai_pick._post_json(url, ai_pick._headers(key), payload,
+                                      timeout=max(1, min(60, int(remaining))))
             choices = body.get("choices") or []
             content = (choices[0].get("message") or {}).get("content") if choices else ""
             if not content:
@@ -207,13 +218,17 @@ def request_improvement(game_id: str, facts: dict, prior: dict | None) -> dict:
             if prior is None and checked["verdict"]:
                 checked["verdict"] = ""
             return {"improvement": checked["improvement"], "verdict": checked["verdict"],
-                    "model": str(body.get("model") or models[0])[:180]}
+                    "model": str(body.get("model") or models[model_idx])[:180]}
         except (ValueError, KeyError, TypeError, IndexError) as exc:
             last = "invalid_response"
             reason = str(exc) if re.fullmatch(r"[a-z_0-9 .]{1,90}", str(exc)) else "json_or_schema_error"
             feedback = reason + "；请只用证据中的数字或不写数字，删去任何承诺性表述。"
         except Exception:
             last = "connection_error"
+            # 通道侧失败（如首选模型名被网关 404）：下一次尝试顺延到
+            # _env_chain 追加的兜底模型名（fa458f6 口径，2026-12-07 补齐）。
+            if model_idx + 1 < len(models):
+                model_idx += 1
     raise RuntimeError(last)
 
 
