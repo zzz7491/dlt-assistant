@@ -16,9 +16,6 @@
       9
     ],
     "score": null,
-    "reason": null,
-    "is_primary": false,
-    "source": "reports/recommendations.json",
     "final_score": 41.15,
     "final_breakdown": {
       "base": 64.0,
@@ -36,7 +33,10 @@
       "stage": "stable",
       "effective_sample": 48
     },
-    "final_rank": 3
+    "final_rank": 4,
+    "is_primary": false,
+    "reason": null,
+    "source": "reports/recommendations.json"
   },
   {
     "date": "2026-12-07",
@@ -55,9 +55,6 @@
       12
     ],
     "score": null,
-    "reason": null,
-    "is_primary": false,
-    "source": "reports/recommendations.json",
     "final_score": 39.68,
     "final_breakdown": {
       "base": 60.0,
@@ -75,7 +72,10 @@
       "stage": "stable",
       "effective_sample": 48
     },
-    "final_rank": 4
+    "final_rank": 5,
+    "is_primary": false,
+    "reason": null,
+    "source": "reports/recommendations.json"
   },
   {
     "date": "2026-12-07",
@@ -94,9 +94,6 @@
       7
     ],
     "score": 41.71,
-    "reason": "含超平均遗漏回补信号；和值/跨度贴合历史高频区间",
-    "is_primary": false,
-    "source": "reports/recommendations.json",
     "final_score": 43.54,
     "final_breakdown": {
       "base": 68.0,
@@ -114,27 +111,30 @@
       "stage": "stable",
       "effective_sample": 48
     },
-    "final_rank": 2
+    "final_rank": 3,
+    "is_primary": false,
+    "reason": "含超平均遗漏回补信号；和值/跨度贴合历史高频区间",
+    "source": "reports/recommendations.json"
   },
   {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "target_issue": "26141",
-    "strategy": "F-综合AI型",
+    "strategy": "E-走势AI型",
     "idx": 0,
     "front": [
-      11,
-      14,
-      22,
-      25,
-      29
+      5,
+      12,
+      17,
+      24,
+      32
     ],
     "back": [
-      6,
+      5,
       9
     ],
     "score": null,
-    "reason": "本期推荐理由暂未生成（缺少可追溯的统计依据）。",
-    "is_primary": true,
+    "reason": null,
+    "is_primary": false,
     "source": "reports/recommendations.json",
     "final_score": 47.0,
     "final_breakdown": {
@@ -153,7 +153,45 @@
       "stage": "stable",
       "effective_sample": 48
     },
+    "final_rank": 1
+  },
+  {
+    "date": "2026-12-07",
+    "target_issue": "26141",
+    "strategy": "F-综合AI型",
+    "idx": 0,
+    "front": [
+      11,
+      14,
+      22,
+      25,
+      29
+    ],
+    "back": [
+      6,
+      9
+    ],
+    "score": null,
+    "final_score": 47.0,
+    "final_breakdown": {
+      "base": 60.0,
+      "history": 50.0,
+      "recent": 20.0,
+      "structure": 50.0,
+      "risk": 0.0,
+      "weights": {
+        "base": 0.4,
+        "history": 0.2,
+        "recent": 0.15,
+        "structure": 0.2
+      },
+      "degraded": false,
+      "stage": "stable",
+      "effective_sample": 48
+    },
     "final_rank": 1,
+    "is_primary": true,
+    "reason": "本期推荐理由暂未生成（缺少可追溯的统计依据）。",
     "explanation": {
       "explanation_version": "1.1",
       "strategy_type": "unknown",
@@ -164,6 +202,7 @@
       "generated_from": [],
       "reason_status": "unavailable",
       "disclaimer": "本解释仅描述内部算法如何构造候选组合，不代表任何号码会中奖，亦不构成预测。"
-    }
+    },
+    "source": "reports/recommendations.json"
   }
 ]
