@@ -84,7 +84,7 @@ jobs:
             test $i -eq 3 && exit 1
             sleep 5
           done
-            - name: Cloudflare生产账号检查
+      - name: Cloudflare生产账号检查
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
