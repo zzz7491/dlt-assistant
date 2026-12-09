@@ -431,7 +431,7 @@ def ensure_reviews(game_id: str, history: list[dict], fetch_picks=None,
 # 工作流全局安装的钉版 wrangler，回退同钉版 npx，不再 @latest 冷下载。
 WRANGLER_CMD = (
     "wrangler" if shutil.which("wrangler")
-    else "npx --yes wrangler@3.114.17"
+    else "npx --yes wrangler@latest"
 )
 
 

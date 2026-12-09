@@ -67,7 +67,7 @@ SCHEMA = [
 # 保持一致，升级时两处同改。
 WRANGLER_CMD = (
     "wrangler" if shutil.which("wrangler")
-    else "npx --yes wrangler@3.114.17"
+    else "npx --yes wrangler@latest"
 )
 
 
