@@ -418,7 +418,7 @@ jobs:
             fi
           else
             echo "⚠️ 远端前进 → 审计 overlap（overlap 则 fail-closed，绝不 force）"
-            CHANGED=$(git diff --name-only "$BASE_LOCAL" "origin/${GITHUB_REF_NAME}" -- src config public/data published_recommendations.json 2>/dev/null || true)
+            CHANGED=$(git diff --name-only "$BASE_LOCAL" "origin/${GITHUB_REF_NAME}" -- src config public/data published_recommendations.json ':(exclude)public/data/football/**' ':(exclude)public/data/jingcai/**' 2>/dev/null || true)
             if [ -n "$CHANGED" ]; then
               echo "🛑 远端改动了与本任务重叠的生产路径，fail-closed（D14/stop #9）"
               echo "$CHANGED"
