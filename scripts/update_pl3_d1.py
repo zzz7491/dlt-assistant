@@ -19,8 +19,10 @@ import datetime
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -59,6 +61,37 @@ SCHEMA = [
 ]
 
 
+# wrangler 调用口径（2026-12-09 钉版）：工作流已全局安装钉版 wrangler 时
+# 直调 PATH 上的 wrangler，不再每轮 npx 冷下载 @latest；本地无全局安装
+# 时回退到同一钉版的 npx 调用。钉版号与 football-analysis.yml 的安装步
+# 保持一致，升级时两处同改。
+WRANGLER_CMD = (
+    "wrangler" if shutil.which("wrangler")
+    else "npx --yes wrangler@3.114.17"
+)
+
+
+def _hook_timeout(cap: int) -> int:
+    """钩子外部调用的超时（秒），被共享总截止封顶。
+
+    编排方（scripts/run_lottery_hooks.py / update_dlt_d1.py）经环境变量
+    DLT_LOTTERY_HOOKS_DEADLINE（epoch 秒）给整段钩子设一个总预算
+    （120 秒），替代各入口 60–120 秒预算的串行叠加。预算耗尽抛
+    TimeoutError——调用方既有 fail-open 路径会跳过本次调用、下轮
+    补齐；未设截止时沿用原 cap。
+    """
+    raw = os.environ.get("DLT_LOTTERY_HOOKS_DEADLINE")
+    if not raw:
+        return cap
+    try:
+        remaining = float(raw) - time.time()
+    except ValueError:
+        return cap
+    if remaining <= 0:
+        raise TimeoutError("lottery hooks shared budget exhausted")
+    return max(1, min(cap, int(remaining)))
+
+
 def _sql_text(value) -> str:
     if not isinstance(value, str):
         value = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
@@ -68,12 +101,13 @@ def _sql_text(value) -> str:
 def pl3_d1_latest() -> int | None:
     """MAX(issue_num) in D1; None when the table does not exist yet."""
     cmd = (
-        "npx --yes wrangler@latest d1 execute dlt-draws --remote "
+        f"{WRANGLER_CMD} d1 execute dlt-draws --remote "
         '--command "SELECT MAX(issue_num) AS m FROM pl3_draws;"'
     )
     try:
         proc = subprocess.run(
-            cmd, shell=True, capture_output=True, text=True, timeout=120
+            cmd, shell=True, capture_output=True, text=True,
+            timeout=_hook_timeout(120)
         )
     except Exception:
         return 0

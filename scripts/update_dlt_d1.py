@@ -139,6 +139,14 @@ def main() -> int:
 
 if __name__ == "__main__":
     _rc = main()
+    # 四彩种钩子共享总截止（2026-12-09）：整段共用 120 秒总预算，替代
+    # 各入口 60–120 秒预算的串行叠加；各钩子与 review_cycle 经
+    # DLT_LOTTERY_HOOKS_DEADLINE 读取，耗尽即跳过、下轮补齐。
+    import os as _os
+    import time as _time
+
+    _os.environ.setdefault(
+        "DLT_LOTTERY_HOOKS_DEADLINE", str(_time.time() + 120))
     # 双色球同步（Phase 15）：追加到同一份 update_d1.sql，全程尽力而为。
     try:
         from scripts.update_ssq_d1 import append_ssq_updates
