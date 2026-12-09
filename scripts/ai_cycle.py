@@ -19,7 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent
 VERSION = 'dlt-ai-cycle-v6'
 # Current production local model (Qwen4 cutover, 2026-12-06). Used only as
 # the local-route fallback when the configured route name 404s; see the
-# fallback branch in request_analysis.
+# fallback branch in request_analysis. Fallback target verified live on
+# 2026-12-09: Ollama native /api/chat with think=False and a strict schema
+# returns 200 under this name, while the retired name returns 404.
 LOCAL_MODEL_FALLBACK = 'qwen4:35b-a3b-local'
 FORBIDDEN = ['随机生成','随机基线','回归均衡','稳定性存疑','捕获能力','号码无重合','号码本身无重叠',r'预算.{0,8}合理','近期走势','市场环境','表现均衡','可接受范围']
 RULE_SOURCE = 'https://m.lottery.gov.cn/ksjz/m/yxgz_dlt/'
