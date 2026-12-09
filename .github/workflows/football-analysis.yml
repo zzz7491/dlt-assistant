@@ -35,6 +35,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # 2026-12-10 自撞修复：checkout 默认按运行创建时的 SHA 检出，
+          # concurrency 排队轮真正启动时该 SHA 已过期——前一轮 chore
+          # 提交落仓后，本轮提交步 rebase 同名数据文件必冲突
+          # （run 48341058170 实证）。显式 ref: master 改按运行启动
+          # 时的分支最新头检出，前轮提交成为祖先、不再相撞。
+          ref: master
           fetch-depth: 0
       - name: 连接 Tailscale（直达本地模型）
         uses: tailscale/github-action@v3
@@ -108,8 +114,31 @@ jobs:
           # Push-race hardening (2026-12-06): the DLT workflow pushes to
           # the same master branch; on a rejected push, rebase onto the
           # new tip and retry instead of failing the whole run.
+          # Self-race hardening (2026-12-10): if the rebase conflicts ONLY
+          # on this pipeline's own regenerated data files (football /
+          # jingcai), resolve those files wholesale in favour of this
+          # run's output and continue the rebase; a conflict touching
+          # any other path stays fail-closed (abort + exit 1), exactly
+          # as before.
           for attempt in 1 2 3; do
-            git pull --rebase origin master
+            if ! git pull --rebase origin master; then
+              CONFLICTS=$(git diff --name-only --diff-filter=U || true)
+              FOREIGN=$(printf '%s\n' "$CONFLICTS" | grep -v -E '^(public/data/football/|public/data/jingcai/|data/football/)' || true)
+              if [ -z "$CONFLICTS" ] || [ -n "$FOREIGN" ]; then
+                echo "git pull --rebase conflict outside football data paths, fail-closed:"
+                echo "$CONFLICTS"
+                git rebase --abort || true
+                exit 1
+              fi
+              echo "rebase conflict only on football data files; resolving with this run's output:"
+              echo "$CONFLICTS"
+              printf '%s\n' "$CONFLICTS" | while IFS= read -r f; do
+                [ -n "$f" ] || continue
+                git checkout --theirs -- "$f"
+                git add -- "$f"
+              done
+              GIT_EDITOR=true git rebase --continue
+            fi
             if git push origin HEAD:master; then
               break
             fi
