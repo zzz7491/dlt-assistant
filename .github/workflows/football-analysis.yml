@@ -44,11 +44,6 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
-      - name: 安装 wrangler（钉版，一次装好）
-        # 2026-12-09 钉版：替代各处 npx --yes wrangler@latest 每轮冷下载
-        # （步内脚本同理直调 PATH 上的 wrangler）。scripts 侧 WRANGLER_CMD
-        # 的钉版号与此处保持一致，升级时两处同改。
-        run: npm install -g wrangler@3.114.17
       - name: 生成足彩分析与AI解读
         env:
           DLT_AI_API_KEY: ${{ secrets.DLT_AI_API_KEY }}
@@ -68,8 +63,8 @@ jobs:
             exit 0
           fi
           python scripts/write_football_d1.py
-          wrangler d1 execute dlt-draws --remote --file=migrations/0002_football_current.sql
-          wrangler d1 execute dlt-draws --remote --file=.verify_tmp/football_current_d1.sql
+          npx --yes wrangler@latest d1 execute dlt-draws --remote --file=migrations/0002_football_current.sql
+          npx --yes wrangler@latest d1 execute dlt-draws --remote --file=.verify_tmp/football_current_d1.sql
       - name: 四彩种晚间开奖兜底（独立步，与足彩发布解耦）
         # 2026-12-09：原先四个钩子内嵌在 write_football_d1.py 的生成
         # 阶段串行执行，外部调用（冷启动 wrangler 查 D1＋本地模型 AI）
@@ -95,7 +90,7 @@ jobs:
           fi
           python scripts/run_lottery_hooks.py
           if [ -s .verify_tmp/lottery_evening_d1.sql ]; then
-            wrangler d1 execute dlt-draws --remote --file=.verify_tmp/lottery_evening_d1.sql
+            npx --yes wrangler@latest d1 execute dlt-draws --remote --file=.verify_tmp/lottery_evening_d1.sql
           else
             echo "本轮无四彩种增量 SQL，跳过执行"
           fi
@@ -142,6 +137,6 @@ jobs:
             echo "未配置Cloudflare密钥，跳过部署"
             exit 0
           fi
-          wrangler pages deploy public --project-name dlt-assistant --branch master --commit-dirty=true
+          npx --yes wrangler@latest pages deploy public --project-name dlt-assistant --branch master --commit-dirty=true
       - name: 正式站足彩与大乐透隔离验收
         run: python scripts/check_football_production.py
