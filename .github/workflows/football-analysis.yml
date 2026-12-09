@@ -44,6 +44,11 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
+      - name: 安装 wrangler（钉版，一次装好）
+        # 2026-12-09 钉版：替代各处 npx --yes wrangler@latest 每轮冷下载
+        # （步内脚本同理直调 PATH 上的 wrangler）。scripts 侧 WRANGLER_CMD
+        # 的钉版号与此处保持一致，升级时两处同改。
+        run: npm install -g wrangler@3.114.17
       - name: 生成足彩分析与AI解读
         env:
           DLT_AI_API_KEY: ${{ secrets.DLT_AI_API_KEY }}
@@ -53,21 +58,47 @@ jobs:
       - name: 足彩模块测试
         run: python -m unittest tests.test_football_module -v
       - name: 当前期足彩写入D1
+        # 2026-12-09 解耦后本步回归纯生成（毫秒级）＋两次 wrangler 执行
+        # （秒级）：四彩种钩子已移出 write_football_d1.py，见下一步。
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          # C-AI智能型出号需要 LLM 通道：write_football_d1.py 的四彩种钩子
-          #（_append_lottery_updates）会调 ai_pick。复用现有 secrets，无需新建。
-          DLT_AI_API_KEY: ${{ secrets.DLT_AI_API_KEY }}
-          DLT_AI_BASE_URL: ${{ secrets.DLT_AI_BASE_URL }}
-          DLT_AI_MODEL: ${{ secrets.DLT_AI_MODEL }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "未配置Cloudflare密钥，保留静态文件降级路径"
             exit 0
           fi
           python scripts/write_football_d1.py
-          npx --yes wrangler@latest d1 execute dlt-draws --remote --file=migrations/0002_football_current.sql
-          npx --yes wrangler@latest d1 execute dlt-draws --remote --file=.verify_tmp/football_current_d1.sql
+          wrangler d1 execute dlt-draws --remote --file=migrations/0002_football_current.sql
+          wrangler d1 execute dlt-draws --remote --file=.verify_tmp/football_current_d1.sql
+      - name: 四彩种晚间开奖兜底（独立步，与足彩发布解耦）
+        # 2026-12-09：原先四个钩子内嵌在 write_football_d1.py 的生成
+        # 阶段串行执行，外部调用（冷启动 wrangler 查 D1＋本地模型 AI）
+        # 各带 60–120 秒超时、慢时逐个烧满，多次把上一步拖过 20 分钟
+        # job 硬顶（12-09 三轮 cancelled）。现独立成步：钩子整段共享
+        # 总截止 120 秒（scripts/run_lottery_hooks.py 内下发）、step 级
+        # 超时 4 分钟兜底、continue-on-error 保证本步失败/超时绝不
+        # 影响足彩已发布结果。钩子维护的仓库历史文件仍由下一步
+        # 「提交本期公开结果」一并提交；大乐透工作流 10:00 主通道
+        # 另行兜底，语句全是 INSERT OR IGNORE，重复执行无副作用。
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # 钩子内 C-AI 智能型出号与复盘闭环需要 LLM 通道，复用现有 secrets。
+          DLT_AI_API_KEY: ${{ secrets.DLT_AI_API_KEY }}
+          DLT_AI_BASE_URL: ${{ secrets.DLT_AI_BASE_URL }}
+          DLT_AI_MODEL: ${{ secrets.DLT_AI_MODEL }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "未配置Cloudflare密钥，跳过四彩种兜底"
+            exit 0
+          fi
+          python scripts/run_lottery_hooks.py
+          if [ -s .verify_tmp/lottery_evening_d1.sql ]; then
+            wrangler d1 execute dlt-draws --remote --file=.verify_tmp/lottery_evening_d1.sql
+          else
+            echo "本轮无四彩种增量 SQL，跳过执行"
+          fi
       - name: 提交本期公开结果
         run: |
           git config user.name "github-actions[bot]"
@@ -79,9 +110,19 @@ jobs:
           fi
           git commit -m "chore: 更新足彩AI分析"
           git status --porcelain
-          for i in 1 2 3; do
-            git pull --rebase origin master && git push origin HEAD:master && break
-            test $i -eq 3 && exit 1
+          # Push-race hardening (2026-12-06): the DLT workflow pushes to
+          # the same master branch; on a rejected push, rebase onto the
+          # new tip and retry instead of failing the whole run.
+          for attempt in 1 2 3; do
+            git pull --rebase origin master
+            if git push origin HEAD:master; then
+              break
+            fi
+            if [ "$attempt" = "3" ]; then
+              echo "git push failed after 3 attempts"
+              exit 1
+            fi
+            echo "git push rejected (attempt $attempt), retrying after rebase"
             sleep 5
           done
       - name: Cloudflare生产账号检查
@@ -101,6 +142,6 @@ jobs:
             echo "未配置Cloudflare密钥，跳过部署"
             exit 0
           fi
-          npx --yes wrangler@latest pages deploy public --project-name dlt-assistant --branch master --commit-dirty=true
+          wrangler pages deploy public --project-name dlt-assistant --branch master --commit-dirty=true
       - name: 正式站足彩与大乐透隔离验收
         run: python scripts/check_football_production.py
