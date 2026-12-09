@@ -22,7 +22,9 @@ from __future__ import annotations
 
 import datetime
 import json
+import os
 import re
+import shutil
 import subprocess
 import time
 from decimal import Decimal
@@ -183,7 +185,11 @@ def request_improvement(game_id: str, facts: dict, prior: dict | None) -> dict:
     # 单次调用硬超时（2026-12-07，与 ai_pick 的 CALL_BUDGET_SECS 对齐）：
     # 三次反馈重试共用一个总预算，单请求超时被剩余预算封顶；预算耗尽
     # 即抛 RuntimeError 由调用方 fail-open，不许拖住写 D1 的整轮。
+    # 2026-12-09：再被钩子共享总截止封顶（见 _shared_hooks_remaining）。
     deadline = time.monotonic() + ai_pick.CALL_BUDGET_SECS
+    _shared = _shared_hooks_remaining()
+    if _shared is not None:
+        deadline = min(deadline, time.monotonic() + max(0.0, _shared))
     model_idx = 0
     for _attempt in range(3):
         remaining = deadline - time.monotonic()
@@ -375,6 +381,11 @@ def ensure_reviews(game_id: str, history: list[dict], fetch_picks=None,
     changed: list[dict] = []
     rows = [r for r in history if r.get("issue")]
     for row in rows[-backfill:]:
+        _remaining = _shared_hooks_remaining()
+        if _remaining is not None and _remaining <= 0:
+            print(f"[review_cycle] {game_id} 复盘整段跳过："
+                  "钩子共享总预算已耗尽，下轮补齐")
+            break
         issue = str(row["issue"])
         existing = by_issue.get(issue)
         if existing is not None and existing.get("improvement"):
@@ -416,6 +427,40 @@ def ensure_reviews(game_id: str, history: list[dict], fetch_picks=None,
 # D1 锁定推荐读取与复盘写回 SQL
 # ---------------------------------------------------------------------------
 
+# wrangler 调用口径（2026-12-09 钉版，与 update_*_d1.py 一致）：优先直调
+# 工作流全局安装的钉版 wrangler，回退同钉版 npx，不再 @latest 冷下载。
+WRANGLER_CMD = (
+    "wrangler" if shutil.which("wrangler")
+    else "npx --yes wrangler@3.114.17"
+)
+
+
+def _shared_hooks_remaining() -> float | None:
+    """钩子共享总截止的剩余秒数；未设截止返回 None（不封顶）。
+
+    编排方（scripts/run_lottery_hooks.py / update_dlt_d1.py）经环境变量
+    DLT_LOTTERY_HOOKS_DEADLINE（epoch 秒）给整段四彩种钩子设一个总预算
+    （120 秒），替代各入口 60–120 秒预算的串行叠加（2026-12-09）。
+    """
+    raw = os.environ.get("DLT_LOTTERY_HOOKS_DEADLINE")
+    if not raw:
+        return None
+    try:
+        return float(raw) - time.time()
+    except ValueError:
+        return None
+
+
+def _hook_timeout(cap: int) -> int:
+    """同 update_*_d1._hook_timeout：被共享总截止封顶，耗尽抛 TimeoutError。"""
+    remaining = _shared_hooks_remaining()
+    if remaining is None:
+        return cap
+    if remaining <= 0:
+        raise TimeoutError("lottery hooks shared budget exhausted")
+    return max(1, min(cap, int(remaining)))
+
+
 def fetch_locked_picks_d1(game_id: str, issue: str) -> list[dict] | None:
     """经 wrangler 读 D1 {game}_recommendations 中该期的锁定推荐。
 
@@ -427,10 +472,11 @@ def fetch_locked_picks_d1(game_id: str, issue: str) -> list[dict] | None:
     else:
         sql = (f"SELECT strategy, red, blue FROM ssq_recommendations "
                f"WHERE target_issue = '{issue}';")
-    cmd = ("npx --yes wrangler@latest d1 execute dlt-draws --remote --json "
+    cmd = (f"{WRANGLER_CMD} d1 execute dlt-draws --remote --json "
            f'--command "{sql}"')
     try:
-        proc = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=120)
+        proc = subprocess.run(cmd, shell=True, capture_output=True, text=True,
+                              timeout=_hook_timeout(120))
         blob = proc.stdout or ""
         start = blob.find("[")
         payload = json.loads(blob[start:]) if start >= 0 else []
