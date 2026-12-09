@@ -17,6 +17,10 @@ from src.publisher import snapshot_hash
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = 'dlt-ai-cycle-v6'
+# Current production local model (Qwen4 cutover, 2026-12-06). Used only as
+# the local-route fallback when the configured route name 404s; see the
+# fallback branch in request_analysis.
+LOCAL_MODEL_FALLBACK = 'qwen4:35b-a3b-local'
 FORBIDDEN = ['随机生成','随机基线','回归均衡','稳定性存疑','捕获能力','号码无重合','号码本身无重叠',r'预算.{0,8}合理','近期走势','市场环境','表现均衡','可接受范围']
 RULE_SOURCE = 'https://m.lottery.gov.cn/ksjz/m/yxgz_dlt/'
 SECTIONS = {
@@ -406,6 +410,7 @@ def request_analysis(context):
     # strict schema and a bounded token budget; validate_response on the
     # merged result below stays the gatekeeper, exactly as before.
     raw={};model_refs={};model_seen=''
+    active_route=route
     round_feedback='首次请求';pending=list(SECTIONS[context['kind']])
     for _round in range(4):
         for section in [s for s in SECTIONS[context['kind']] if s in pending]:
@@ -418,13 +423,30 @@ def request_analysis(context):
                 # advertise json_schema support, so requiring every parameter
                 # 404s the route before any model runs (2026-10-22). The strict
                 # schema is still sent; validate_response stays the gatekeeper.
-                selected_route=route if route!='openrouter/free' else ['google/gemma-4-31b-it:free','nvidia/nemotron-3-super-120b-a12b:free','openrouter/free'][min(attempt,2)]
+                selected_route=active_route if active_route!='openrouter/free' else ['google/gemma-4-31b-it:free','nvidia/nemotron-3-super-120b-a12b:free','openrouter/free'][min(attempt,2)]
                 try:
                     response=_post_chat(url,key,{
                         'model':selected_route,'temperature':0 if _round==0 else 0.3,'max_tokens':3000,'reasoning':{'enabled':False},'response_format':response_format,'provider':{'require_parameters':False},
                         'messages':[{'role':'system','content':prompt+'\n若上次失败，请根据以下校验结果重写：'+feedback+'。本请求只返回「'+section+'」这一个章节，不要返回其他章节；解释所引指标的意义与取舍，数字由页面展示，无需复述或计算，禁止没有证据的评价；引用只选对应章节schema枚举内的ID。'},{'role':'user','content':json.dumps({'template':section_template,'context':context},ensure_ascii=False)}]},(10,300) if 'openrouter' not in url else (10,75))
                     if not response.ok:
                         last=f'http_{response.status_code}'
+                        # Local-route model fallback (2026-12-09; mirrors
+                        # fa458f6 in football_cycle): the DLT_AI_MODEL secret
+                        # still names the retired qwen3.6:35b-a3b, deleted
+                        # from the owner's Ollama in the 2026-12-06 Qwen4
+                        # cutover, so every local call answered 404 "model
+                        # not found" and analysis/review stayed stale from
+                        # 2026-12-06 on. On the local route, a 404 switches
+                        # the rest of this run to the current production
+                        # model instead of breaking; if the fallback itself
+                        # 404s, the break below still fails closed. The
+                        # long-term fix remains updating the DLT_AI_MODEL
+                        # secret.
+                        if (response.status_code==404 and _is_local_base(url)
+                                and active_route!=LOCAL_MODEL_FALLBACK):
+                            active_route=LOCAL_MODEL_FALLBACK
+                            print('ai_cycle_provider',context['kind'],section,'http_404','switch_route',LOCAL_MODEL_FALLBACK)
+                            continue
                         if response.status_code in (401,402,403) or (response.status_code in (400,404) and route!='openrouter/free'):break
                         if attempt<2:time.sleep(3)
                         continue

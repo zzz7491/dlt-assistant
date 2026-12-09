@@ -228,6 +228,30 @@ class AICycleTests(unittest.TestCase):
         with patch.dict('os.environ',env),patch.object(m.requests,'post',side_effect=section_post(raw,'qwen3.6:35b-a3b')):
             self.assertEqual(m.request_analysis(ctx)['status'],'completed')
 
+    def test_local_route_404_switches_to_fallback_model(self):
+        # Regression 2026-12-09: the DLT_AI_MODEL secret still names the
+        # retired qwen3.6:35b-a3b, deleted in the 2026-12-06 Qwen4 cutover;
+        # the local route answered 404 and every analysis/review staled.
+        # The cycle must switch to the production model name and complete.
+        ctx=self.context();raw=fake_response(ctx)['sections']
+        good=section_post(raw,m.LOCAL_MODEL_FALLBACK);not_found=Mock(ok=False,status_code=404)
+        seen=[]
+        def gated(url, **kwargs):
+            seen.append((kwargs.get('json') or {}).get('model'))
+            return not_found if seen[-1]!=m.LOCAL_MODEL_FALLBACK else good(url, **kwargs)
+        env={'DLT_AI_API_KEY':'TEST','DLT_AI_BASE_URL':'https://ai.mootlsv.com:9443/v1','DLT_AI_MODEL':'qwen3.6:35b-a3b'}
+        with patch.dict('os.environ',env),patch.object(m.requests,'post',side_effect=gated),patch.object(m.time,'sleep'):
+            result=m.request_analysis(ctx)
+        self.assertEqual(result['status'],'completed')
+        self.assertEqual(result['model'],m.LOCAL_MODEL_FALLBACK)
+        self.assertEqual(seen[0],'qwen3.6:35b-a3b')
+        self.assertIn(m.LOCAL_MODEL_FALLBACK,seen)
+
+    def test_local_route_fallback_also_404_fails_closed(self):
+        env={'DLT_AI_API_KEY':'TEST','DLT_AI_BASE_URL':'https://ai.mootlsv.com:9443/v1','DLT_AI_MODEL':'qwen3.6:35b-a3b'}
+        with patch.dict('os.environ',env),patch.object(m.requests,'post',return_value=Mock(ok=False,status_code=404)),patch.object(m.time,'sleep'):
+            with self.assertRaisesRegex(RuntimeError,'^http_404$'):m.request_analysis(self.context())
+
     def test_review_route_completes_regression_20261101(self):
         # Regression: until 2026-11-01 validate_response was only called in
         # the analysis branch, so every review died at the return with
