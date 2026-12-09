@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-07 14:00:38",
+  "updated_at": "2026-12-09 13:58:54",
   "empty": false,
-  "issue": "26140",
+  "issue": "26141",
   "snapshot_status": "ok",
   "authoritative": true,
-  "snapshot_hash": "a6ec54aca3b32b525d83f47dbfea26710c0de9736d593f192b377115e3a29b22",
+  "snapshot_hash": "44dc2d98643265538ed83e0caf48eff3d460d57a801127a0290a9ca144aca5db",
   "recommendation": {
     "strategy": "F-综合AI型",
     "front": [
-      3,
       11,
-      17,
-      24,
-      30
+      14,
+      22,
+      25,
+      29
     ],
     "back": [
-      5,
-      12
+      6,
+      9
     ],
-    "score_total": 46.57,
+    "score_total": 47.0,
     "model_version": null
   },
   "reason": "本期推荐理由暂未生成（缺少可追溯的统计依据）。",
@@ -26,7 +26,7 @@
     "explanation_version": "1.1",
     "strategy_type": "unknown",
     "strategy": "F-综合AI型",
-    "target_issue": "26140",
+    "target_issue": "26141",
     "summary": "本期推荐理由暂未生成（缺少可追溯的统计依据）。",
     "factors": [],
     "generated_from": [],
@@ -35,31 +35,37 @@
   },
   "actual_result": {
     "front": [
+      1,
       2,
-      4,
-      12,
+      6,
       18,
-      27
+      34
     ],
     "back": [
-      5,
-      12
+      8,
+      11
     ]
   },
   "hit_count": {
     "front": 0,
-    "back": 2,
-    "total": 2,
-    "level": 1
+    "back": 0,
+    "total": 0,
+    "level": 0
   },
   "prize": {
-    "tier": "九等奖",
-    "amount": 5
+    "tier": null,
+    "amount": 0
   },
   "analysis": {
-    "sum_diff": 22,
+    "sum_diff": 40,
     "factor_review": {}
   },
-  "next_adjustment": [],
+  "next_adjustment": [
+    {
+      "type": "reduce",
+      "text": "收缩和值区间",
+      "reason": "上期和值偏差较大（差 40）"
+    }
+  ],
   "disclaimer": "复盘读取当期已发布不可变快照，仅为娱乐回顾，不代表预测中奖"
 }

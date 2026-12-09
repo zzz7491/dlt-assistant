@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "game_id": "dlt",
-  "updated_at": "2026-12-08T14:06:04.236819+00:00",
+  "updated_at": "2026-12-09T13:58:55.839824+00:00",
   "analysis": {
     "status": "completed",
     "model": "qwen3.6:35b-a3b",
@@ -390,7 +390,7 @@
       "review": {
         "unverified_numeric": 69,
         "forbidden": 1,
-        "http": 4
+        "http": 5
       },
       "reflection": {
         "empty_content": 13,
@@ -402,11 +402,11 @@
         "forbidden": 1,
         "schema": 3,
         "promise": 1,
-        "http": 4
+        "http": 5
       }
     },
     "last_failure": {
-      "at": "2026-12-08T14:06:09.326857+00:00",
+      "at": "2026-12-09T13:58:57.472355+00:00",
       "kind": "analysis",
       "section": "overview",
       "category": "http",
@@ -414,14 +414,14 @@
     },
     "run_failures": [
       {
-        "at": "2026-12-08T14:06:07.155509+00:00",
+        "at": "2026-12-09T13:58:56.616704+00:00",
         "kind": "review",
         "section": "summary",
         "category": "http",
         "reason": "http_404"
       },
       {
-        "at": "2026-12-08T14:06:09.326857+00:00",
+        "at": "2026-12-09T13:58:57.472355+00:00",
         "kind": "analysis",
         "section": "overview",
         "category": "http",

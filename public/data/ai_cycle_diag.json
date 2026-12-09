@@ -4,7 +4,7 @@
     "review": {
       "unverified_numeric": 69,
       "forbidden": 1,
-      "http": 4
+      "http": 5
     },
     "reflection": {
       "empty_content": 13,
@@ -16,24 +16,10 @@
       "forbidden": 1,
       "schema": 3,
       "promise": 1,
-      "http": 4
+      "http": 5
     }
   },
   "events": [
-    {
-      "at": "2026-11-28T14:41:21.044534+00:00",
-      "kind": "review",
-      "section": "merged",
-      "category": "unverified_numeric",
-      "reason": "unverified_numeric_summary_0"
-    },
-    {
-      "at": "2026-11-28T14:43:03.752211+00:00",
-      "kind": "analysis",
-      "section": "merged",
-      "category": "unverified_numeric",
-      "reason": "unverified_numeric_risk_12"
-    },
     {
       "at": "2026-11-30T14:04:53.482400+00:00",
       "kind": "review",
@@ -229,15 +215,29 @@
       "section": "overview",
       "category": "http",
       "reason": "http_404"
+    },
+    {
+      "at": "2026-12-09T13:58:56.616704+00:00",
+      "kind": "review",
+      "section": "summary",
+      "category": "http",
+      "reason": "http_404"
+    },
+    {
+      "at": "2026-12-09T13:58:57.472355+00:00",
+      "kind": "analysis",
+      "section": "overview",
+      "category": "http",
+      "reason": "http_404"
     }
   ],
   "last_statuses": {
     "review": "http_404",
     "analysis": "http_404"
   },
-  "updated_at": "2026-12-08T14:06:09.327119+00:00",
+  "updated_at": "2026-12-09T13:58:57.472633+00:00",
   "last_failure": {
-    "at": "2026-12-08T14:06:09.326857+00:00",
+    "at": "2026-12-09T13:58:57.472355+00:00",
     "kind": "analysis",
     "section": "overview",
     "category": "http",
