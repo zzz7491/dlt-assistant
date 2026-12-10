@@ -72,10 +72,49 @@
       "stage": "stable",
       "effective_sample": 49
     },
-    "final_rank": 5,
+    "final_rank": 6,
     "is_primary": false,
     "reason": null,
     "source": "reports/recommendations.json"
+  },
+  {
+    "date": "2026-12-10",
+    "target_issue": "26142",
+    "strategy": "C-AI智能型",
+    "idx": 0,
+    "front": [
+      2,
+      11,
+      17,
+      22,
+      29
+    ],
+    "back": [
+      7,
+      9
+    ],
+    "score": null,
+    "reason": null,
+    "is_primary": false,
+    "source": "reports/recommendations.json",
+    "final_score": 40.18,
+    "final_breakdown": {
+      "base": 60.0,
+      "history": 20.17,
+      "recent": 14.29,
+      "structure": 50.0,
+      "risk": 0.0,
+      "weights": {
+        "base": 0.4,
+        "history": 0.2,
+        "recent": 0.15,
+        "structure": 0.2
+      },
+      "degraded": false,
+      "stage": "stable",
+      "effective_sample": 49
+    },
+    "final_rank": 5
   },
   {
     "date": "2026-12-09",

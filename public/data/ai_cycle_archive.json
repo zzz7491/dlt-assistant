@@ -6500,7 +6500,44 @@
       "raw_source_hash": "3303f02e7f7bdc578016a56602f18ff9907ac6d0cbea03db2c535f8ff58aa3b3",
       "editorial_policy": "grounded-editorial-v1",
       "editorial_removed_clauses": 0,
-      "reviewed_at": "2026-12-09T17:25:21.819120+00:00"
+      "reviewed_at": "2026-12-09T17:25:21.819120+00:00",
+      "reflection": {
+        "version": "reflection-v1",
+        "generated_at": "2026-12-10T23:41:48.320516+00:00",
+        "model": "qwen4:35b-a3b-local",
+        "front_hits": 0,
+        "back_hits": 0,
+        "causes": [
+          {
+            "code": "sum_bias",
+            "text": "和值偏差：推荐和值101、实际61，推荐偏高40。"
+          },
+          {
+            "code": "odd_even_mismatch",
+            "text": "奇偶结构错位：推荐前区奇数3个、实际1个。"
+          },
+          {
+            "code": "zone_gap",
+            "text": "第1区覆盖不足：推荐1个、实际开出3个。"
+          },
+          {
+            "code": "far_miss",
+            "text": "方向偏差：前区仅命中0个，且未命中开奖号多与推荐号相距较远。"
+          },
+          {
+            "code": "back_blank",
+            "text": "后区零命中：两个后区号均未中。"
+          }
+        ],
+        "improvement": {
+          "text": "补足第1区（小号区）覆盖密度，确保前区至少分配2个号码至第1区，避免小号区出现空白或仅1个号码的薄弱覆盖，使前区在三个区段间形成更均匀的梯度分布。",
+          "source_issue": "26141"
+        },
+        "verdict": {
+          "text": "上期改进要求将前区和值向历史均值中部收敛。本期推荐和值101，实际和值61，绝对偏差40，推荐仍显著偏高，和值并未有效收敛至中部常态带，说明改进未被落实。从实际开奖看，前区小号密集（1、2、6），和值偏低，而推荐重心仍停留在高值区域，结构重心与实际分布方向相反，改进效果为零。",
+          "on_issue": "26138"
+        }
+      }
     }
   ],
   "raw_model_records": {
