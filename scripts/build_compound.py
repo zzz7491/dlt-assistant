@@ -13,6 +13,12 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = 'dlt-compound-v1'
+# Current production local model (Qwen4 cutover, 2026-12-06); local-route
+# fallback when the configured DLT_AI_MODEL name 404s. Mirrors
+# scripts/ai_cycle.py LOCAL_MODEL_FALLBACK (2026-12-11: this branch was
+# missed by the 12-09 main-path fix, so AI compound selection 404ed every
+# run and the workflow's "keep frozen plan" echo swallowed it).
+LOCAL_MODEL_FALLBACK = 'qwen4:35b-a3b-local'
 
 
 def fingerprint(p):
@@ -62,10 +68,26 @@ def select_with_ai(payload):
     if not url.startswith('https://'):
         raise ValueError('AI endpoint must use HTTPS')
     facts = {k: payload[k] for k in ['target_issue', 'window', 'history_cutoff', 'evidence', 'candidates']}
-    response = requests.post(url.rstrip('/') + '/chat/completions', headers={'Authorization': 'Bearer ' + key},
-        json={'model': model, 'temperature': 0, 'response_format': {'type': 'json_object'}, 'messages': [
+    local = not url.startswith('https://openrouter.ai')
+    models = [model] + ([LOCAL_MODEL_FALLBACK] if local and model != LOCAL_MODEL_FALLBACK else [])
+    response = None
+    for active in models:
+        body = {'model': active, 'temperature': 0, 'response_format': {'type': 'json_object'}, 'messages': [
             {'role': 'system', 'content': '你是彩票组合分析助手。仅依据给定事实选择一组复式，不预测中奖。返回JSON：selected_format（8+4或10+3）、factor_refs（2至6个引用，如front:12或back:3）。引用必须在所选候选号码内。不返回概率或宣传文案。'},
-            {'role': 'user', 'content': json.dumps(facts, ensure_ascii=False)}]}, timeout=35)
+            {'role': 'user', 'content': json.dumps(facts, ensure_ascii=False)}]}
+        if local:
+            # 关隐藏思考＋请求级短保活（2026-12-11 本机实测兼容层认
+            # keep_alive）；旧 35 秒超时连冷加载都不够，本地放宽到 180。
+            body.update({'reasoning_effort': 'none', 'keep_alive': 120, 'max_tokens': 1200})
+        response = requests.post(url.rstrip('/') + '/chat/completions',
+            headers={'Authorization': 'Bearer ' + key,
+                     'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'},
+            json=body, timeout=180 if local else 35)
+        if response.status_code == 404 and active != models[-1]:
+            print(f'compound_ai model={active} HTTP 404，顺延兜底模型 {LOCAL_MODEL_FALLBACK}')
+            continue
+        model = active
+        break
     response.raise_for_status()
     raw = json.loads(response.json()['choices'][0]['message']['content'])
     chosen = next((c for c in payload['candidates'] if c['format'] == raw.get('selected_format')), None)
@@ -99,8 +121,12 @@ def run():
     else:
         try:
             payload = select_with_ai(payload)
-        except Exception:
-            # Never print provider body, URL or credentials to CI logs.
+        except Exception as exc:
+            # Never print provider body, URL or credentials to CI logs;
+            # but the degradation itself must be visible (2026-12-11:
+            # it was silent for days behind the frozen-plan echo).
+            print(f'compound_ai FAILED {type(exc).__name__}（AI 选复式未跑成，'
+                  '本期按默认 8+4 冻结；详见上方模型调用日志）')
             payload['ai'] = {'status': 'unavailable'}
         records['items'].append(payload)
         atomic_write(archive, records)

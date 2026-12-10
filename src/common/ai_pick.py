@@ -43,17 +43,52 @@ TIMEOUT_SECS = 60
 # cancelled（诊断 football-cancel-diagnosis-20261207）。嵌套调用
 # （pick_trend → 分段研判 → _call）共用最外层截止，不叠加预算。
 CALL_BUDGET_SECS = 60
+# 走势分段链独立预算（2026-12-11 实测）：本地千问 4.0 热态单段
+# （约 4,900 token 走势提示词）约 26 秒，五段＋汇总约 160 秒、冷启动
+# 再加约 20 秒，60 秒总预算必然在第二段后耗尽、剩余段全按缺段降级
+# ——模型名修对也跑不完。主通道（大乐透工作流 60 分钟硬顶）给分段链
+# 360 秒；身处四彩种钩子共享截止（DLT_LOTTERY_HOOKS_DEADLINE）时仍被
+# 共享剩余封顶，不拖足彩/钩子整轮。
+TREND_BUDGET_SECS = 360
+# 请求级短保活（2026-12-11 Mac 本机实测）：Ollama 全局 KEEP_ALIVE=0
+# （冷备定版，不改），但 OpenAI 兼容层认请求级 keep_alive——冷调用
+# 24.7 秒、热调用 4.3 秒，末请求后 120 秒自动卸载。一轮 CI 的连续
+# 调用只冷加载一次，轮末不常驻。
+LOCAL_KEEP_ALIVE_SECS = 120
 _deadline: float | None = None
 
 
+def _shared_hooks_remaining() -> float | None:
+    """四彩种钩子共享总截止的剩余秒数；未设返回 None（同 review_cycle）。"""
+    raw = os.environ.get("DLT_LOTTERY_HOOKS_DEADLINE")
+    if not raw:
+        return None
+    try:
+        return float(raw) - time.time()
+    except ValueError:
+        return None
+
+
 class _call_budget:
-    """最外层公共调用设定总截止；内层嵌套调用共用同一截止。"""
+    """最外层公共调用设定总截止；内层嵌套调用共用同一截止。
+
+    secs 缺省为 CALL_BUDGET_SECS；cap_shared 时再被四彩种钩子共享
+    截止的剩余封顶（分段链长预算只在主通道生效）。"""
+
+    def __init__(self, secs: float | None = None, cap_shared: bool = False):
+        self._secs = CALL_BUDGET_SECS if secs is None else secs
+        self._cap_shared = cap_shared
 
     def __enter__(self):
         global _deadline
         self._outer = _deadline
         if _deadline is None:
-            _deadline = time.monotonic() + CALL_BUDGET_SECS
+            secs = self._secs
+            if self._cap_shared:
+                shared = _shared_hooks_remaining()
+                if shared is not None:
+                    secs = min(secs, max(0.0, shared))
+            _deadline = time.monotonic() + secs
         return self
 
     def __exit__(self, *exc):
@@ -119,7 +154,16 @@ def _env_chain(local: bool = False) -> tuple[str | None, str, list[str]]:
         if lbase:
             lkey = os.getenv("DLT_PICK_API_KEY", "").strip() or "ollama"
             lmodel = os.getenv("DLT_PICK_MODEL", "").strip()
-            return lkey, lbase, ([lmodel] if lmodel else ["gemma3:27b"])
+            # 本地通道模型名兜底（2026-12-11 补齐，此前只有下方云端链
+            # 分支有）：DLT_PICK_MODEL 密钥仍是 2026-12-06 换代时已删的
+            # 旧名 qwen3.6:35b-a3b，未配时旧默认 gemma3:27b 同样已删——
+            # C-AI 与各彩种复盘改进（review_cycle 走本链）单元素无兜底，
+            # 每轮 404 静默全灭。配置名在前、当前生产模型追加兜底，
+            # 未配直接用生产模型。治本仍是更新密钥本身（待所有者确认）。
+            models = [lmodel] if lmodel else []
+            if LOCAL_MODEL_FALLBACK not in models:
+                models.append(LOCAL_MODEL_FALLBACK)
+            return lkey, lbase, models
     key = os.getenv("DLT_AI_API_KEY", "").strip() or os.getenv(
         "OPENROUTER_API_KEY", ""
     ).strip()
@@ -340,14 +384,20 @@ def _headers(key: str) -> dict:
     }
 
 
-def _chat_text(key: str, base: str, models: list, prompt: str, max_tokens: int = 500) -> str | None:
-    """纯文本调用（分段研判用）：逐模型尝试，返回 content 文本或 None。"""
+def _chat_text(key: str, base: str, models: list, prompt: str, max_tokens: int = 1600) -> str | None:
+    """纯文本调用（分段研判用）：逐模型尝试，返回 content 文本或 None。
+
+    max_tokens 缺省 1600（2026-12-11）：分段只要约 200 字要点，但旧
+    500 对千问 4.0 偏紧；本机实测正文约 210 token、finish=stop。
+    失败一律打可见日志（此前异常全吞，分段链 404 全灭无人知）；
+    404 是模型名问题，重试同名无用，立即顺延兜底模型。"""
     url = f"{base}/chat/completions"
     for model in models:
         for _attempt in (1, 2):
             try:
-                timeout = _budget_timeout(TIMEOUT_SECS)
+                timeout = _budget_timeout(120)
                 if timeout is None:
+                    print(f"[ai_pick] 分段调用预算耗尽，model={model} 不再发起请求（降级）")
                     return None
                 _pl = {
                     "model": model,
@@ -360,13 +410,26 @@ def _chat_text(key: str, base: str, models: list, prompt: str, max_tokens: int =
                 }
                 if _is_local_base(base):
                     _pl["reasoning_effort"] = "none"
+                    _pl["keep_alive"] = LOCAL_KEEP_ALIVE_SECS
                 body = _post_json(url, _headers(key), _pl, timeout=timeout)
                 choices = body.get("choices") or []
                 text = ((choices[0].get("message") or {}).get("content") or "").strip() if choices else ""
                 if text:
+                    if model != models[0]:
+                        print(f"[ai_pick] 分段研判走兜底模型 {model} ok（首选 {models[0]} 不可用）")
                     return text
-            except Exception:
+                print(f"[ai_pick] 分段研判 model={model} 返回空正文，重试/顺延")
+            except urllib.error.HTTPError as e:
+                print(f"[ai_pick] 分段研判 model={model} HTTP {e.code}"
+                      + ("，顺延兜底模型" if e.code == 404 else "，重试/顺延"))
+                if e.code in (401, 402, 403):
+                    return None
+                if e.code == 404:
+                    break  # 模型名不存在：同名重试无用，顺延下一个
+            except Exception as e:
+                print(f"[ai_pick] 分段研判 model={model} 异常 {type(e).__name__}，重试/顺延")
                 continue
+    print(f"[ai_pick] 分段研判全部模型失败 {models}（该段将降级）")
     return None
 
 
@@ -402,11 +465,18 @@ def _pick_trend_segmented(game_id: str, target_issue: str, trend: dict) -> dict 
     total = (n + SEGMENT_SIZE - 1) // SEGMENT_SIZE
     digests = []
     missing = []
-    # 分段要点走非推理模型直出文本：推理模型会把 token 预算烧在隐藏思考上、
-    # 正文为空（2026-10-22 #177 实测全灭）。可用 DLT_AI_DIGEST_MODEL 覆盖。
+    # 分段要点关隐藏思考直出文本（_chat_text 本地带 reasoning_effort
+    # none；2026-10-22 #177 的空正文即思考烧光预算）。可用
+    # DLT_AI_DIGEST_MODEL 覆盖。2026-12-11 修复：旧默认 gemma3:27b
+    # 已于 2026-12-06 换代时删除且所有工作流都没传覆盖 env，单元素
+    # 无兜底使 300 期分段从未生效、恒降级最近 60 期。现覆盖名在前、
+    # 当前生产模型追加兜底，未配直接用生产模型。
     digest_models = models
     if _is_local_base(base):
-        digest_models = [os.environ.get("DLT_AI_DIGEST_MODEL") or "gemma3:27b"]
+        _digest_env = (os.environ.get("DLT_AI_DIGEST_MODEL") or "").strip()
+        digest_models = [_digest_env] if _digest_env else []
+        if LOCAL_MODEL_FALLBACK not in digest_models:
+            digest_models.append(LOCAL_MODEL_FALLBACK)
     for i in range(total):
         if _budget_timeout(TIMEOUT_SECS) is None:
             # 单次调用预算耗尽：剩余段不再发起请求，按缺段降级出号。
@@ -537,8 +607,11 @@ def pick_trend(game_id: str, target_issue: str | None, trend: dict) -> dict | No
     无密钥/失败返回 None（调用方跳过该策略）。
     """
     _key, base, _models = _env_chain()
-    with _call_budget():
-        if _key and _is_local_base(base):
+    # 本地分段链走独立长预算（见 TREND_BUDGET_SECS 实测），钩子内仍
+    # 被共享截止封顶；云端整段直喂维持原 60 秒。
+    _local = bool(_key and _is_local_base(base))
+    with _call_budget(TREND_BUDGET_SECS if _local else None, cap_shared=_local):
+        if _local:
             return _pick_trend_segmented(game_id, str(target_issue or "?"), trend)
         return _call(game_id, target_issue, _build_trend_prompt(game_id, str(target_issue or "?"), trend), "走势AI型")
 
@@ -581,6 +654,7 @@ def _call(game_id: str, target_issue: str | None, prompt: str, tag: str, local: 
                     # 关隐藏思考：复杂提示词下 gemma4 的 reasoning 能烧光全部
                     # token 使正文为空（#179 synth 九连败实测）；关掉后秒出 JSON
                     _payload["reasoning_effort"] = "none"
+                    _payload["keep_alive"] = LOCAL_KEEP_ALIVE_SECS
                 body = _post_json(
                     url,
                     headers,
@@ -600,9 +674,12 @@ def _call(game_id: str, target_issue: str | None, prompt: str, tag: str, local: 
                 )
             except urllib.error.HTTPError as e:
                 # 401/402 鉴权/额度问题：换模型也无用，直接放弃
-                print(f"[ai_pick] {game_id} model={model} HTTP {e.code}，停止重试")
+                print(f"[ai_pick] {game_id} model={model} HTTP {e.code}"
+                      + ("，顺延兜底模型" if e.code == 404 else "，停止重试"))
                 if e.code in (401, 402, 403):
                     return None
+                if e.code == 404:
+                    break  # 模型名不存在：同名重试无用，顺延兜底
             except Exception as e:
                 print(
                     f"[ai_pick] {game_id} model={model} attempt={attempt} "

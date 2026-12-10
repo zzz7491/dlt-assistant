@@ -200,7 +200,7 @@ def request_improvement(game_id: str, facts: dict, prior: dict | None) -> dict:
             payload = {
                 "model": models[model_idx],
                 "temperature": 0.2,
-                "max_tokens": 800,
+                "max_tokens": 1600,
                 "messages": [
                     {"role": "system", "content": prompt + "\n若上次失败，请根据以下校验结果重写：" + feedback},
                     {"role": "user", "content": json.dumps({"context": facts}, ensure_ascii=False)},
@@ -208,6 +208,7 @@ def request_improvement(game_id: str, facts: dict, prior: dict | None) -> dict:
             }
             if not base.startswith("https://openrouter.ai"):
                 payload["reasoning_effort"] = "none"
+                payload["keep_alive"] = ai_pick.LOCAL_KEEP_ALIVE_SECS
             body = ai_pick._post_json(url, ai_pick._headers(key), payload,
                                       timeout=max(1, min(60, int(remaining))))
             choices = body.get("choices") or []
@@ -229,12 +230,19 @@ def request_improvement(game_id: str, facts: dict, prior: dict | None) -> dict:
             last = "invalid_response"
             reason = str(exc) if re.fullmatch(r"[a-z_0-9 .]{1,90}", str(exc)) else "json_or_schema_error"
             feedback = reason + "；请只用证据中的数字或不写数字，删去任何承诺性表述。"
-        except Exception:
+        except Exception as exc:
             last = "connection_error"
             # 通道侧失败（如首选模型名被网关 404）：下一次尝试顺延到
-            # _env_chain 追加的兜底模型名（fa458f6 口径，2026-12-07 补齐）。
+            # _env_chain 追加的兜底模型名（本地链兜底 2026-12-11 才
+            # 真补上，此前列表只有一个已删旧名、无可顺延）。降级与
+            # 顺延一律打可见日志，不再静默缺改进。
+            _code = getattr(exc, "code", None)
+            print(f"[review_cycle] {game_id} 复盘改进 model={models[model_idx]} "
+                  f"失败 {type(exc).__name__}" + (f" HTTP {_code}" if _code else ""))
             if model_idx + 1 < len(models):
                 model_idx += 1
+                print(f"[review_cycle] {game_id} 复盘改进顺延兜底模型 {models[model_idx]}")
+    print(f"[review_cycle] {game_id} 复盘改进全部失败 last={last}（本期只存程序错因，下轮补试）")
     raise RuntimeError(last)
 
 

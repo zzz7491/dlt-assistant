@@ -348,7 +348,10 @@ def _post_chat(url,key,payload,timeout):
     # chat-completion shape so the caller sees no difference (streaming also
     # keeps the tunnel connection active on long generations).
     origin=url[:-3] if url.endswith('/v1') else url
-    native={'model':payload.get('model'),'messages':payload.get('messages'),'stream':True,'think':False,
+    # keep_alive=120: request-level short keep-alive (verified 2026-12-11);
+    # the owner's Ollama stays globally cold (KEEP_ALIVE=0), one CI run's
+    # consecutive calls cold-load once and the model unloads ~2 min after.
+    native={'model':payload.get('model'),'messages':payload.get('messages'),'stream':True,'think':False,'keep_alive':120,
             'options':{'temperature':payload.get('temperature',0),'num_predict':payload.get('max_tokens',3000)}}
     fmt=((payload.get('response_format') or {}).get('json_schema') or {}).get('schema')
     if fmt:native['format']=fmt
@@ -638,16 +641,26 @@ def request_reflection(record, prior):
         'verdict': {'type': 'string'}},
         'required': ['improvement', 'verdict'], 'additionalProperties': False}
     response_format = {'type': 'json_schema', 'json_schema': {'name': 'dlt_reflection', 'strict': True, 'schema': schema}}
-    last = 'provider_unavailable'; feedback = '首次请求'
+    last = 'provider_unavailable'; feedback = '首次请求'; active_route = route
     for attempt in range(3):
         try:
-            response = requests.post(url + '/chat/completions', headers={'Authorization': 'Bearer ' + key, 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'}, json={
-                'model': route, 'temperature': 0.2, 'max_tokens': 2500, 'reasoning': {'enabled': False}, 'response_format': response_format, 'provider': {'require_parameters': False},
+            # _post_chat 与主路同垫片：本地走原生 /api/chat（think=False
+            # 真关思考＋严格 schema＋请求级短保活），云端原样直通。
+            # 此前反思直打 /v1 且无模型兜底，是 2026-12-09 主路修复
+            # 漏掉的支路：密钥旧名每轮 404、fail-open 静默缺反思。
+            response = _post_chat(url, key, {
+                'model': active_route, 'temperature': 0.2, 'max_tokens': 2500, 'reasoning': {'enabled': False}, 'response_format': response_format, 'provider': {'require_parameters': False},
                 'messages': [{'role': 'system', 'content': prompt + '\n若上次失败，请根据以下校验结果重写：' + feedback},
                              {'role': 'user', 'content': json.dumps({'context': facts}, ensure_ascii=False)}]},
-                timeout=(10, 300) if 'openrouter' not in url else (10, 75))
+                (10, 300) if 'openrouter' not in url else (10, 75))
             if not response.ok:
                 last = f'http_{response.status_code}'
+                print('ai_cycle_reflection', last, 'model', active_route)
+                if (response.status_code == 404 and _is_local_base(url)
+                        and active_route != LOCAL_MODEL_FALLBACK):
+                    active_route = LOCAL_MODEL_FALLBACK
+                    print('ai_cycle_reflection', 'http_404', 'switch_route', LOCAL_MODEL_FALLBACK)
+                    continue
                 if response.status_code in (401, 402, 403):
                     break
                 continue
@@ -660,7 +673,7 @@ def request_reflection(record, prior):
             if prior is None and checked['verdict']:
                 checked['verdict'] = ''
             return {'version': REFLECTION_VERSION, 'generated_at': now(),
-                    'model': str(body.get('model') or route)[:180],
+                    'model': str(body.get('model') or active_route)[:180],
                     'front_hits': bundle['front_hits'], 'back_hits': bundle['back_hits'],
                     'causes': bundle['causes'],
                     'improvement': {'text': checked['improvement'], 'source_issue': str(record['issue'])},
@@ -680,6 +693,7 @@ def request_reflection(record, prior):
             time.sleep(3)
     if last != 'invalid_response':
         note_diag('reflection', '-', last)
+    print('ai_cycle_reflection', 'FAILED', last, '（本期缺反思，复盘本体不受影响，下轮补试）')
     raise RuntimeError(last)
 
 
