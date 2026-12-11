@@ -22,6 +22,11 @@ VERSION = 'dlt-ai-cycle-v6'
 # fallback branch in request_analysis. Fallback target verified live on
 # 2026-12-09: Ollama native /api/chat with think=False and a strict schema
 # returns 200 under this name, while the retired name returns 404.
+# Budget tiers for the shared local model (2026-12-11): this cycle runs
+# after the four-game hooks in the main workflow; hooks share 900s there
+# (MAIN_HOOKS_TOTAL_BUDGET_SECS) vs 120s in the evening fallback, so a
+# slow hooks segment can no longer starve the later games, and this
+# cycle still starts well inside the 60-minute job cap.
 LOCAL_MODEL_FALLBACK = 'qwen4:35b-a3b-local'
 FORBIDDEN = ['随机生成','随机基线','回归均衡','稳定性存疑','捕获能力','号码无重合','号码本身无重叠',r'预算.{0,8}合理','近期走势','市场环境','表现均衡','可接受范围']
 RULE_SOURCE = 'https://m.lottery.gov.cn/ksjz/m/yxgz_dlt/'
