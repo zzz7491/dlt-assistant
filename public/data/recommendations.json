@@ -94,9 +94,6 @@
       9
     ],
     "score": null,
-    "reason": null,
-    "is_primary": false,
-    "source": "reports/recommendations.json",
     "final_score": 40.18,
     "final_breakdown": {
       "base": 60.0,
@@ -114,7 +111,10 @@
       "stage": "stable",
       "effective_sample": 49
     },
-    "final_rank": 5
+    "final_rank": 5,
+    "is_primary": false,
+    "reason": null,
+    "source": "reports/recommendations.json"
   },
   {
     "date": "2026-12-09",
