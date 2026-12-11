@@ -140,7 +140,7 @@ def main() -> int:
 if __name__ == "__main__":
     _rc = main()
     # 四彩种钩子共享总截止（2026-12-09 立、2026-12-11 主通道放宽）：
-    # 整段共用 MAIN_HOOKS_TOTAL_BUDGET_SECS（900 秒，算账见
+    # 整段共用 MAIN_HOOKS_TOTAL_BUDGET_SECS（1200 秒，算账见
     # scripts/run_lottery_hooks.py 常量处）总预算，替代各入口 60–120 秒
     # 预算的串行叠加；旧 120 秒在模型引用修对后实证只装得下第一条
     # 分段链，其余三彩种全缺段。晚间兜底入口仍 120 秒只保开奖入库。

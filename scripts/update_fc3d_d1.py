@@ -70,7 +70,7 @@ def _hook_timeout(cap: int) -> int:
 
     编排方（scripts/run_lottery_hooks.py / update_dlt_d1.py）经环境变量
     DLT_LOTTERY_HOOKS_DEADLINE（epoch 秒）给整段钩子设一个总预算
-    （主通道 900 秒/晚间兜底 120 秒，2026-12-11 分档），替代各入口 60–120 秒预算的串行叠加。预算耗尽抛
+    （主通道 1200 秒/晚间兜底 120 秒，2026-12-11 分档），替代各入口 60–120 秒预算的串行叠加。预算耗尽抛
     TimeoutError——调用方既有 fail-open 路径会跳过本次调用、下轮
     补齐；未设截止时沿用原 cap。
     """

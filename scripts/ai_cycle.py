@@ -23,7 +23,7 @@ VERSION = 'dlt-ai-cycle-v6'
 # 2026-12-09: Ollama native /api/chat with think=False and a strict schema
 # returns 200 under this name, while the retired name returns 404.
 # Budget tiers for the shared local model (2026-12-11): this cycle runs
-# after the four-game hooks in the main workflow; hooks share 900s there
+# after the four-game hooks in the main workflow; hooks share 1200s there
 # (MAIN_HOOKS_TOTAL_BUDGET_SECS) vs 120s in the evening fallback, so a
 # slow hooks segment can no longer starve the later games, and this
 # cycle still starts well inside the 60-minute job cap.
