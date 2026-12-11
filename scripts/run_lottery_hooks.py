@@ -32,6 +32,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / ".verify_tmp/lottery_evening_d1.sql"
 HOOKS_TOTAL_BUDGET_SECS = 120
+# 主通道（scripts/update_dlt_d1.py，大乐透工作流 job 硬顶 60 分钟）
+# 四彩种钩子共享预算（2026-12-11 排产修复，所有者批准约 15 分钟）：
+# 旧值与晚间兜底同为 120 秒，模型引用修对后实证装不下——2026-12-11
+# 生产 run 48673473997 双色球第一链跑完五段，后续生成与福彩3D/排列三/
+# 排列五分段全是 budget exhausted before segment 1/5。按实测算账：
+# 单彩种 C 出号约 17 秒＋走势分段链五段（单段 13.5–17.5 秒）＋汇总
+# 约 105 秒＋合成/复盘改进约 30 秒＋D1 查询与抓取约 20–40 秒 ≈ 180 秒，
+# 四彩种约 720 秒，再留一次冷加载（约 25 秒，请求级 keep_alive 一轮
+# 只冷一次）与重试余量，定 900 秒。整轮最坏：非钩子步实测约 7–12 分钟
+# （2026-12-11 晨整轮 9 分钟含 120 秒钩子；近轮最长 14 分钟）＋钩子
+# 满额 15 分钟 ≈ 27 分钟，距 60 分钟硬顶余量充足。预算仍是硬封顶：
+# 外部服务挂死时整段最多烧 900 秒，未跑彩种 fail-open 跳过、下轮补齐，
+# 耗尽日志可见。晚间兜底（本入口）保持 120 秒只保开奖入库，不随主
+# 通道放宽——足彩 job 硬顶 20 分钟、钩子 step 级超时 4 分钟。
+MAIN_HOOKS_TOTAL_BUDGET_SECS = 900
 
 HOOKS = [
     ("ssq", "scripts.update_ssq_d1", "append_ssq_updates"),

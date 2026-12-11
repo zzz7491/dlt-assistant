@@ -139,14 +139,21 @@ def main() -> int:
 
 if __name__ == "__main__":
     _rc = main()
-    # 四彩种钩子共享总截止（2026-12-09）：整段共用 120 秒总预算，替代
-    # 各入口 60–120 秒预算的串行叠加；各钩子与 review_cycle 经
-    # DLT_LOTTERY_HOOKS_DEADLINE 读取，耗尽即跳过、下轮补齐。
+    # 四彩种钩子共享总截止（2026-12-09 立、2026-12-11 主通道放宽）：
+    # 整段共用 MAIN_HOOKS_TOTAL_BUDGET_SECS（900 秒，算账见
+    # scripts/run_lottery_hooks.py 常量处）总预算，替代各入口 60–120 秒
+    # 预算的串行叠加；旧 120 秒在模型引用修对后实证只装得下第一条
+    # 分段链，其余三彩种全缺段。晚间兜底入口仍 120 秒只保开奖入库。
+    # 各钩子与 review_cycle 经 DLT_LOTTERY_HOOKS_DEADLINE 读取，
+    # 耗尽即跳过、下轮补齐，日志可见。
     import os as _os
     import time as _time
 
+    from scripts.run_lottery_hooks import MAIN_HOOKS_TOTAL_BUDGET_SECS
+
     _os.environ.setdefault(
-        "DLT_LOTTERY_HOOKS_DEADLINE", str(_time.time() + 120))
+        "DLT_LOTTERY_HOOKS_DEADLINE",
+        str(_time.time() + MAIN_HOOKS_TOTAL_BUDGET_SECS))
     # 双色球同步（Phase 15）：追加到同一份 update_d1.sql，全程尽力而为。
     try:
         from scripts.update_ssq_d1 import append_ssq_updates

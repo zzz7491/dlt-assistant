@@ -448,7 +448,7 @@ def _shared_hooks_remaining() -> float | None:
 
     编排方（scripts/run_lottery_hooks.py / update_dlt_d1.py）经环境变量
     DLT_LOTTERY_HOOKS_DEADLINE（epoch 秒）给整段四彩种钩子设一个总预算
-    （120 秒），替代各入口 60–120 秒预算的串行叠加（2026-12-09）。
+    （主通道 900 秒/晚间兜底 120 秒，2026-12-11 分档），替代各入口 60–120 秒预算的串行叠加（2026-12-09）。
     """
     raw = os.environ.get("DLT_LOTTERY_HOOKS_DEADLINE")
     if not raw:
