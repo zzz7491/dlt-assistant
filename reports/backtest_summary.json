@@ -1,108 +1,108 @@
 {
-  "update_time": "2026-12-11 13:50:45",
-  "total_periods": 49,
+  "update_time": "2026-12-12 13:50:37",
+  "total_periods": 50,
   "strategies": {
     "A": {
-      "count": 49,
-      "avg_front_hit": 0.694,
-      "avg_back_hit": 0.327,
+      "count": 50,
+      "avg_front_hit": 0.7,
+      "avg_back_hit": 0.32,
       "avg_total_hit": 1.02,
       "max_total_hit": 3,
       "avg_distance_score": 5.98,
       "hit_level_dist": {
-        "1": 34,
+        "1": 35,
         "0": 12,
         "2": 3
       },
       "front_hit_dist": {
         "0": 23,
-        "1": 19,
+        "1": 20,
         "2": 6,
         "3": 1
       },
       "back_hit_dist": {
         "1": 14,
         "2": 1,
-        "0": 34
+        "0": 35
       }
     },
     "B": {
-      "count": 49,
-      "avg_front_hit": 0.694,
-      "avg_back_hit": 0.245,
-      "avg_total_hit": 0.939,
+      "count": 50,
+      "avg_front_hit": 0.68,
+      "avg_back_hit": 0.24,
+      "avg_total_hit": 0.92,
       "max_total_hit": 2,
-      "avg_distance_score": 6.06,
+      "avg_distance_score": 6.08,
       "hit_level_dist": {
-        "0": 17,
+        "0": 18,
         "1": 32
       },
       "front_hit_dist": {
-        "0": 24,
+        "0": 25,
         "1": 16,
         "2": 9
       },
       "back_hit_dist": {
-        "0": 37,
+        "0": 38,
         "1": 12
       }
     },
     "C": {
-      "count": 17,
-      "avg_front_hit": 0.824,
-      "avg_back_hit": 0.588,
-      "avg_total_hit": 1.412,
+      "count": 18,
+      "avg_front_hit": 0.778,
+      "avg_back_hit": 0.611,
+      "avg_total_hit": 1.389,
       "max_total_hit": 3,
-      "avg_distance_score": 5.59,
+      "avg_distance_score": 5.61,
       "hit_level_dist": {
-        "1": 11,
+        "1": 12,
         "0": 3,
         "2": 3
       },
       "front_hit_dist": {
         "1": 10,
-        "0": 5,
+        "0": 6,
         "2": 2
       },
       "back_hit_dist": {
         "0": 8,
-        "1": 8,
+        "1": 9,
         "2": 1
       }
     },
     "D": {
-      "count": 48,
-      "avg_front_hit": 0.792,
-      "avg_back_hit": 0.354,
-      "avg_total_hit": 1.146,
+      "count": 49,
+      "avg_front_hit": 0.776,
+      "avg_back_hit": 0.367,
+      "avg_total_hit": 1.143,
       "max_total_hit": 3,
-      "avg_distance_score": 5.85,
+      "avg_distance_score": 5.86,
       "hit_level_dist": {
         "0": 12,
-        "1": 33,
+        "1": 34,
         "2": 3
       },
       "front_hit_dist": {
-        "0": 19,
+        "0": 20,
         "1": 22,
         "2": 5,
         "3": 2
       },
       "back_hit_dist": {
         "0": 31,
-        "1": 17
+        "1": 18
       }
     }
   },
   "factor_analysis": {
     "D": {
-      "count": 48,
+      "count": 49,
       "median_score": 41.49,
       "high_score": {
-        "count": 24,
-        "avg_front_hit": 0.708,
-        "avg_back_hit": 0.458,
-        "avg_total_hit": 1.167
+        "count": 25,
+        "avg_front_hit": 0.68,
+        "avg_back_hit": 0.48,
+        "avg_total_hit": 1.16
       },
       "low_score": {
         "count": 24,
@@ -114,11 +114,11 @@
     }
   },
   "recommendation_quality": {
-    "total_groups": 193,
-    "validated_periods": 49,
-    "avg_front_hit": 0.72,
-    "avg_back_hit": 0.342,
-    "avg_total_hit": 1.062,
+    "total_groups": 199,
+    "validated_periods": 50,
+    "avg_front_hit": 0.704,
+    "avg_back_hit": 0.347,
+    "avg_total_hit": 1.05,
     "best": {
       "issue": "26110",
       "strategy": "A-均衡统计型",

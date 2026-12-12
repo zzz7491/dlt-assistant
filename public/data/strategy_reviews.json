@@ -2,15 +2,20 @@
   "strategies": [
     {
       "strategy": "E-走势AI型",
-      "periods": 11,
-      "avg_hits": 0.91,
-      "avg_hits_sub": 0.45,
+      "periods": 12,
+      "avg_hits": 0.83,
+      "avg_hits_sub": 0.42,
       "dist": {
         "2": 3,
         "1": 4,
-        "0": 4
+        "0": 5
       },
       "recent": [
+        {
+          "issue": "26142",
+          "hits": 0.0,
+          "hits_sub": 0.0
+        },
         {
           "issue": "26141",
           "hits": 0.0,
@@ -55,27 +60,27 @@
           "issue": "26133",
           "hits": 1.0,
           "hits_sub": 0.0
-        },
-        {
-          "issue": "26132",
-          "hits": 1.0,
-          "hits_sub": 0.0
         }
       ],
       "sample_warning": false
     },
     {
       "strategy": "F-综合AI型",
-      "periods": 19,
-      "avg_hits": 0.84,
-      "avg_hits_sub": 0.63,
+      "periods": 20,
+      "avg_hits": 0.8,
+      "avg_hits_sub": 0.6,
       "dist": {
         "1": 9,
-        "0": 7,
+        "0": 8,
         "2": 2,
         "3": 1
       },
       "recent": [
+        {
+          "issue": "26142",
+          "hits": 0.0,
+          "hits_sub": 0.0
+        },
         {
           "issue": "26141",
           "hits": 0.0,
@@ -120,27 +125,27 @@
           "issue": "26133",
           "hits": 1.0,
           "hits_sub": 0.0
-        },
-        {
-          "issue": "26132",
-          "hits": 1.0,
-          "hits_sub": 0.0
         }
       ],
       "sample_warning": false
     },
     {
       "strategy": "D-综合评分型",
-      "periods": 48,
-      "avg_hits": 0.79,
-      "avg_hits_sub": 0.35,
+      "periods": 49,
+      "avg_hits": 0.78,
+      "avg_hits_sub": 0.37,
       "dist": {
-        "0": 19,
+        "0": 20,
         "1": 22,
         "2": 5,
         "3": 2
       },
       "recent": [
+        {
+          "issue": "26142",
+          "hits": 0.0,
+          "hits_sub": 1.0
+        },
         {
           "issue": "26141",
           "hits": 0.0,
@@ -185,10 +190,69 @@
           "issue": "26133",
           "hits": 1.0,
           "hits_sub": 0.0
+        }
+      ],
+      "sample_warning": false
+    },
+    {
+      "strategy": "B-冷热组合型",
+      "periods": 50,
+      "avg_hits": 0.74,
+      "avg_hits_sub": 0.28,
+      "dist": {
+        "0": 23,
+        "1": 17,
+        "2": 10
+      },
+      "recent": [
+        {
+          "issue": "26142",
+          "hits": 0.0,
+          "hits_sub": 0.0
         },
         {
-          "issue": "26132",
-          "hits": 3.0,
+          "issue": "26141",
+          "hits": 1.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26140",
+          "hits": 0.0,
+          "hits_sub": 1.0
+        },
+        {
+          "issue": "26139",
+          "hits": 2.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26138",
+          "hits": 1.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26137",
+          "hits": 1.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26136",
+          "hits": 2.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26135",
+          "hits": 2.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26134",
+          "hits": 1.0,
+          "hits_sub": 0.0
+        },
+        {
+          "issue": "26133",
+          "hits": 1.0,
           "hits_sub": 0.0
         }
       ],
@@ -196,16 +260,21 @@
     },
     {
       "strategy": "C-AI智能型",
-      "periods": 18,
-      "avg_hits": 0.78,
-      "avg_hits_sub": 0.44,
+      "periods": 19,
+      "avg_hits": 0.74,
+      "avg_hits_sub": 0.47,
       "dist": {
         "1": 12,
-        "0": 5,
+        "0": 6,
         "2": 1
       },
       "recent": [
         {
+          "issue": "26142",
+          "hits": 0.0,
+          "hits_sub": 1.0
+        },
+        {
           "issue": "26140",
           "hits": 1.0,
           "hits_sub": 0.0
@@ -249,90 +318,26 @@
           "issue": "26132",
           "hits": 1.0,
           "hits_sub": 0.0
-        },
-        {
-          "issue": "26131",
-          "hits": 0.0,
-          "hits_sub": 1.0
-        }
-      ],
-      "sample_warning": false
-    },
-    {
-      "strategy": "B-冷热组合型",
-      "periods": 49,
-      "avg_hits": 0.76,
-      "avg_hits_sub": 0.29,
-      "dist": {
-        "0": 22,
-        "1": 17,
-        "2": 10
-      },
-      "recent": [
-        {
-          "issue": "26141",
-          "hits": 1.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26140",
-          "hits": 0.0,
-          "hits_sub": 1.0
-        },
-        {
-          "issue": "26139",
-          "hits": 2.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26138",
-          "hits": 1.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26137",
-          "hits": 1.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26136",
-          "hits": 2.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26135",
-          "hits": 2.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26134",
-          "hits": 1.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26133",
-          "hits": 1.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26132",
-          "hits": 0.0,
-          "hits_sub": 1.0
         }
       ],
       "sample_warning": false
     },
     {
       "strategy": "A-均衡统计型",
-      "periods": 49,
-      "avg_hits": 0.65,
-      "avg_hits_sub": 0.31,
+      "periods": 50,
+      "avg_hits": 0.66,
+      "avg_hits_sub": 0.3,
       "dist": {
         "0": 23,
-        "1": 20,
+        "1": 21,
         "2": 6
       },
       "recent": [
+        {
+          "issue": "26142",
+          "hits": 1.0,
+          "hits_sub": 0.0
+        },
         {
           "issue": "26141",
           "hits": 0.0,
@@ -376,11 +381,6 @@
         {
           "issue": "26133",
           "hits": 0.0,
-          "hits_sub": 0.0
-        },
-        {
-          "issue": "26132",
-          "hits": 1.0,
           "hits_sub": 0.0
         }
       ],
@@ -393,5 +393,5 @@
     "main_max": 5
   },
   "disclaimer": "命中统计仅为历史娱乐回顾；彩票开奖为独立随机事件，不代表任何预测依据。",
-  "updated_at": "2026-12-11 14:00:42"
+  "updated_at": "2026-12-12 14:00:29"
 }

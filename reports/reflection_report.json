@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-11 13:50:45",
+  "update_time": "2026-12-12 13:50:37",
   "periods": [
     {
       "issue": "26093",
@@ -633,7 +633,7 @@
         "structure": {
           "value": 42.42,
           "median": 42.42,
-          "status": "negative"
+          "status": "neutral"
         }
       }
     },
@@ -8582,76 +8582,330 @@
         "distance_score": 7
       },
       "factor_review": {}
+    },
+    {
+      "issue": "26142",
+      "strategy": "A-均衡统计型",
+      "recommend": {
+        "front": [
+          3,
+          5,
+          20,
+          23,
+          24
+        ],
+        "back": [
+          4,
+          6
+        ],
+        "score_total": null
+      },
+      "actual": {
+        "front": [
+          13,
+          23,
+          28,
+          31,
+          35
+        ],
+        "back": [
+          3,
+          9
+        ]
+      },
+      "result": {
+        "front_hit": 1,
+        "back_hit": 0,
+        "total_hit": 1,
+        "distance_score": 6
+      },
+      "factor_review": {}
+    },
+    {
+      "issue": "26142",
+      "strategy": "B-冷热组合型",
+      "recommend": {
+        "front": [
+          1,
+          11,
+          21,
+          24,
+          26
+        ],
+        "back": [
+          1,
+          10
+        ],
+        "score_total": null
+      },
+      "actual": {
+        "front": [
+          13,
+          23,
+          28,
+          31,
+          35
+        ],
+        "back": [
+          3,
+          9
+        ]
+      },
+      "result": {
+        "front_hit": 0,
+        "back_hit": 0,
+        "total_hit": 0,
+        "distance_score": 7
+      },
+      "factor_review": {}
+    },
+    {
+      "issue": "26142",
+      "strategy": "D-综合评分型",
+      "recommend": {
+        "front": [
+          25,
+          14,
+          11,
+          22,
+          21
+        ],
+        "back": [
+          9,
+          7
+        ],
+        "score_total": 41.65
+      },
+      "actual": {
+        "front": [
+          13,
+          23,
+          28,
+          31,
+          35
+        ],
+        "back": [
+          3,
+          9
+        ]
+      },
+      "result": {
+        "front_hit": 0,
+        "back_hit": 1,
+        "total_hit": 1,
+        "distance_score": 6
+      },
+      "factor_review": {
+        "inherit": {
+          "value": 0.0,
+          "median": 0.0,
+          "status": "positive"
+        },
+        "heat": {
+          "value": 16.71,
+          "median": 15.71,
+          "status": "positive"
+        },
+        "missing": {
+          "value": 80.0,
+          "median": 80.0,
+          "status": "positive"
+        },
+        "trend": {
+          "value": 49.26,
+          "median": 49.05,
+          "status": "positive"
+        },
+        "structure": {
+          "value": 42.4,
+          "median": 42.42,
+          "status": "negative"
+        }
+      }
+    },
+    {
+      "issue": "26142",
+      "strategy": "E-走势AI型",
+      "recommend": {
+        "front": [
+          6,
+          12,
+          17,
+          24,
+          32
+        ],
+        "back": [
+          5,
+          12
+        ],
+        "score_total": null
+      },
+      "actual": {
+        "front": [
+          13,
+          23,
+          28,
+          31,
+          35
+        ],
+        "back": [
+          3,
+          9
+        ]
+      },
+      "result": {
+        "front_hit": 0,
+        "back_hit": 0,
+        "total_hit": 0,
+        "distance_score": 7
+      },
+      "factor_review": {}
+    },
+    {
+      "issue": "26142",
+      "strategy": "F-综合AI型",
+      "recommend": {
+        "front": [
+          5,
+          11,
+          17,
+          22,
+          24
+        ],
+        "back": [
+          7,
+          9
+        ],
+        "score_total": null
+      },
+      "actual": {
+        "front": [
+          13,
+          23,
+          28,
+          31,
+          35
+        ],
+        "back": [
+          3,
+          9
+        ]
+      },
+      "result": {
+        "front_hit": 0,
+        "back_hit": 1,
+        "total_hit": 1,
+        "distance_score": 6
+      },
+      "factor_review": {}
+    },
+    {
+      "issue": "26142",
+      "strategy": "C-AI智能型",
+      "recommend": {
+        "front": [
+          2,
+          11,
+          17,
+          22,
+          29
+        ],
+        "back": [
+          7,
+          9
+        ],
+        "score_total": null
+      },
+      "actual": {
+        "front": [
+          13,
+          23,
+          28,
+          31,
+          35
+        ],
+        "back": [
+          3,
+          9
+        ]
+      },
+      "result": {
+        "front_hit": 0,
+        "back_hit": 1,
+        "total_hit": 1,
+        "distance_score": 6
+      },
+      "factor_review": {}
     }
   ],
   "factor_performance": {
     "inherit": {
-      "times": 48,
-      "positive": 36,
+      "times": 49,
+      "positive": 37,
       "neutral": 12,
       "negative": 0,
-      "score": 0.75
+      "score": 0.755
     },
     "heat": {
-      "times": 48,
-      "positive": 17,
+      "times": 49,
+      "positive": 18,
       "neutral": 9,
       "negative": 22,
-      "score": 0.354
+      "score": 0.367
     },
     "missing": {
-      "times": 48,
-      "positive": 35,
+      "times": 49,
+      "positive": 36,
       "neutral": 11,
       "negative": 2,
-      "score": 0.729
+      "score": 0.735
     },
     "trend": {
-      "times": 48,
-      "positive": 18,
+      "times": 49,
+      "positive": 19,
       "neutral": 6,
       "negative": 24,
-      "score": 0.375
+      "score": 0.388
     },
     "structure": {
-      "times": 48,
+      "times": 49,
       "positive": 15,
-      "neutral": 9,
+      "neutral": 10,
       "negative": 24,
-      "score": 0.312
+      "score": 0.306
     }
   },
   "strategy_rank": {
     "A": {
       "avg_hit": 1.02,
       "best_hit": 3,
-      "total_distance": 293,
-      "factor_score": 0.504
+      "total_distance": 299,
+      "factor_score": 0.51
     },
     "B": {
-      "avg_hit": 0.939,
+      "avg_hit": 0.92,
       "best_hit": 2,
-      "total_distance": 297,
-      "factor_score": 0.504
+      "total_distance": 304,
+      "factor_score": 0.51
     },
     "C": {
-      "avg_hit": 1.412,
+      "avg_hit": 1.389,
       "best_hit": 3,
-      "total_distance": 95,
-      "factor_score": 0.504
+      "total_distance": 101,
+      "factor_score": 0.51
     },
     "D": {
-      "avg_hit": 1.146,
+      "avg_hit": 1.143,
       "best_hit": 3,
-      "total_distance": 281,
-      "factor_score": 0.504
+      "total_distance": 287,
+      "factor_score": 0.51
     }
   },
   "conclusion": [
-    "inherit 因素表现正常（命中率 75%）",
-    "heat 因素表现正常（命中率 35%）",
-    "missing 因素表现正常（命中率 73%）",
-    "trend 因素表现正常（命中率 38%）",
+    "inherit 因素表现正常（命中率 76%）",
+    "heat 因素表现正常（命中率 37%）",
+    "missing 因素表现正常（命中率 74%）",
+    "trend 因素表现正常（命中率 39%）",
     "structure 因素表现正常（命中率 31%）"
   ],
   "next_review_points": []
