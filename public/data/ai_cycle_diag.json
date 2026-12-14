@@ -18,38 +18,10 @@
       "schema": 3,
       "promise": 1,
       "http": 5,
-      "json_parse": 5
+      "json_parse": 9
     }
   },
   "events": [
-    {
-      "at": "2026-12-01T18:28:01.187750+00:00",
-      "kind": "reflection",
-      "section": "-",
-      "category": "json_parse",
-      "reason": "json_or_schema_error"
-    },
-    {
-      "at": "2026-12-05T14:09:36.578540+00:00",
-      "kind": "review",
-      "section": "merged",
-      "category": "forbidden",
-      "reason": "unsupported_interpretation_6"
-    },
-    {
-      "at": "2026-12-05T14:12:16.890399+00:00",
-      "kind": "review",
-      "section": "merged",
-      "category": "unverified_numeric",
-      "reason": "unverified_numeric_reason_check_0"
-    },
-    {
-      "at": "2026-12-05T14:13:15.764820+00:00",
-      "kind": "reflection",
-      "section": "-",
-      "category": "json_parse",
-      "reason": "json_or_schema_error"
-    },
     {
       "at": "2026-12-05T14:14:44.288572+00:00",
       "kind": "reflection",
@@ -231,15 +203,43 @@
       "section": "merged",
       "category": "json_parse",
       "reason": "json_or_schema_error"
+    },
+    {
+      "at": "2026-12-14T16:48:25.421382+00:00",
+      "kind": "analysis",
+      "section": "merged",
+      "category": "json_parse",
+      "reason": "json_or_schema_error"
+    },
+    {
+      "at": "2026-12-14T16:49:23.286178+00:00",
+      "kind": "analysis",
+      "section": "merged",
+      "category": "json_parse",
+      "reason": "json_or_schema_error"
+    },
+    {
+      "at": "2026-12-14T16:49:56.825465+00:00",
+      "kind": "analysis",
+      "section": "merged",
+      "category": "json_parse",
+      "reason": "json_or_schema_error"
+    },
+    {
+      "at": "2026-12-14T16:50:25.490380+00:00",
+      "kind": "analysis",
+      "section": "merged",
+      "category": "json_parse",
+      "reason": "json_or_schema_error"
     }
   ],
   "last_statuses": {
     "review": "completed",
     "analysis": "invalid_response"
   },
-  "updated_at": "2026-12-14T14:11:02.832090+00:00",
+  "updated_at": "2026-12-14T16:50:25.490708+00:00",
   "last_failure": {
-    "at": "2026-12-14T14:11:02.831711+00:00",
+    "at": "2026-12-14T16:50:25.490380+00:00",
     "kind": "analysis",
     "section": "merged",
     "category": "json_parse",
