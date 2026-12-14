@@ -13,63 +13,34 @@
       "kickoff": "2026-12-18T04:00:00+08:00",
       "odds": {
         "3": 1.63,
-        "1": 4.06,
-        "0": 4.59
+        "1": 4.09,
+        "0": 4.55
       },
       "home_rank": 3,
       "away_rank": 7,
       "probabilities": {
-        "3": 0.4958,
-        "1": 0.2286,
-        "0": 0.2756
+        "3": 0.5495,
+        "1": 0.2269,
+        "0": 0.2236
       },
       "factors": {
         "available": [
           "market",
           "home_away",
-          "ranking",
-          "recent_form",
-          "rest_days"
+          "ranking"
         ],
         "unavailable": [
+          "recent_form",
           "injuries",
+          "rest_days",
           "head_to_head"
         ],
-        "uncertainty": 0.7798,
-        "data_completeness": 0.7143
+        "uncertainty": 0.6774,
+        "data_completeness": 0.4286
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.2202,
-      "dynamics": {
-        "home": {
-          "form_last10": {
-            "played": 10,
-            "w": 3,
-            "d": 3,
-            "l": 4,
-            "points": 12,
-            "gf": 12,
-            "ga": 13
-          },
-          "rest_days": 4,
-          "last_match_date": "2026-12-14"
-        },
-        "away": {
-          "form_last10": {
-            "played": 10,
-            "w": 5,
-            "d": 2,
-            "l": 3,
-            "points": 17,
-            "gf": 18,
-            "ga": 17
-          },
-          "rest_days": 4,
-          "last_match_date": "2026-12-14"
-        },
-        "head_to_head": null
-      },
+      "confidence": 0.3226,
       "sfc_choices": [
         "3"
       ]
@@ -81,16 +52,16 @@
       "away": "赫塔费",
       "kickoff": "2026-12-18T04:00:00+08:00",
       "odds": {
-        "3": 1.58,
-        "1": 4.06,
-        "0": 5.03
+        "3": 1.52,
+        "1": 4.28,
+        "0": 5.34
       },
       "home_rank": 2,
       "away_rank": 18,
       "probabilities": {
-        "3": 0.6187,
-        "1": 0.2285,
-        "0": 0.1528
+        "3": 0.6369,
+        "1": 0.2166,
+        "0": 0.1465
       },
       "factors": {
         "available": [
@@ -104,12 +75,12 @@
           "injuries",
           "head_to_head"
         ],
-        "uncertainty": 0.6098,
+        "uncertainty": 0.5797,
         "data_completeness": 0.7143
       },
       "primary": "3",
       "secondary": "1",
-      "confidence": 0.3902,
+      "confidence": 0.4203,
       "dynamics": {
         "home": {
           "form_last10": {
@@ -156,15 +127,15 @@
       "kickoff": "2026-12-18T04:00:00+08:00",
       "odds": {
         "3": 1.18,
-        "1": 6.82,
-        "0": 12.05
+        "1": 6.86,
+        "0": 11.96
       },
       "home_rank": 10,
       "away_rank": 12,
       "probabilities": {
-        "3": 0.7123,
-        "1": 0.1361,
-        "0": 0.1516
+        "3": 0.7126,
+        "1": 0.1354,
+        "0": 0.152
       },
       "factors": {
         "available": [
@@ -178,12 +149,12 @@
           "injuries",
           "head_to_head"
         ],
-        "uncertainty": 0.4393,
+        "uncertainty": 0.4394,
         "data_completeness": 0.7143
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.5607,
+      "confidence": 0.5606,
       "dynamics": {
         "home": {
           "form_last10": {
@@ -225,15 +196,15 @@
       "kickoff": "2026-12-18T04:00:00+08:00",
       "odds": {
         "3": 2.02,
-        "1": 3.52,
-        "0": 3.32
+        "1": 3.54,
+        "0": 3.29
       },
       "home_rank": 2,
       "away_rank": 2,
       "probabilities": {
-        "3": 0.4508,
-        "1": 0.263,
-        "0": 0.2862
+        "3": 0.4509,
+        "1": 0.2612,
+        "0": 0.2879
       },
       "factors": {
         "available": [
@@ -247,12 +218,12 @@
           "injuries",
           "head_to_head"
         ],
-        "uncertainty": 0.8354,
+        "uncertainty": 0.837,
         "data_completeness": 0.7143
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.1646,
+      "confidence": 0.163,
       "dynamics": {
         "home": {
           "form_last10": {
@@ -294,16 +265,16 @@
       "away": "特拉布",
       "kickoff": "2026-12-18T04:00:00+08:00",
       "odds": {
-        "3": 2.24,
-        "1": 3.47,
-        "0": 2.91
+        "3": 2.29,
+        "1": 3.49,
+        "0": 2.79
       },
       "home_rank": 1,
       "away_rank": 2,
       "probabilities": {
-        "3": 0.4174,
-        "1": 0.2673,
-        "0": 0.3153
+        "3": 0.4114,
+        "1": 0.2649,
+        "0": 0.3237
       },
       "factors": {
         "available": [
@@ -317,12 +288,12 @@
           "injuries",
           "head_to_head"
         ],
-        "uncertainty": 0.8979,
+        "uncertainty": 0.9123,
         "data_completeness": 0.7143
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.1021,
+      "confidence": 0.0877,
       "dynamics": {
         "home": {
           "form_last10": {
@@ -369,16 +340,16 @@
       "away": "阿拉木",
       "kickoff": "2026-12-18T04:00:00+08:00",
       "odds": {
-        "3": 1.18,
-        "1": 7.06,
-        "0": 12.14
+        "3": 1.17,
+        "1": 7.13,
+        "0": 12.24
       },
       "home_rank": 4,
       "away_rank": 2,
       "probabilities": {
-        "3": 0.6911,
-        "1": 0.1322,
-        "0": 0.1767
+        "3": 0.6934,
+        "1": 0.1303,
+        "0": 0.1763
       },
       "factors": {
         "available": [
@@ -392,12 +363,12 @@
           "injuries",
           "head_to_head"
         ],
-        "uncertainty": 0.4856,
+        "uncertainty": 0.4829,
         "data_completeness": 0.7143
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.5144,
+      "confidence": 0.5171,
       "dynamics": {
         "home": {
           "form_last10": {
@@ -439,15 +410,15 @@
       "kickoff": "2026-12-18T04:00:00+08:00",
       "odds": {
         "3": 1.04,
-        "1": 14.05,
-        "0": 38.04
+        "1": 14.06,
+        "0": 35.93
       },
       "home_rank": 5,
       "away_rank": 1,
       "probabilities": {
-        "3": 0.7772,
-        "1": 0.0672,
-        "0": 0.1556
+        "3": 0.7764,
+        "1": 0.0671,
+        "0": 0.1565
       },
       "factors": {
         "available": [
@@ -461,12 +432,12 @@
           "injuries",
           "head_to_head"
         ],
-        "uncertainty": 0.3784,
+        "uncertainty": 0.3801,
         "data_completeness": 0.7143
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.6216,
+      "confidence": 0.6199,
       "dynamics": {
         "home": {
           "form_last10": {
@@ -507,16 +478,16 @@
       "away": "海杜克",
       "kickoff": "2026-12-18T04:00:00+08:00",
       "odds": {
-        "3": 1.64,
-        "1": 3.94,
-        "0": 4.7
+        "3": 1.6,
+        "1": 4.02,
+        "0": 4.85
       },
       "home_rank": 1,
       "away_rank": 2,
       "probabilities": {
-        "3": 0.5425,
-        "1": 0.2358,
-        "0": 0.2217
+        "3": 0.5515,
+        "1": 0.2303,
+        "0": 0.2182
       },
       "factors": {
         "available": [
@@ -530,12 +501,12 @@
           "injuries",
           "head_to_head"
         ],
-        "uncertainty": 0.6933,
+        "uncertainty": 0.6788,
         "data_completeness": 0.7143
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.3067,
+      "confidence": 0.3212,
       "dynamics": {
         "home": {
           "form_last10": {
@@ -578,15 +549,15 @@
       "kickoff": "2026-12-18T04:00:00+08:00",
       "odds": {
         "3": 1.13,
-        "1": 8.01,
-        "0": 15.63
+        "1": 8.16,
+        "0": 15.51
       },
       "home_rank": 4,
       "away_rank": 3,
       "probabilities": {
-        "3": 0.7314,
-        "1": 0.1163,
-        "0": 0.1523
+        "3": 0.7328,
+        "1": 0.1143,
+        "0": 0.1529
       },
       "factors": {
         "available": [
@@ -600,12 +571,12 @@
           "injuries",
           "head_to_head"
         ],
-        "uncertainty": 0.4209,
+        "uncertainty": 0.4201,
         "data_completeness": 0.7143
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.5791,
+      "confidence": 0.5799,
       "dynamics": {
         "home": {
           "form_last10": {
@@ -646,16 +617,16 @@
       "away": "哈茨",
       "kickoff": "2026-12-18T04:00:00+08:00",
       "odds": {
-        "3": 2.13,
-        "1": 3.63,
-        "0": 3.01
+        "3": 2.14,
+        "1": 3.64,
+        "0": 2.96
       },
       "home_rank": 4,
       "away_rank": 3,
       "probabilities": {
-        "3": 0.3607,
-        "1": 0.2557,
-        "0": 0.3836
+        "3": 0.3589,
+        "1": 0.2544,
+        "0": 0.3867
       },
       "factors": {
         "available": [
@@ -669,12 +640,12 @@
           "injuries",
           "head_to_head"
         ],
-        "uncertainty": 0.9771,
+        "uncertainty": 0.9722,
         "data_completeness": 0.7143
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.0229,
+      "confidence": 0.0278,
       "dynamics": {
         "home": {
           "form_last10": {
@@ -716,15 +687,15 @@
       "kickoff": "2026-12-18T04:00:00+08:00",
       "odds": {
         "3": 2.44,
-        "1": 3.25,
-        "0": 2.77
+        "1": 3.26,
+        "0": 2.74
       },
       "home_rank": 1,
       "away_rank": 2,
       "probabilities": {
-        "3": 0.4253,
-        "1": 0.2853,
-        "0": 0.2894
+        "3": 0.4251,
+        "1": 0.2836,
+        "0": 0.2913
       },
       "factors": {
         "available": [
@@ -738,12 +709,12 @@
           "injuries",
           "head_to_head"
         ],
-        "uncertainty": 0.8641,
+        "uncertainty": 0.8662,
         "data_completeness": 0.7143
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.1359,
+      "confidence": 0.1338,
       "dynamics": {
         "home": {
           "form_last10": {
@@ -785,16 +756,16 @@
       "away": "桑德兰",
       "kickoff": "2026-12-17T03:30:00+08:00",
       "odds": {
-        "3": 2.01,
-        "1": 3.44,
-        "0": 3.51
+        "3": 2.02,
+        "1": 3.43,
+        "0": 3.5
       },
       "home_rank": 20,
       "away_rank": 17,
       "probabilities": {
-        "3": 0.4146,
-        "1": 0.2709,
-        "0": 0.3145
+        "3": 0.4133,
+        "1": 0.2719,
+        "0": 0.3148
       },
       "factors": {
         "available": [
@@ -808,12 +779,12 @@
         "unavailable": [
           "injuries"
         ],
-        "uncertainty": 0.9199,
+        "uncertainty": 0.9215,
         "data_completeness": 0.8571
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.1001,
+      "confidence": 0.0985,
       "dynamics": {
         "home": {
           "form_last10": {
@@ -860,16 +831,16 @@
       "away": "伯恩茅斯",
       "kickoff": "2026-12-17T04:00:00+08:00",
       "odds": {
-        "3": 1.81,
+        "3": 1.82,
         "1": 3.81,
-        "0": 3.89
+        "0": 3.85
       },
       "home_rank": 4,
       "away_rank": 10,
       "probabilities": {
-        "3": 0.4795,
-        "1": 0.2448,
-        "0": 0.2757
+        "3": 0.4779,
+        "1": 0.2449,
+        "0": 0.2772
       },
       "factors": {
         "available": [
@@ -883,12 +854,12 @@
         "unavailable": [
           "injuries"
         ],
-        "uncertainty": 0.7962,
+        "uncertainty": 0.7993,
         "data_completeness": 0.8571
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.2038,
+      "confidence": 0.2007,
       "dynamics": {
         "home": {
           "form_last10": {
@@ -934,16 +905,16 @@
       "away": "佛罗伦萨",
       "kickoff": "2026-12-17T04:00:00+08:00",
       "odds": {
-        "3": 1.75,
-        "1": 3.82,
-        "0": 4.1
+        "3": 1.74,
+        "1": 3.83,
+        "0": 4.12
       },
       "home_rank": 9,
       "away_rank": 16,
       "probabilities": {
-        "3": 0.534,
-        "1": 0.243,
-        "0": 0.223
+        "3": 0.5357,
+        "1": 0.2421,
+        "0": 0.2222
       },
       "factors": {
         "available": [
@@ -957,12 +928,12 @@
         "unavailable": [
           "injuries"
         ],
-        "uncertainty": 0.729,
+        "uncertainty": 0.7264,
         "data_completeness": 0.8571
       },
       "primary": "3",
       "secondary": "1",
-      "confidence": 0.291,
+      "confidence": 0.2936,
       "dynamics": {
         "home": {
           "form_last10": {
@@ -1037,10 +1008,10 @@
     "status": "completed",
     "title": "AI 综合分析",
     "sections": {
-      "overview": "第26185期方案结构自洽，14场票以5场双选构成32注（2元/注，64元），任九票收敛到9场。以下按结构核对、覆盖取舍、数据盲区、复核清单四部分评审。",
-      "r9_reason": "结构核对：5场双选展开为2^5=32注，与'基本金额64元'一致，说明其余9场均为单选，方案内部无重复注或漏项。需要提醒的是，32注只覆盖5场分歧场中每场2种结果，若任一分歧场打出被放弃的第三种结果，整条14场票即失效；这是覆盖取舍的固有代价，不是可通过计算消除的风险。",
-      "risk": "覆盖逻辑：程序以'结果差距'衡量分歧，指的是主/平/客三种相对概率彼此接近、模型难以拉开差距的场次。4场巴战士vs里加FC、5场红星vs特拉布、8场中日兰vs海杜克、11场克大学vs哥本哈、12场水晶宫vs桑德兰被标记为分歧最大，说明这5场在现有市场与排名信息下形态接近，双选是承认不确定性、而非提高命中确定性的做法。相对概率只是辅助比较，不能读作真实胜率。",
-      "sfc_reason": "任九取舍：剔除4、5、10、11、12场，保留1、2、3、6、7、8、9、13、14场，思路是任九必须9场全中、没有容错，因此优先保留置信差更清晰的场次，方向合理。但存在一处需要您确认的矛盾——第8场中日兰vs海杜克同时出现在'重点防范'与'任九保留'两个名单中。若任九票对第8场做单选，等于把14场票刻意回避的高分歧场直接压进无容错的组合里；若做双选，任九注数会相应翻倍。建议明确第8场在任九票中的处理方式，两张票的风险取向才一致。另外，两张票资金独立，任九不中不影响14场票，但也不构成互相对冲。"
+      "overview": "基于给定证据，对第26185期足彩14场与任选九方案进行结构化评审。重点在于解释32注双选覆盖的取舍逻辑、任选九场次的筛选一致性，以及伤停数据缺失带来的不确定性。所有分析均基于市场相对概率与排名差的辅助比较，不承诺中奖。",
+      "r9_reason": "任选九方案剔除了14场中分歧最大的4场（4、5、11、12），仅保留置信差相对清晰的9场。这种“避其锋芒”的策略在数学上能有效降低因冷门导致的方案整体失效风险，符合稳健型投注逻辑。",
+      "risk": "本期计算缺失伤停结构化数据，且8场（中日兰vs海杜克）同时出现在“重点防范”与“任九保留”名单中，存在策略冲突或信息不对称风险。停售前务必复核官方场次调整及临场阵容消息。",
+      "sfc_reason": "14场方案对5场高分歧赛事采用双选（32注），是对冲不确定性的必要成本。虽然增加了投入，但在缺乏伤停情报的情况下，双选是覆盖市场相对概率与排名差冲突的最稳妥手段。"
     }
   },
   "review": {
