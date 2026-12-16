@@ -18,31 +18,10 @@
       "schema": 3,
       "promise": 1,
       "http": 5,
-      "json_parse": 10
+      "json_parse": 13
     }
   },
   "events": [
-    {
-      "at": "2026-12-05T21:35:57.288347+00:00",
-      "kind": "reflection",
-      "section": "-",
-      "category": "http",
-      "reason": "http_404"
-    },
-    {
-      "at": "2026-12-06T09:43:57.358458+00:00",
-      "kind": "reflection",
-      "section": "-",
-      "category": "http",
-      "reason": "http_404"
-    },
-    {
-      "at": "2026-12-06T13:22:17.539202+00:00",
-      "kind": "reflection",
-      "section": "-",
-      "category": "http",
-      "reason": "http_404"
-    },
     {
       "at": "2026-12-06T13:53:02.323598+00:00",
       "kind": "reflection",
@@ -231,15 +210,36 @@
       "section": "merged",
       "category": "json_parse",
       "reason": "json_or_schema_error"
+    },
+    {
+      "at": "2026-12-16T14:01:48.863061+00:00",
+      "kind": "analysis",
+      "section": "merged",
+      "category": "json_parse",
+      "reason": "json_or_schema_error"
+    },
+    {
+      "at": "2026-12-16T14:02:55.838760+00:00",
+      "kind": "analysis",
+      "section": "merged",
+      "category": "json_parse",
+      "reason": "json_or_schema_error"
+    },
+    {
+      "at": "2026-12-16T14:03:30.241457+00:00",
+      "kind": "analysis",
+      "section": "merged",
+      "category": "json_parse",
+      "reason": "json_or_schema_error"
     }
   ],
   "last_statuses": {
     "review": "completed",
     "analysis": "completed"
   },
-  "updated_at": "2026-12-16T13:12:10.422229+00:00",
+  "updated_at": "2026-12-16T14:04:07.145935+00:00",
   "last_failure": {
-    "at": "2026-12-15T14:05:29.868096+00:00",
+    "at": "2026-12-16T14:03:30.241457+00:00",
     "kind": "analysis",
     "section": "merged",
     "category": "json_parse",
