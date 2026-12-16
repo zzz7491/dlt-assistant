@@ -21894,1428 +21894,6 @@
       ]
     },
     {
-      "issue": "26185",
-      "sale_start": "2026-12-14T20:00:00+08:00",
-      "sale_end": "2026-12-16T22:00:00+08:00",
-      "draw_date": "2026-12-18",
-      "status": "on_sale",
-      "identity_hash": "695483f82d49973b06063acf8782953b6589554824b08c0223f0167a5e01cad4",
-      "matches": [
-        {
-          "order": 1,
-          "league": "欧协联",
-          "home": "根特",
-          "away": "布兰",
-          "kickoff": "2026-12-18T04:00:00+08:00",
-          "odds": {
-            "3": 1.64,
-            "1": 4.1,
-            "0": 4.48
-          },
-          "home_rank": 3,
-          "away_rank": 7,
-          "probabilities": {
-            "3": 0.4943,
-            "1": 0.2265,
-            "0": 0.2792
-          },
-          "factors": {
-            "available": [
-              "market",
-              "home_away",
-              "ranking",
-              "recent_form",
-              "rest_days"
-            ],
-            "unavailable": [
-              "injuries",
-              "head_to_head"
-            ],
-            "weights": {
-              "market": 0.6316,
-              "home_away": 0.0526,
-              "recent_form": 0.1579,
-              "ranking": 0.1579
-            },
-            "components": {
-              "market": {
-                "3": 0.5662,
-                "1": 0.2265,
-                "0": 0.2073
-              },
-              "home_away": {
-                "3": 0.40885,
-                "1": 0.2265,
-                "0": 0.36465
-              },
-              "ranking": {
-                "3": 0.5111,
-                "1": 0.2265,
-                "0": 0.2624
-              },
-              "recent_form": {
-                "3": 0.2183,
-                "1": 0.2265,
-                "0": 0.5552
-              }
-            },
-            "uncertainty": 0.7849,
-            "data_completeness": 0.7143
-          },
-          "primary": "3",
-          "secondary": "0",
-          "confidence": 0.2151,
-          "dynamics": {
-            "home": {
-              "form_last10": {
-                "played": 10,
-                "w": 3,
-                "d": 3,
-                "l": 4,
-                "points": 12,
-                "gf": 12,
-                "ga": 13
-              },
-              "rest_days": 4,
-              "last_match_date": "2026-12-14"
-            },
-            "away": {
-              "form_last10": {
-                "played": 10,
-                "w": 5,
-                "d": 2,
-                "l": 3,
-                "points": 17,
-                "gf": 18,
-                "ga": 17
-              },
-              "rest_days": 4,
-              "last_match_date": "2026-12-14"
-            },
-            "head_to_head": null
-          },
-          "sfc_choices": [
-            "3"
-          ]
-        },
-        {
-          "order": 2,
-          "league": "欧协联",
-          "home": "阿贾克",
-          "away": "赫塔费",
-          "kickoff": "2026-12-18T04:00:00+08:00",
-          "odds": {
-            "3": 1.42,
-            "1": 4.69,
-            "0": 6.39
-          },
-          "home_rank": 2,
-          "away_rank": 18,
-          "probabilities": {
-            "3": 0.6717,
-            "1": 0.1985,
-            "0": 0.1298
-          },
-          "factors": {
-            "available": [
-              "market",
-              "home_away",
-              "ranking",
-              "recent_form",
-              "rest_days"
-            ],
-            "unavailable": [
-              "injuries",
-              "head_to_head"
-            ],
-            "weights": {
-              "market": 0.6316,
-              "home_away": 0.0526,
-              "recent_form": 0.1579,
-              "ranking": 0.1579
-            },
-            "components": {
-              "market": {
-                "3": 0.6557,
-                "1": 0.1985,
-                "0": 0.1457
-              },
-              "home_away": {
-                "3": 0.42365,
-                "1": 0.1985,
-                "0": 0.37785
-              },
-              "ranking": {
-                "3": 0.7494,
-                "1": 0.1985,
-                "0": 0.0521
-              },
-              "recent_form": {
-                "3": 0.7407,
-                "1": 0.1985,
-                "0": 0.0608
-              }
-            },
-            "uncertainty": 0.5268,
-            "data_completeness": 0.7143
-          },
-          "primary": "3",
-          "secondary": "1",
-          "confidence": 0.4732,
-          "dynamics": {
-            "home": {
-              "form_last10": {
-                "played": 10,
-                "w": 7,
-                "d": 2,
-                "l": 1,
-                "points": 23,
-                "gf": 28,
-                "ga": 9
-              },
-              "rest_days": 4,
-              "last_match_date": "2026-12-14"
-            },
-            "away": {
-              "form_last10": {
-                "played": 10,
-                "w": 2,
-                "d": 1,
-                "l": 7,
-                "points": 7,
-                "gf": 7,
-                "ga": 15
-              },
-              "rest_days": 4,
-              "last_match_date": "2026-12-14"
-            },
-            "head_to_head": {
-              "meetings": 2,
-              "home_wins": 1,
-              "draws": 0,
-              "away_wins": 1
-            }
-          },
-          "sfc_choices": [
-            "3"
-          ]
-        },
-        {
-          "order": 3,
-          "league": "欧协联",
-          "home": "亚特兰大",
-          "away": "米亚尔",
-          "kickoff": "2026-12-18T04:00:00+08:00",
-          "odds": {
-            "3": 1.18,
-            "1": 6.97,
-            "0": 12.01
-          },
-          "home_rank": 9,
-          "away_rank": 12,
-          "probabilities": {
-            "3": 0.728,
-            "1": 0.1336,
-            "0": 0.1384
-          },
-          "factors": {
-            "available": [
-              "market",
-              "home_away",
-              "ranking",
-              "recent_form",
-              "rest_days"
-            ],
-            "unavailable": [
-              "injuries",
-              "head_to_head"
-            ],
-            "weights": {
-              "market": 0.6316,
-              "home_away": 0.0526,
-              "recent_form": 0.1579,
-              "ranking": 0.1579
-            },
-            "components": {
-              "market": {
-                "3": 0.7889,
-                "1": 0.1336,
-                "0": 0.0775
-              },
-              "home_away": {
-                "3": 0.45795428571428576,
-                "1": 0.1336,
-                "0": 0.4084457142857143
-              },
-              "ranking": {
-                "3": 0.5393,
-                "1": 0.1336,
-                "0": 0.3271
-              },
-              "recent_form": {
-                "3": 0.7631,
-                "1": 0.1336,
-                "0": 0.1033
-              }
-            },
-            "uncertainty": 0.4304,
-            "data_completeness": 0.7143
-          },
-          "primary": "3",
-          "secondary": "0",
-          "confidence": 0.5896,
-          "dynamics": {
-            "home": {
-              "form_last10": {
-                "played": 10,
-                "w": 5,
-                "d": 4,
-                "l": 1,
-                "points": 19,
-                "gf": 24,
-                "ga": 16
-              },
-              "rest_days": 3,
-              "last_match_date": "2026-12-15"
-            },
-            "away": {
-              "form_last10": {
-                "played": 10,
-                "w": 2,
-                "d": 4,
-                "l": 4,
-                "points": 10,
-                "gf": 7,
-                "ga": 9
-              },
-              "rest_days": 7,
-              "last_match_date": "2026-12-11"
-            },
-            "head_to_head": null
-          },
-          "sfc_choices": [
-            "3"
-          ]
-        },
-        {
-          "order": 4,
-          "league": "欧协联",
-          "home": "巴战士",
-          "away": "里加FC",
-          "kickoff": "2026-12-18T04:00:00+08:00",
-          "odds": {
-            "3": 2.02,
-            "1": 3.56,
-            "0": 3.3
-          },
-          "home_rank": 2,
-          "away_rank": 2,
-          "probabilities": {
-            "3": 0.4518,
-            "1": 0.2603,
-            "0": 0.2879
-          },
-          "factors": {
-            "available": [
-              "market",
-              "home_away",
-              "ranking",
-              "recent_form",
-              "rest_days"
-            ],
-            "unavailable": [
-              "injuries",
-              "head_to_head"
-            ],
-            "weights": {
-              "market": 0.6316,
-              "home_away": 0.0526,
-              "recent_form": 0.1579,
-              "ranking": 0.1579
-            },
-            "components": {
-              "market": {
-                "3": 0.4588,
-                "1": 0.2603,
-                "0": 0.2808
-              },
-              "home_away": {
-                "3": 0.39098428571428573,
-                "1": 0.2603,
-                "0": 0.3487157142857143
-              },
-              "ranking": {
-                "3": 0.3699,
-                "1": 0.2603,
-                "0": 0.3698
-              },
-              "recent_form": {
-                "3": 0.5259,
-                "1": 0.2603,
-                "0": 0.2138
-              }
-            },
-            "uncertainty": 0.8361,
-            "data_completeness": 0.7143
-          },
-          "primary": "3",
-          "secondary": "0",
-          "confidence": 0.1639,
-          "dynamics": {
-            "home": {
-              "form_last10": {
-                "played": 10,
-                "w": 6,
-                "d": 1,
-                "l": 3,
-                "points": 19,
-                "gf": 20,
-                "ga": 12
-              },
-              "rest_days": 5,
-              "last_match_date": "2026-12-13"
-            },
-            "away": {
-              "form_last10": {
-                "played": 10,
-                "w": 4,
-                "d": 4,
-                "l": 2,
-                "points": 16,
-                "gf": 16,
-                "ga": 16
-              },
-              "rest_days": 7,
-              "last_match_date": "2026-12-11"
-            },
-            "head_to_head": null
-          },
-          "sfc_choices": [
-            "3",
-            "1"
-          ]
-        },
-        {
-          "order": 5,
-          "league": "欧协联",
-          "home": "红星",
-          "away": "特拉布",
-          "kickoff": "2026-12-18T04:00:00+08:00",
-          "odds": {
-            "3": 2.31,
-            "1": 3.5,
-            "0": 2.78
-          },
-          "home_rank": 1,
-          "away_rank": 2,
-          "probabilities": {
-            "3": 0.4001,
-            "1": 0.265,
-            "0": 0.3349
-          },
-          "factors": {
-            "available": [
-              "market",
-              "home_away",
-              "ranking"
-            ],
-            "unavailable": [
-              "recent_form",
-              "injuries",
-              "rest_days",
-              "head_to_head"
-            ],
-            "weights": {
-              "market": 0.75,
-              "home_away": 0.05,
-              "ranking": 0.2
-            },
-            "components": {
-              "market": {
-                "3": 0.4015,
-                "1": 0.265,
-                "0": 0.3336
-              },
-              "home_away": {
-                "3": 0.3885,
-                "1": 0.265,
-                "0": 0.3465
-              },
-              "ranking": {
-                "3": 0.3981,
-                "1": 0.265,
-                "0": 0.3369
-              }
-            },
-            "uncertainty": 0.9348,
-            "data_completeness": 0.4286
-          },
-          "primary": "3",
-          "secondary": "0",
-          "confidence": 0.0652,
-          "sfc_choices": [
-            "3",
-            "1"
-          ]
-        },
-        {
-          "order": 6,
-          "league": "欧协联",
-          "home": "特温特",
-          "away": "阿拉木",
-          "kickoff": "2026-12-18T04:00:00+08:00",
-          "odds": {
-            "3": 1.17,
-            "1": 7.23,
-            "0": 12.51
-          },
-          "home_rank": 4,
-          "away_rank": 2,
-          "probabilities": {
-            "3": 0.6955,
-            "1": 0.1289,
-            "0": 0.1756
-          },
-          "factors": {
-            "available": [
-              "market",
-              "home_away",
-              "ranking",
-              "recent_form",
-              "rest_days"
-            ],
-            "unavailable": [
-              "injuries",
-              "head_to_head"
-            ],
-            "weights": {
-              "market": 0.6316,
-              "home_away": 0.0526,
-              "recent_form": 0.1579,
-              "ranking": 0.1579
-            },
-            "components": {
-              "market": {
-                "3": 0.7966,
-                "1": 0.1289,
-                "0": 0.0745
-              },
-              "home_away": {
-                "3": 0.4604385714285714,
-                "1": 0.1289,
-                "0": 0.41066142857142857
-              },
-              "ranking": {
-                "3": 0.3636,
-                "1": 0.1289,
-                "0": 0.5075
-              },
-              "recent_form": {
-                "3": 0.7011,
-                "1": 0.1289,
-                "0": 0.17
-              }
-            },
-            "uncertainty": 0.4801,
-            "data_completeness": 0.7143
-          },
-          "primary": "3",
-          "secondary": "0",
-          "confidence": 0.5199,
-          "dynamics": {
-            "home": {
-              "form_last10": {
-                "played": 10,
-                "w": 5,
-                "d": 1,
-                "l": 4,
-                "points": 16,
-                "gf": 22,
-                "ga": 11
-              },
-              "rest_days": 7,
-              "last_match_date": "2026-12-11"
-            },
-            "away": {
-              "form_last10": {
-                "played": 10,
-                "w": 3,
-                "d": 3,
-                "l": 4,
-                "points": 12,
-                "gf": 13,
-                "ga": 17
-              },
-              "rest_days": 8,
-              "last_match_date": "2026-12-10"
-            },
-            "head_to_head": null
-          },
-          "sfc_choices": [
-            "3"
-          ]
-        },
-        {
-          "order": 7,
-          "league": "欧协联",
-          "home": "摩纳哥",
-          "away": "林肯鬼",
-          "kickoff": "2026-12-18T04:00:00+08:00",
-          "odds": {
-            "3": 1.03,
-            "1": 15.9,
-            "0": 39.27
-          },
-          "home_rank": 5,
-          "away_rank": 1,
-          "probabilities": {
-            "3": 0.7844,
-            "1": 0.0594,
-            "0": 0.1562
-          },
-          "factors": {
-            "available": [
-              "market",
-              "home_away",
-              "ranking",
-              "recent_form",
-              "rest_days"
-            ],
-            "unavailable": [
-              "injuries",
-              "head_to_head"
-            ],
-            "weights": {
-              "market": 0.6316,
-              "home_away": 0.0526,
-              "recent_form": 0.1579,
-              "ranking": 0.1579
-            },
-            "components": {
-              "market": {
-                "3": 0.9166,
-                "1": 0.0594,
-                "0": 0.024
-              },
-              "home_away": {
-                "3": 0.4971742857142857,
-                "1": 0.0594,
-                "0": 0.44342571428571426
-              },
-              "ranking": {
-                "3": 0.3191,
-                "1": 0.0594,
-                "0": 0.6215
-              },
-              "recent_form": {
-                "3": 0.8164,
-                "1": 0.0594,
-                "0": 0.1242
-              }
-            },
-            "uncertainty": 0.3718,
-            "data_completeness": 0.7143
-          },
-          "primary": "3",
-          "secondary": "0",
-          "confidence": 0.6282,
-          "dynamics": {
-            "home": {
-              "form_last10": {
-                "played": 10,
-                "w": 4,
-                "d": 4,
-                "l": 2,
-                "points": 16,
-                "gf": 18,
-                "ga": 16
-              },
-              "rest_days": 4,
-              "last_match_date": "2026-12-14"
-            },
-            "away": {
-              "form_last10": {
-                "played": 10,
-                "w": 2,
-                "d": 2,
-                "l": 6,
-                "points": 8,
-                "gf": 7,
-                "ga": 16
-              },
-              "rest_days": 7,
-              "last_match_date": "2026-12-11"
-            },
-            "head_to_head": null
-          },
-          "sfc_choices": [
-            "3"
-          ]
-        },
-        {
-          "order": 8,
-          "league": "欧协联",
-          "home": "中日兰",
-          "away": "海杜克",
-          "kickoff": "2026-12-18T04:00:00+08:00",
-          "odds": {
-            "3": 1.58,
-            "1": 4.08,
-            "0": 4.98
-          },
-          "home_rank": 1,
-          "away_rank": 2,
-          "probabilities": {
-            "3": 0.5573,
-            "1": 0.2272,
-            "0": 0.2155
-          },
-          "factors": {
-            "available": [
-              "market",
-              "home_away",
-              "ranking",
-              "recent_form",
-              "rest_days"
-            ],
-            "unavailable": [
-              "injuries",
-              "head_to_head"
-            ],
-            "weights": {
-              "market": 0.6316,
-              "home_away": 0.0526,
-              "recent_form": 0.1579,
-              "ranking": 0.1579
-            },
-            "components": {
-              "market": {
-                "3": 0.5867,
-                "1": 0.2272,
-                "0": 0.1861
-              },
-              "home_away": {
-                "3": 0.40847999999999995,
-                "1": 0.2272,
-                "0": 0.36432
-              },
-              "ranking": {
-                "3": 0.4185,
-                "1": 0.2272,
-                "0": 0.3543
-              },
-              "recent_form": {
-                "3": 0.6279,
-                "1": 0.2272,
-                "0": 0.1449
-              }
-            },
-            "uncertainty": 0.6699,
-            "data_completeness": 0.7143
-          },
-          "primary": "3",
-          "secondary": "0",
-          "confidence": 0.3301,
-          "dynamics": {
-            "home": {
-              "form_last10": {
-                "played": 10,
-                "w": 7,
-                "d": 2,
-                "l": 1,
-                "points": 23,
-                "gf": 22,
-                "ga": 11
-              },
-              "rest_days": 4,
-              "last_match_date": "2026-12-14"
-            },
-            "away": {
-              "form_last10": {
-                "played": 10,
-                "w": 5,
-                "d": 1,
-                "l": 4,
-                "points": 16,
-                "gf": 17,
-                "ga": 12
-              },
-              "rest_days": 5,
-              "last_match_date": "2026-12-13"
-            },
-            "head_to_head": null
-          },
-          "sfc_choices": [
-            "3",
-            "1"
-          ]
-        },
-        {
-          "order": 9,
-          "league": "欧协联",
-          "home": "北西兰",
-          "away": "库普斯",
-          "kickoff": "2026-12-18T04:00:00+08:00",
-          "odds": {
-            "3": 1.13,
-            "1": 8.32,
-            "0": 15.79
-          },
-          "home_rank": 4,
-          "away_rank": 3,
-          "probabilities": {
-            "3": 0.7237,
-            "1": 0.1125,
-            "0": 0.1638
-          },
-          "factors": {
-            "available": [
-              "market",
-              "home_away",
-              "ranking",
-              "recent_form",
-              "rest_days"
-            ],
-            "unavailable": [
-              "injuries",
-              "head_to_head"
-            ],
-            "weights": {
-              "market": 0.6316,
-              "home_away": 0.0526,
-              "recent_form": 0.1579,
-              "ranking": 0.1579
-            },
-            "components": {
-              "market": {
-                "3": 0.8282,
-                "1": 0.1125,
-                "0": 0.0593
-              },
-              "home_away": {
-                "3": 0.46910714285714283,
-                "1": 0.1125,
-                "0": 0.4183928571428571
-              },
-              "ranking": {
-                "3": 0.4069,
-                "1": 0.1125,
-                "0": 0.4806
-              },
-              "recent_form": {
-                "3": 0.7072,
-                "1": 0.1125,
-                "0": 0.1803
-              }
-            },
-            "uncertainty": 0.4601,
-            "data_completeness": 0.7143
-          },
-          "primary": "3",
-          "secondary": "0",
-          "confidence": 0.5599,
-          "dynamics": {
-            "home": {
-              "form_last10": {
-                "played": 10,
-                "w": 4,
-                "d": 1,
-                "l": 5,
-                "points": 13,
-                "gf": 23,
-                "ga": 17
-              },
-              "rest_days": 3,
-              "last_match_date": "2026-12-15"
-            },
-            "away": {
-              "form_last10": {
-                "played": 10,
-                "w": 2,
-                "d": 3,
-                "l": 5,
-                "points": 9,
-                "gf": 7,
-                "ga": 15
-              },
-              "rest_days": 7,
-              "last_match_date": "2026-12-11"
-            },
-            "head_to_head": null
-          },
-          "sfc_choices": [
-            "3"
-          ]
-        },
-        {
-          "order": 10,
-          "league": "欧协联",
-          "home": "帕福斯",
-          "away": "哈茨",
-          "kickoff": "2026-12-18T04:00:00+08:00",
-          "odds": {
-            "3": 2.22,
-            "1": 3.66,
-            "0": 2.83
-          },
-          "home_rank": 4,
-          "away_rank": 3,
-          "probabilities": {
-            "3": 0.3498,
-            "1": 0.2537,
-            "0": 0.3965
-          },
-          "factors": {
-            "available": [
-              "market",
-              "home_away",
-              "ranking",
-              "recent_form",
-              "rest_days"
-            ],
-            "unavailable": [
-              "injuries",
-              "head_to_head"
-            ],
-            "weights": {
-              "market": 0.6316,
-              "home_away": 0.0526,
-              "recent_form": 0.1579,
-              "ranking": 0.1579
-            },
-            "components": {
-              "market": {
-                "3": 0.4182,
-                "1": 0.2537,
-                "0": 0.3281
-              },
-              "home_away": {
-                "3": 0.3944728571428571,
-                "1": 0.2537,
-                "0": 0.35182714285714284
-              },
-              "ranking": {
-                "3": 0.3421,
-                "1": 0.2537,
-                "0": 0.4042
-              },
-              "recent_form": {
-                "3": 0.069,
-                "1": 0.2537,
-                "0": 0.6773
-              }
-            },
-            "uncertainty": 0.9533,
-            "data_completeness": 0.7143
-          },
-          "primary": "3",
-          "secondary": "0",
-          "confidence": 0.0467,
-          "dynamics": {
-            "home": {
-              "form_last10": {
-                "played": 10,
-                "w": 2,
-                "d": 4,
-                "l": 4,
-                "points": 10,
-                "gf": 12,
-                "ga": 16
-              },
-              "rest_days": 7,
-              "last_match_date": "2026-12-11"
-            },
-            "away": {
-              "form_last10": {
-                "played": 10,
-                "w": 6,
-                "d": 0,
-                "l": 4,
-                "points": 18,
-                "gf": 30,
-                "ga": 15
-              },
-              "rest_days": 5,
-              "last_match_date": "2026-12-13"
-            },
-            "head_to_head": null
-          },
-          "sfc_choices": [
-            "3"
-          ]
-        },
-        {
-          "order": 11,
-          "league": "欧协联",
-          "home": "克大学",
-          "away": "哥本哈",
-          "kickoff": "2026-12-18T04:00:00+08:00",
-          "odds": {
-            "3": 2.43,
-            "1": 3.31,
-            "0": 2.75
-          },
-          "home_rank": 1,
-          "away_rank": 2,
-          "probabilities": {
-            "3": 0.4278,
-            "1": 0.2804,
-            "0": 0.2918
-          },
-          "factors": {
-            "available": [
-              "market",
-              "home_away",
-              "ranking",
-              "recent_form",
-              "rest_days"
-            ],
-            "unavailable": [
-              "injuries",
-              "head_to_head"
-            ],
-            "weights": {
-              "market": 0.6316,
-              "home_away": 0.0526,
-              "recent_form": 0.1579,
-              "ranking": 0.1579
-            },
-            "components": {
-              "market": {
-                "3": 0.382,
-                "1": 0.2804,
-                "0": 0.3376
-              },
-              "home_away": {
-                "3": 0.38036,
-                "1": 0.2804,
-                "0": 0.33924
-              },
-              "ranking": {
-                "3": 0.3897,
-                "1": 0.2804,
-                "0": 0.3299
-              },
-              "recent_form": {
-                "3": 0.665,
-                "1": 0.2804,
-                "0": 0.0546
-              }
-            },
-            "uncertainty": 0.864,
-            "data_completeness": 0.7143
-          },
-          "primary": "3",
-          "secondary": "0",
-          "confidence": 0.136,
-          "dynamics": {
-            "home": {
-              "form_last10": {
-                "played": 10,
-                "w": 7,
-                "d": 2,
-                "l": 1,
-                "points": 23,
-                "gf": 21,
-                "ga": 9
-              },
-              "rest_days": 8,
-              "last_match_date": "2026-12-10"
-            },
-            "away": {
-              "form_last10": {
-                "played": 10,
-                "w": 3,
-                "d": 3,
-                "l": 4,
-                "points": 12,
-                "gf": 8,
-                "ga": 16
-              },
-              "rest_days": 4,
-              "last_match_date": "2026-12-14"
-            },
-            "head_to_head": null
-          },
-          "sfc_choices": [
-            "3",
-            "1"
-          ]
-        },
-        {
-          "order": 12,
-          "league": "英联赛杯",
-          "home": "水晶宫",
-          "away": "桑德兰",
-          "kickoff": "2026-12-17T03:30:00+08:00",
-          "odds": {
-            "3": 2.03,
-            "1": 3.4,
-            "0": 3.5
-          },
-          "home_rank": 20,
-          "away_rank": 17,
-          "probabilities": {
-            "3": 0.4114,
-            "1": 0.2743,
-            "0": 0.3143
-          },
-          "factors": {
-            "available": [
-              "market",
-              "home_away",
-              "ranking",
-              "recent_form",
-              "head_to_head",
-              "rest_days"
-            ],
-            "unavailable": [
-              "injuries"
-            ],
-            "weights": {
-              "market": 0.6,
-              "home_away": 0.05,
-              "recent_form": 0.15,
-              "ranking": 0.15,
-              "head_to_head": 0.05
-            },
-            "components": {
-              "market": {
-                "3": 0.4593,
-                "1": 0.2743,
-                "0": 0.2664
-              },
-              "home_away": {
-                "3": 0.3835842857142857,
-                "1": 0.2743,
-                "0": 0.3421157142857143
-              },
-              "ranking": {
-                "3": 0.274,
-                "1": 0.2743,
-                "0": 0.4517
-              },
-              "recent_form": {
-                "3": 0.39,
-                "1": 0.2743,
-                "0": 0.3357
-              },
-              "head_to_head": {
-                "3": 0.3415,
-                "1": 0.2743,
-                "0": 0.3842
-              }
-            },
-            "uncertainty": 0.9229,
-            "data_completeness": 0.8571
-          },
-          "primary": "3",
-          "secondary": "0",
-          "confidence": 0.0971,
-          "dynamics": {
-            "home": {
-              "form_last10": {
-                "played": 10,
-                "w": 2,
-                "d": 3,
-                "l": 5,
-                "points": 9,
-                "gf": 16,
-                "ga": 21
-              },
-              "rest_days": 3,
-              "last_match_date": "2026-12-14"
-            },
-            "away": {
-              "form_last10": {
-                "played": 10,
-                "w": 2,
-                "d": 3,
-                "l": 5,
-                "points": 9,
-                "gf": 7,
-                "ga": 15
-              },
-              "rest_days": 4,
-              "last_match_date": "2026-12-13"
-            },
-            "head_to_head": {
-              "meetings": 17,
-              "home_wins": 6,
-              "draws": 4,
-              "away_wins": 7
-            }
-          },
-          "sfc_choices": [
-            "3",
-            "1"
-          ]
-        },
-        {
-          "order": 13,
-          "league": "英联赛杯",
-          "home": "利物浦",
-          "away": "伯恩茅斯",
-          "kickoff": "2026-12-17T04:00:00+08:00",
-          "odds": {
-            "3": 1.84,
-            "1": 3.81,
-            "0": 3.79
-          },
-          "home_rank": 4,
-          "away_rank": 11,
-          "probabilities": {
-            "3": 0.4786,
-            "1": 0.2453,
-            "0": 0.2761
-          },
-          "factors": {
-            "available": [
-              "market",
-              "home_away",
-              "ranking",
-              "recent_form",
-              "head_to_head",
-              "rest_days"
-            ],
-            "unavailable": [
-              "injuries"
-            ],
-            "weights": {
-              "market": 0.6,
-              "home_away": 0.05,
-              "recent_form": 0.15,
-              "ranking": 0.15,
-              "head_to_head": 0.05
-            },
-            "components": {
-              "market": {
-                "3": 0.508,
-                "1": 0.2453,
-                "0": 0.2466
-              },
-              "home_away": {
-                "3": 0.3989128571428571,
-                "1": 0.2453,
-                "0": 0.35578714285714286
-              },
-              "ranking": {
-                "3": 0.5755,
-                "1": 0.2453,
-                "0": 0.1792
-              },
-              "recent_form": {
-                "3": 0.2367,
-                "1": 0.2453,
-                "0": 0.518
-              },
-              "head_to_head": {
-                "3": 0.6399,
-                "1": 0.2453,
-                "0": 0.1148
-              }
-            },
-            "uncertainty": 0.7975,
-            "data_completeness": 0.8571
-          },
-          "primary": "3",
-          "secondary": "0",
-          "confidence": 0.2025,
-          "dynamics": {
-            "home": {
-              "form_last10": {
-                "played": 10,
-                "w": 4,
-                "d": 2,
-                "l": 4,
-                "points": 14,
-                "gf": 16,
-                "ga": 12
-              },
-              "rest_days": 5,
-              "last_match_date": "2026-12-12"
-            },
-            "away": {
-              "form_last10": {
-                "played": 10,
-                "w": 6,
-                "d": 1,
-                "l": 3,
-                "points": 19,
-                "gf": 16,
-                "ga": 13
-              },
-              "rest_days": 4,
-              "last_match_date": "2026-12-13"
-            },
-            "head_to_head": {
-              "meetings": 23,
-              "home_wins": 19,
-              "draws": 1,
-              "away_wins": 3
-            }
-          },
-          "sfc_choices": [
-            "3"
-          ]
-        },
-        {
-          "order": 14,
-          "league": "意大利杯",
-          "home": "那不勒",
-          "away": "佛罗伦萨",
-          "kickoff": "2026-12-17T04:00:00+08:00",
-          "odds": {
-            "3": 1.71,
-            "1": 3.91,
-            "0": 4.31
-          },
-          "home_rank": 10,
-          "away_rank": 16,
-          "probabilities": {
-            "3": 0.5405,
-            "1": 0.2385,
-            "0": 0.221
-          },
-          "factors": {
-            "available": [
-              "market",
-              "home_away",
-              "ranking",
-              "recent_form",
-              "head_to_head",
-              "rest_days"
-            ],
-            "unavailable": [
-              "injuries"
-            ],
-            "weights": {
-              "market": 0.6,
-              "home_away": 0.05,
-              "recent_form": 0.15,
-              "ranking": 0.15,
-              "head_to_head": 0.05
-            },
-            "components": {
-              "market": {
-                "3": 0.5452,
-                "1": 0.2385,
-                "0": 0.2163
-              },
-              "home_away": {
-                "3": 0.4025071428571429,
-                "1": 0.2385,
-                "0": 0.35899285714285717
-              },
-              "ranking": {
-                "3": 0.5567,
-                "1": 0.2385,
-                "0": 0.2048
-              },
-              "recent_form": {
-                "3": 0.5617,
-                "1": 0.2385,
-                "0": 0.1998
-              },
-              "head_to_head": {
-                "3": 0.5104,
-                "1": 0.2385,
-                "0": 0.2511
-              }
-            },
-            "uncertainty": 0.718,
-            "data_completeness": 0.8571
-          },
-          "primary": "3",
-          "secondary": "1",
-          "confidence": 0.302,
-          "dynamics": {
-            "home": {
-              "form_last10": {
-                "played": 10,
-                "w": 3,
-                "d": 4,
-                "l": 3,
-                "points": 13,
-                "gf": 12,
-                "ga": 13
-              },
-              "rest_days": 3,
-              "last_match_date": "2026-12-14"
-            },
-            "away": {
-              "form_last10": {
-                "played": 10,
-                "w": 2,
-                "d": 2,
-                "l": 6,
-                "points": 8,
-                "gf": 14,
-                "ga": 19
-              },
-              "rest_days": 3,
-              "last_match_date": "2026-12-14"
-            },
-            "head_to_head": {
-              "meetings": 47,
-              "home_wins": 25,
-              "draws": 13,
-              "away_wins": 9
-            }
-          },
-          "sfc_choices": [
-            "3"
-          ]
-        }
-      ],
-      "plans": {
-        "sfc14": {
-          "lines": 32,
-          "cost_yuan": 64
-        },
-        "ren9": {
-          "orders": [
-            1,
-            2,
-            3,
-            6,
-            7,
-            8,
-            9,
-            13,
-            14
-          ],
-          "lines": 1,
-          "cost_yuan": 2
-        }
-      },
-      "sources": {
-        "schedule": {
-          "name": "澳客网足彩赛程（与官方公告同步）",
-          "url": "https://www.okooo.com/zucai/26185/",
-          "checked_at": "2026-12-15T19:41:59.103157+08:00"
-        },
-        "market": {
-          "name": "澳客平均欧指及页面联赛排名",
-          "url": "https://www.okooo.com/zucai/26185/",
-          "checked_at": "2026-12-15T19:41:59.103157+08:00"
-        }
-      },
-      "ai": {
-        "status": "completed",
-        "title": "AI 综合分析",
-        "sections": {
-          "overview": "基于给定证据，对第26185期足彩14场与任选九方案进行结构化评审。重点在于解释32注双选覆盖的取舍逻辑、任选九场次的筛选一致性，以及伤停数据缺失带来的不确定性。所有分析均基于市场相对概率与排名差的辅助比较，不承诺中奖。",
-          "r9_reason": "任选九方案剔除了14场中分歧最大的4场（4、5、11、12），仅保留置信差相对清晰的9场。这种“避其锋芒”的策略在数学上能有效降低因冷门导致的方案整体失效风险，符合稳健型投注逻辑。",
-          "risk": "本期计算缺失伤停结构化数据，且8场（中日兰vs海杜克）同时出现在“重点防范”与“任九保留”名单中，存在策略冲突或信息不对称风险。停售前务必复核官方场次调整及临场阵容消息。",
-          "sfc_reason": "14场方案对5场高分歧赛事采用双选（32注），是对冲不确定性的必要成本。虽然增加了投入，但在缺乏伤停情报的情况下，双选是覆盖市场相对概率与排名差冲突的最稳妥手段。"
-        }
-      },
-      "review": {
-        "status": "pending"
-      }
-    },
-    {
       "issue": "26179",
       "sale_start": "2026-12-04T20:00:00+08:00",
       "sale_end": "2026-12-06T21:30:00+08:00",
@@ -24238,6 +22816,1433 @@
           "r9_reason": "任九9场中含2场防范场次，容错为零，且与14场方案因子同源",
           "risk": "缺少状态、伤停、休息天数、交锋数据；指数会变动，不保证中奖",
           "sfc_reason": "5场双选覆盖分歧最大场次，9场单选必须全对，容错空间有限"
+        }
+      },
+      "review": {
+        "status": "pending"
+      }
+    },
+    {
+      "issue": "26185",
+      "sale_start": "2026-12-14T20:00:00+08:00",
+      "sale_end": "2026-12-16T22:00:00+08:00",
+      "draw_date": "2026-12-18",
+      "status": "on_sale",
+      "identity_hash": "695483f82d49973b06063acf8782953b6589554824b08c0223f0167a5e01cad4",
+      "matches": [
+        {
+          "order": 1,
+          "league": "欧协联",
+          "home": "根特",
+          "away": "布兰",
+          "kickoff": "2026-12-18T04:00:00+08:00",
+          "odds": {
+            "3": 1.64,
+            "1": 4.11,
+            "0": 4.49
+          },
+          "home_rank": 3,
+          "away_rank": 7,
+          "probabilities": {
+            "3": 0.4947,
+            "1": 0.2262,
+            "0": 0.2791
+          },
+          "factors": {
+            "available": [
+              "market",
+              "home_away",
+              "ranking",
+              "recent_form",
+              "rest_days"
+            ],
+            "unavailable": [
+              "injuries",
+              "head_to_head"
+            ],
+            "weights": {
+              "market": 0.6316,
+              "home_away": 0.0526,
+              "recent_form": 0.1579,
+              "ranking": 0.1579
+            },
+            "components": {
+              "market": {
+                "3": 0.5668,
+                "1": 0.2262,
+                "0": 0.207
+              },
+              "home_away": {
+                "3": 0.40900857142857144,
+                "1": 0.2262,
+                "0": 0.3647914285714286
+              },
+              "ranking": {
+                "3": 0.5113,
+                "1": 0.2262,
+                "0": 0.2625
+              },
+              "recent_form": {
+                "3": 0.2184,
+                "1": 0.2262,
+                "0": 0.5554
+              }
+            },
+            "uncertainty": 0.7844,
+            "data_completeness": 0.7143
+          },
+          "primary": "3",
+          "secondary": "0",
+          "confidence": 0.2156,
+          "dynamics": {
+            "home": {
+              "form_last10": {
+                "played": 10,
+                "w": 3,
+                "d": 3,
+                "l": 4,
+                "points": 12,
+                "gf": 12,
+                "ga": 13
+              },
+              "rest_days": 4,
+              "last_match_date": "2026-12-14"
+            },
+            "away": {
+              "form_last10": {
+                "played": 10,
+                "w": 5,
+                "d": 2,
+                "l": 3,
+                "points": 17,
+                "gf": 18,
+                "ga": 17
+              },
+              "rest_days": 4,
+              "last_match_date": "2026-12-14"
+            },
+            "head_to_head": null
+          },
+          "sfc_choices": [
+            "3"
+          ]
+        },
+        {
+          "order": 2,
+          "league": "欧协联",
+          "home": "阿贾克",
+          "away": "赫塔费",
+          "kickoff": "2026-12-18T04:00:00+08:00",
+          "odds": {
+            "3": 1.44,
+            "1": 4.63,
+            "0": 6.21
+          },
+          "home_rank": 2,
+          "away_rank": 18,
+          "probabilities": {
+            "3": 0.6659,
+            "1": 0.2016,
+            "0": 0.1325
+          },
+          "factors": {
+            "available": [
+              "market",
+              "home_away",
+              "ranking",
+              "recent_form",
+              "rest_days"
+            ],
+            "unavailable": [
+              "injuries",
+              "head_to_head"
+            ],
+            "weights": {
+              "market": 0.6316,
+              "home_away": 0.0526,
+              "recent_form": 0.1579,
+              "ranking": 0.1579
+            },
+            "components": {
+              "market": {
+                "3": 0.6481,
+                "1": 0.2016,
+                "0": 0.1503
+              },
+              "home_away": {
+                "3": 0.4220114285714286,
+                "1": 0.2016,
+                "0": 0.37638857142857146
+              },
+              "ranking": {
+                "3": 0.7465,
+                "1": 0.2016,
+                "0": 0.0519
+              },
+              "recent_form": {
+                "3": 0.7378,
+                "1": 0.2016,
+                "0": 0.0606
+              }
+            },
+            "uncertainty": 0.5357,
+            "data_completeness": 0.7143
+          },
+          "primary": "3",
+          "secondary": "1",
+          "confidence": 0.4643,
+          "dynamics": {
+            "home": {
+              "form_last10": {
+                "played": 10,
+                "w": 7,
+                "d": 2,
+                "l": 1,
+                "points": 23,
+                "gf": 28,
+                "ga": 9
+              },
+              "rest_days": 4,
+              "last_match_date": "2026-12-14"
+            },
+            "away": {
+              "form_last10": {
+                "played": 10,
+                "w": 2,
+                "d": 1,
+                "l": 7,
+                "points": 7,
+                "gf": 7,
+                "ga": 15
+              },
+              "rest_days": 4,
+              "last_match_date": "2026-12-14"
+            },
+            "head_to_head": {
+              "meetings": 2,
+              "home_wins": 1,
+              "draws": 0,
+              "away_wins": 1
+            }
+          },
+          "sfc_choices": [
+            "3"
+          ]
+        },
+        {
+          "order": 3,
+          "league": "欧协联",
+          "home": "亚特兰大",
+          "away": "米亚尔",
+          "kickoff": "2026-12-18T04:00:00+08:00",
+          "odds": {
+            "3": 1.18,
+            "1": 7.04,
+            "0": 12.21
+          },
+          "home_rank": 9,
+          "away_rank": 12,
+          "probabilities": {
+            "3": 0.7296,
+            "1": 0.1326,
+            "0": 0.1378
+          },
+          "factors": {
+            "available": [
+              "market",
+              "home_away",
+              "ranking",
+              "recent_form",
+              "rest_days"
+            ],
+            "unavailable": [
+              "injuries",
+              "head_to_head"
+            ],
+            "weights": {
+              "market": 0.6316,
+              "home_away": 0.0526,
+              "recent_form": 0.1579,
+              "ranking": 0.1579
+            },
+            "components": {
+              "market": {
+                "3": 0.791,
+                "1": 0.1326,
+                "0": 0.0764
+              },
+              "home_away": {
+                "3": 0.4584828571428572,
+                "1": 0.1326,
+                "0": 0.4089171428571428
+              },
+              "ranking": {
+                "3": 0.5399,
+                "1": 0.1326,
+                "0": 0.3275
+              },
+              "recent_form": {
+                "3": 0.764,
+                "1": 0.1326,
+                "0": 0.1034
+              }
+            },
+            "uncertainty": 0.4282,
+            "data_completeness": 0.7143
+          },
+          "primary": "3",
+          "secondary": "0",
+          "confidence": 0.5918,
+          "dynamics": {
+            "home": {
+              "form_last10": {
+                "played": 10,
+                "w": 5,
+                "d": 4,
+                "l": 1,
+                "points": 19,
+                "gf": 24,
+                "ga": 16
+              },
+              "rest_days": 3,
+              "last_match_date": "2026-12-15"
+            },
+            "away": {
+              "form_last10": {
+                "played": 10,
+                "w": 2,
+                "d": 4,
+                "l": 4,
+                "points": 10,
+                "gf": 7,
+                "ga": 9
+              },
+              "rest_days": 7,
+              "last_match_date": "2026-12-11"
+            },
+            "head_to_head": null
+          },
+          "sfc_choices": [
+            "3"
+          ]
+        },
+        {
+          "order": 4,
+          "league": "欧协联",
+          "home": "巴战士",
+          "away": "里加FC",
+          "kickoff": "2026-12-18T04:00:00+08:00",
+          "odds": {
+            "3": 1.97,
+            "1": 3.65,
+            "0": 3.4
+          },
+          "home_rank": 2,
+          "away_rank": 2,
+          "probabilities": {
+            "3": 0.4613,
+            "1": 0.2547,
+            "0": 0.284
+          },
+          "factors": {
+            "available": [
+              "market",
+              "home_away",
+              "ranking",
+              "recent_form",
+              "rest_days"
+            ],
+            "unavailable": [
+              "injuries",
+              "head_to_head"
+            ],
+            "weights": {
+              "market": 0.6316,
+              "home_away": 0.0526,
+              "recent_form": 0.1579,
+              "ranking": 0.1579
+            },
+            "components": {
+              "market": {
+                "3": 0.4719,
+                "1": 0.2547,
+                "0": 0.2734
+              },
+              "home_away": {
+                "3": 0.39394428571428575,
+                "1": 0.2547,
+                "0": 0.3513557142857143
+              },
+              "ranking": {
+                "3": 0.3727,
+                "1": 0.2547,
+                "0": 0.3726
+              },
+              "recent_form": {
+                "3": 0.5299,
+                "1": 0.2547,
+                "0": 0.2154
+              }
+            },
+            "uncertainty": 0.8227,
+            "data_completeness": 0.7143
+          },
+          "primary": "3",
+          "secondary": "0",
+          "confidence": 0.1773,
+          "dynamics": {
+            "home": {
+              "form_last10": {
+                "played": 10,
+                "w": 6,
+                "d": 1,
+                "l": 3,
+                "points": 19,
+                "gf": 20,
+                "ga": 12
+              },
+              "rest_days": 5,
+              "last_match_date": "2026-12-13"
+            },
+            "away": {
+              "form_last10": {
+                "played": 10,
+                "w": 4,
+                "d": 4,
+                "l": 2,
+                "points": 16,
+                "gf": 16,
+                "ga": 16
+              },
+              "rest_days": 7,
+              "last_match_date": "2026-12-11"
+            },
+            "head_to_head": null
+          },
+          "sfc_choices": [
+            "3",
+            "1"
+          ]
+        },
+        {
+          "order": 5,
+          "league": "欧协联",
+          "home": "红星",
+          "away": "特拉布",
+          "kickoff": "2026-12-18T04:00:00+08:00",
+          "odds": {
+            "3": 2.33,
+            "1": 3.5,
+            "0": 2.78
+          },
+          "home_rank": 1,
+          "away_rank": 2,
+          "probabilities": {
+            "3": 0.4085,
+            "1": 0.2659,
+            "0": 0.3256
+          },
+          "factors": {
+            "available": [
+              "market",
+              "home_away",
+              "ranking",
+              "recent_form",
+              "rest_days"
+            ],
+            "unavailable": [
+              "injuries",
+              "head_to_head"
+            ],
+            "weights": {
+              "market": 0.6316,
+              "home_away": 0.0526,
+              "recent_form": 0.1579,
+              "ranking": 0.1579
+            },
+            "components": {
+              "market": {
+                "3": 0.3994,
+                "1": 0.2659,
+                "0": 0.3347
+              },
+              "home_away": {
+                "3": 0.3880242857142857,
+                "1": 0.2659,
+                "0": 0.3460757142857143
+              },
+              "ranking": {
+                "3": 0.3976,
+                "1": 0.2659,
+                "0": 0.3365
+              },
+              "recent_form": {
+                "3": 0.4627,
+                "1": 0.2659,
+                "0": 0.2714
+              }
+            },
+            "uncertainty": 0.9171,
+            "data_completeness": 0.7143
+          },
+          "primary": "3",
+          "secondary": "0",
+          "confidence": 0.0829,
+          "dynamics": {
+            "home": {
+              "form_last10": {
+                "played": 10,
+                "w": 8,
+                "d": 2,
+                "l": 0,
+                "points": 26,
+                "gf": 20,
+                "ga": 6
+              },
+              "rest_days": 7,
+              "last_match_date": "2026-12-11"
+            },
+            "away": {
+              "form_last10": {
+                "played": 10,
+                "w": 8,
+                "d": 0,
+                "l": 2,
+                "points": 24,
+                "gf": 18,
+                "ga": 8
+              },
+              "rest_days": 4,
+              "last_match_date": "2026-12-14"
+            },
+            "head_to_head": {
+              "meetings": 2,
+              "home_wins": 1,
+              "draws": 0,
+              "away_wins": 1
+            }
+          },
+          "sfc_choices": [
+            "3",
+            "1"
+          ]
+        },
+        {
+          "order": 6,
+          "league": "欧协联",
+          "home": "特温特",
+          "away": "阿拉木",
+          "kickoff": "2026-12-18T04:00:00+08:00",
+          "odds": {
+            "3": 1.17,
+            "1": 7.23,
+            "0": 12.55
+          },
+          "home_rank": 4,
+          "away_rank": 2,
+          "probabilities": {
+            "3": 0.6956,
+            "1": 0.1289,
+            "0": 0.1755
+          },
+          "factors": {
+            "available": [
+              "market",
+              "home_away",
+              "ranking",
+              "recent_form",
+              "rest_days"
+            ],
+            "unavailable": [
+              "injuries",
+              "head_to_head"
+            ],
+            "weights": {
+              "market": 0.6316,
+              "home_away": 0.0526,
+              "recent_form": 0.1579,
+              "ranking": 0.1579
+            },
+            "components": {
+              "market": {
+                "3": 0.7968,
+                "1": 0.1289,
+                "0": 0.0743
+              },
+              "home_away": {
+                "3": 0.4604385714285714,
+                "1": 0.1289,
+                "0": 0.41066142857142857
+              },
+              "ranking": {
+                "3": 0.3636,
+                "1": 0.1289,
+                "0": 0.5075
+              },
+              "recent_form": {
+                "3": 0.7011,
+                "1": 0.1289,
+                "0": 0.17
+              }
+            },
+            "uncertainty": 0.4799,
+            "data_completeness": 0.7143
+          },
+          "primary": "3",
+          "secondary": "0",
+          "confidence": 0.5201,
+          "dynamics": {
+            "home": {
+              "form_last10": {
+                "played": 10,
+                "w": 5,
+                "d": 1,
+                "l": 4,
+                "points": 16,
+                "gf": 22,
+                "ga": 11
+              },
+              "rest_days": 7,
+              "last_match_date": "2026-12-11"
+            },
+            "away": {
+              "form_last10": {
+                "played": 10,
+                "w": 3,
+                "d": 3,
+                "l": 4,
+                "points": 12,
+                "gf": 13,
+                "ga": 17
+              },
+              "rest_days": 8,
+              "last_match_date": "2026-12-10"
+            },
+            "head_to_head": null
+          },
+          "sfc_choices": [
+            "3"
+          ]
+        },
+        {
+          "order": 7,
+          "league": "欧协联",
+          "home": "摩纳哥",
+          "away": "林肯鬼",
+          "kickoff": "2026-12-18T04:00:00+08:00",
+          "odds": {
+            "3": 1.03,
+            "1": 15.96,
+            "0": 38.97
+          },
+          "home_rank": 5,
+          "away_rank": 1,
+          "probabilities": {
+            "3": 0.7844,
+            "1": 0.0592,
+            "0": 0.1564
+          },
+          "factors": {
+            "available": [
+              "market",
+              "home_away",
+              "ranking",
+              "recent_form",
+              "rest_days"
+            ],
+            "unavailable": [
+              "injuries",
+              "head_to_head"
+            ],
+            "weights": {
+              "market": 0.6316,
+              "home_away": 0.0526,
+              "recent_form": 0.1579,
+              "ranking": 0.1579
+            },
+            "components": {
+              "market": {
+                "3": 0.9166,
+                "1": 0.0592,
+                "0": 0.0242
+              },
+              "home_away": {
+                "3": 0.49727999999999994,
+                "1": 0.0592,
+                "0": 0.44351999999999997
+              },
+              "ranking": {
+                "3": 0.3192,
+                "1": 0.0592,
+                "0": 0.6216
+              },
+              "recent_form": {
+                "3": 0.8166,
+                "1": 0.0592,
+                "0": 0.1242
+              }
+            },
+            "uncertainty": 0.372,
+            "data_completeness": 0.7143
+          },
+          "primary": "3",
+          "secondary": "0",
+          "confidence": 0.628,
+          "dynamics": {
+            "home": {
+              "form_last10": {
+                "played": 10,
+                "w": 4,
+                "d": 4,
+                "l": 2,
+                "points": 16,
+                "gf": 18,
+                "ga": 16
+              },
+              "rest_days": 4,
+              "last_match_date": "2026-12-14"
+            },
+            "away": {
+              "form_last10": {
+                "played": 10,
+                "w": 2,
+                "d": 2,
+                "l": 6,
+                "points": 8,
+                "gf": 7,
+                "ga": 16
+              },
+              "rest_days": 7,
+              "last_match_date": "2026-12-11"
+            },
+            "head_to_head": null
+          },
+          "sfc_choices": [
+            "3"
+          ]
+        },
+        {
+          "order": 8,
+          "league": "欧协联",
+          "home": "中日兰",
+          "away": "海杜克",
+          "kickoff": "2026-12-18T04:00:00+08:00",
+          "odds": {
+            "3": 1.57,
+            "1": 4.13,
+            "0": 5.14
+          },
+          "home_rank": 1,
+          "away_rank": 2,
+          "probabilities": {
+            "3": 0.5618,
+            "1": 0.2255,
+            "0": 0.2127
+          },
+          "factors": {
+            "available": [
+              "market",
+              "home_away",
+              "ranking",
+              "recent_form",
+              "rest_days"
+            ],
+            "unavailable": [
+              "injuries",
+              "head_to_head"
+            ],
+            "weights": {
+              "market": 0.6316,
+              "home_away": 0.0526,
+              "recent_form": 0.1579,
+              "ranking": 0.1579
+            },
+            "components": {
+              "market": {
+                "3": 0.5933,
+                "1": 0.2255,
+                "0": 0.1812
+              },
+              "home_away": {
+                "3": 0.40937857142857137,
+                "1": 0.2255,
+                "0": 0.36512142857142854
+              },
+              "ranking": {
+                "3": 0.4194,
+                "1": 0.2255,
+                "0": 0.3551
+              },
+              "recent_form": {
+                "3": 0.6293,
+                "1": 0.2255,
+                "0": 0.1452
+              }
+            },
+            "uncertainty": 0.6637,
+            "data_completeness": 0.7143
+          },
+          "primary": "3",
+          "secondary": "1",
+          "confidence": 0.3363,
+          "dynamics": {
+            "home": {
+              "form_last10": {
+                "played": 10,
+                "w": 7,
+                "d": 2,
+                "l": 1,
+                "points": 23,
+                "gf": 22,
+                "ga": 11
+              },
+              "rest_days": 4,
+              "last_match_date": "2026-12-14"
+            },
+            "away": {
+              "form_last10": {
+                "played": 10,
+                "w": 5,
+                "d": 1,
+                "l": 4,
+                "points": 16,
+                "gf": 17,
+                "ga": 12
+              },
+              "rest_days": 5,
+              "last_match_date": "2026-12-13"
+            },
+            "head_to_head": null
+          },
+          "sfc_choices": [
+            "3"
+          ]
+        },
+        {
+          "order": 9,
+          "league": "欧协联",
+          "home": "北西兰",
+          "away": "库普斯",
+          "kickoff": "2026-12-18T04:00:00+08:00",
+          "odds": {
+            "3": 1.13,
+            "1": 8.45,
+            "0": 16.08
+          },
+          "home_rank": 4,
+          "away_rank": 3,
+          "probabilities": {
+            "3": 0.7255,
+            "1": 0.1111,
+            "0": 0.1634
+          },
+          "factors": {
+            "available": [
+              "market",
+              "home_away",
+              "ranking",
+              "recent_form",
+              "rest_days"
+            ],
+            "unavailable": [
+              "injuries",
+              "head_to_head"
+            ],
+            "weights": {
+              "market": 0.6316,
+              "home_away": 0.0526,
+              "recent_form": 0.1579,
+              "ranking": 0.1579
+            },
+            "components": {
+              "market": {
+                "3": 0.8306,
+                "1": 0.1111,
+                "0": 0.0584
+              },
+              "home_away": {
+                "3": 0.46984714285714285,
+                "1": 0.1111,
+                "0": 0.41905285714285717
+              },
+              "ranking": {
+                "3": 0.4075,
+                "1": 0.1111,
+                "0": 0.4814
+              },
+              "recent_form": {
+                "3": 0.7083,
+                "1": 0.1111,
+                "0": 0.1806
+              }
+            },
+            "uncertainty": 0.4579,
+            "data_completeness": 0.7143
+          },
+          "primary": "3",
+          "secondary": "0",
+          "confidence": 0.5621,
+          "dynamics": {
+            "home": {
+              "form_last10": {
+                "played": 10,
+                "w": 4,
+                "d": 1,
+                "l": 5,
+                "points": 13,
+                "gf": 23,
+                "ga": 17
+              },
+              "rest_days": 3,
+              "last_match_date": "2026-12-15"
+            },
+            "away": {
+              "form_last10": {
+                "played": 10,
+                "w": 2,
+                "d": 3,
+                "l": 5,
+                "points": 9,
+                "gf": 7,
+                "ga": 15
+              },
+              "rest_days": 7,
+              "last_match_date": "2026-12-11"
+            },
+            "head_to_head": null
+          },
+          "sfc_choices": [
+            "3"
+          ]
+        },
+        {
+          "order": 10,
+          "league": "欧协联",
+          "home": "帕福斯",
+          "away": "哈茨",
+          "kickoff": "2026-12-18T04:00:00+08:00",
+          "odds": {
+            "3": 2.23,
+            "1": 3.67,
+            "0": 2.84
+          },
+          "home_rank": 4,
+          "away_rank": 3,
+          "probabilities": {
+            "3": 0.3496,
+            "1": 0.2539,
+            "0": 0.3965
+          },
+          "factors": {
+            "available": [
+              "market",
+              "home_away",
+              "ranking",
+              "recent_form",
+              "rest_days"
+            ],
+            "unavailable": [
+              "injuries",
+              "head_to_head"
+            ],
+            "weights": {
+              "market": 0.6316,
+              "home_away": 0.0526,
+              "recent_form": 0.1579,
+              "ranking": 0.1579
+            },
+            "components": {
+              "market": {
+                "3": 0.4179,
+                "1": 0.2539,
+                "0": 0.3282
+              },
+              "home_away": {
+                "3": 0.39436714285714286,
+                "1": 0.2539,
+                "0": 0.3517328571428571
+              },
+              "ranking": {
+                "3": 0.342,
+                "1": 0.2539,
+                "0": 0.4041
+              },
+              "recent_form": {
+                "3": 0.069,
+                "1": 0.2539,
+                "0": 0.6771
+              }
+            },
+            "uncertainty": 0.9531,
+            "data_completeness": 0.7143
+          },
+          "primary": "0",
+          "secondary": "3",
+          "confidence": 0.0469,
+          "dynamics": {
+            "home": {
+              "form_last10": {
+                "played": 10,
+                "w": 2,
+                "d": 4,
+                "l": 4,
+                "points": 10,
+                "gf": 12,
+                "ga": 16
+              },
+              "rest_days": 7,
+              "last_match_date": "2026-12-11"
+            },
+            "away": {
+              "form_last10": {
+                "played": 10,
+                "w": 6,
+                "d": 0,
+                "l": 4,
+                "points": 18,
+                "gf": 30,
+                "ga": 15
+              },
+              "rest_days": 5,
+              "last_match_date": "2026-12-13"
+            },
+            "head_to_head": null
+          },
+          "sfc_choices": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "order": 11,
+          "league": "欧协联",
+          "home": "克大学",
+          "away": "哥本哈",
+          "kickoff": "2026-12-18T04:00:00+08:00",
+          "odds": {
+            "3": 2.4,
+            "1": 3.32,
+            "0": 2.79
+          },
+          "home_rank": 1,
+          "away_rank": 2,
+          "probabilities": {
+            "3": 0.3874,
+            "1": 0.2799,
+            "0": 0.3327
+          },
+          "factors": {
+            "available": [
+              "market",
+              "home_away",
+              "ranking"
+            ],
+            "unavailable": [
+              "recent_form",
+              "injuries",
+              "rest_days",
+              "head_to_head"
+            ],
+            "weights": {
+              "market": 0.75,
+              "home_away": 0.05,
+              "ranking": 0.2
+            },
+            "components": {
+              "market": {
+                "3": 0.3871,
+                "1": 0.2799,
+                "0": 0.333
+              },
+              "home_away": {
+                "3": 0.3806242857142857,
+                "1": 0.2799,
+                "0": 0.33947571428571427
+              },
+              "ranking": {
+                "3": 0.39,
+                "1": 0.2799,
+                "0": 0.3301
+              }
+            },
+            "uncertainty": 0.9453,
+            "data_completeness": 0.4286
+          },
+          "primary": "3",
+          "secondary": "0",
+          "confidence": 0.0547,
+          "sfc_choices": [
+            "3",
+            "1"
+          ]
+        },
+        {
+          "order": 12,
+          "league": "英联赛杯",
+          "home": "水晶宫",
+          "away": "桑德兰",
+          "kickoff": "2026-12-17T03:30:00+08:00",
+          "odds": {
+            "3": 2.05,
+            "1": 3.4,
+            "0": 3.51
+          },
+          "home_rank": 20,
+          "away_rank": 17,
+          "probabilities": {
+            "3": 0.41,
+            "1": 0.2757,
+            "0": 0.3143
+          },
+          "factors": {
+            "available": [
+              "market",
+              "home_away",
+              "ranking",
+              "recent_form",
+              "head_to_head",
+              "rest_days"
+            ],
+            "unavailable": [
+              "injuries"
+            ],
+            "weights": {
+              "market": 0.6,
+              "home_away": 0.05,
+              "recent_form": 0.15,
+              "ranking": 0.15,
+              "head_to_head": 0.05
+            },
+            "components": {
+              "market": {
+                "3": 0.4573,
+                "1": 0.2757,
+                "0": 0.2671
+              },
+              "home_away": {
+                "3": 0.3828442857142857,
+                "1": 0.2757,
+                "0": 0.34145571428571425
+              },
+              "ranking": {
+                "3": 0.2735,
+                "1": 0.2757,
+                "0": 0.4508
+              },
+              "recent_form": {
+                "3": 0.3893,
+                "1": 0.2757,
+                "0": 0.335
+              },
+              "head_to_head": {
+                "3": 0.3408,
+                "1": 0.2757,
+                "0": 0.3835
+              }
+            },
+            "uncertainty": 0.9243,
+            "data_completeness": 0.8571
+          },
+          "primary": "3",
+          "secondary": "0",
+          "confidence": 0.0957,
+          "dynamics": {
+            "home": {
+              "form_last10": {
+                "played": 10,
+                "w": 2,
+                "d": 3,
+                "l": 5,
+                "points": 9,
+                "gf": 16,
+                "ga": 21
+              },
+              "rest_days": 3,
+              "last_match_date": "2026-12-14"
+            },
+            "away": {
+              "form_last10": {
+                "played": 10,
+                "w": 2,
+                "d": 3,
+                "l": 5,
+                "points": 9,
+                "gf": 7,
+                "ga": 15
+              },
+              "rest_days": 4,
+              "last_match_date": "2026-12-13"
+            },
+            "head_to_head": {
+              "meetings": 17,
+              "home_wins": 6,
+              "draws": 4,
+              "away_wins": 7
+            }
+          },
+          "sfc_choices": [
+            "3",
+            "1"
+          ]
+        },
+        {
+          "order": 13,
+          "league": "英联赛杯",
+          "home": "利物浦",
+          "away": "伯恩茅斯",
+          "kickoff": "2026-12-17T04:00:00+08:00",
+          "odds": {
+            "3": 1.89,
+            "1": 3.81,
+            "0": 3.63
+          },
+          "home_rank": 4,
+          "away_rank": 11,
+          "probabilities": {
+            "3": 0.4711,
+            "1": 0.246,
+            "0": 0.2829
+          },
+          "factors": {
+            "available": [
+              "market",
+              "home_away",
+              "ranking",
+              "recent_form",
+              "head_to_head",
+              "rest_days"
+            ],
+            "unavailable": [
+              "injuries"
+            ],
+            "weights": {
+              "market": 0.6,
+              "home_away": 0.05,
+              "recent_form": 0.15,
+              "ranking": 0.15,
+              "head_to_head": 0.05
+            },
+            "components": {
+              "market": {
+                "3": 0.4959,
+                "1": 0.246,
+                "0": 0.2582
+              },
+              "home_away": {
+                "3": 0.39854285714285714,
+                "1": 0.246,
+                "0": 0.35545714285714286
+              },
+              "ranking": {
+                "3": 0.575,
+                "1": 0.246,
+                "0": 0.179
+              },
+              "recent_form": {
+                "3": 0.2365,
+                "1": 0.246,
+                "0": 0.5175
+              },
+              "head_to_head": {
+                "3": 0.6393,
+                "1": 0.246,
+                "0": 0.1147
+              }
+            },
+            "uncertainty": 0.8118,
+            "data_completeness": 0.8571
+          },
+          "primary": "3",
+          "secondary": "0",
+          "confidence": 0.1882,
+          "dynamics": {
+            "home": {
+              "form_last10": {
+                "played": 10,
+                "w": 4,
+                "d": 2,
+                "l": 4,
+                "points": 14,
+                "gf": 16,
+                "ga": 12
+              },
+              "rest_days": 5,
+              "last_match_date": "2026-12-12"
+            },
+            "away": {
+              "form_last10": {
+                "played": 10,
+                "w": 6,
+                "d": 1,
+                "l": 3,
+                "points": 19,
+                "gf": 16,
+                "ga": 13
+              },
+              "rest_days": 4,
+              "last_match_date": "2026-12-13"
+            },
+            "head_to_head": {
+              "meetings": 23,
+              "home_wins": 19,
+              "draws": 1,
+              "away_wins": 3
+            }
+          },
+          "sfc_choices": [
+            "3"
+          ]
+        },
+        {
+          "order": 14,
+          "league": "意大利杯",
+          "home": "那不勒",
+          "away": "佛罗伦萨",
+          "kickoff": "2026-12-17T04:00:00+08:00",
+          "odds": {
+            "3": 1.69,
+            "1": 4.02,
+            "0": 4.39
+          },
+          "home_rank": 10,
+          "away_rank": 16,
+          "probabilities": {
+            "3": 0.5473,
+            "1": 0.2329,
+            "0": 0.2198
+          },
+          "factors": {
+            "available": [
+              "market",
+              "home_away",
+              "ranking",
+              "recent_form",
+              "head_to_head",
+              "rest_days"
+            ],
+            "unavailable": [
+              "injuries"
+            ],
+            "weights": {
+              "market": 0.6,
+              "home_away": 0.05,
+              "recent_form": 0.15,
+              "ranking": 0.15,
+              "head_to_head": 0.05
+            },
+            "components": {
+              "market": {
+                "3": 0.5539,
+                "1": 0.2329,
+                "0": 0.2132
+              },
+              "home_away": {
+                "3": 0.40546714285714286,
+                "1": 0.2329,
+                "0": 0.36163285714285714
+              },
+              "ranking": {
+                "3": 0.5608,
+                "1": 0.2329,
+                "0": 0.2063
+              },
+              "recent_form": {
+                "3": 0.5658,
+                "1": 0.2329,
+                "0": 0.2013
+              },
+              "head_to_head": {
+                "3": 0.5141,
+                "1": 0.2329,
+                "0": 0.253
+              }
+            },
+            "uncertainty": 0.7056,
+            "data_completeness": 0.8571
+          },
+          "primary": "3",
+          "secondary": "1",
+          "confidence": 0.3144,
+          "dynamics": {
+            "home": {
+              "form_last10": {
+                "played": 10,
+                "w": 3,
+                "d": 4,
+                "l": 3,
+                "points": 13,
+                "gf": 12,
+                "ga": 13
+              },
+              "rest_days": 3,
+              "last_match_date": "2026-12-14"
+            },
+            "away": {
+              "form_last10": {
+                "played": 10,
+                "w": 2,
+                "d": 2,
+                "l": 6,
+                "points": 8,
+                "gf": 14,
+                "ga": 19
+              },
+              "rest_days": 3,
+              "last_match_date": "2026-12-14"
+            },
+            "head_to_head": {
+              "meetings": 47,
+              "home_wins": 25,
+              "draws": 13,
+              "away_wins": 9
+            }
+          },
+          "sfc_choices": [
+            "3"
+          ]
+        }
+      ],
+      "plans": {
+        "sfc14": {
+          "lines": 32,
+          "cost_yuan": 64
+        },
+        "ren9": {
+          "orders": [
+            1,
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            13,
+            14
+          ],
+          "lines": 1,
+          "cost_yuan": 2
+        }
+      },
+      "sources": {
+        "schedule": {
+          "name": "澳客网足彩赛程（与官方公告同步）",
+          "url": "https://www.okooo.com/zucai/26185/",
+          "checked_at": "2026-12-16T14:51:40.377173+08:00"
+        },
+        "market": {
+          "name": "澳客平均欧指及页面联赛排名",
+          "url": "https://www.okooo.com/zucai/26185/",
+          "checked_at": "2026-12-16T14:51:40.377173+08:00"
+        }
+      },
+      "ai": {
+        "status": "completed",
+        "title": "AI 综合分析",
+        "sections": {
+          "overview": "第26185期共14场，停售时间为2026-12-16 22:00（+08:00），场次身份已与官方公告固定。本期方案由两部分构成：14场方案（5场双选+9场单选，共32注，基本金额64元）与任选九方案（限定9场）。以下评审只基于给定证据，对结构、覆盖取舍与风险做说明，不补充球队新闻、伤停、走势或概率，也不承诺中奖。",
+          "r9_reason": "任选九只保留相对置信差更清晰的9场：1、2、3、6、7、8、9、13、14场。",
+          "risk": "足球赛果受阵容、临场状态和突发事件影响；指数会变化，任何方案均不保证中奖，停售前应复核官方场次调整。",
+          "sfc_reason": "14场方案对分歧最大的5场采用双选，其余采用单选；共展开32注，基本金额64元。"
         }
       },
       "review": {
