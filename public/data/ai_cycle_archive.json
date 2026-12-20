@@ -8053,7 +8053,36 @@
       "raw_source_hash": "720a4913c6780c97d0f15f10da012e124f82e515a745b6a50f1f77bb17387322",
       "editorial_policy": "grounded-editorial-v1",
       "editorial_removed_clauses": 0,
-      "reviewed_at": "2026-12-19T14:02:15.302406+00:00"
+      "reviewed_at": "2026-12-19T14:02:15.302406+00:00",
+      "reflection": {
+        "version": "reflection-v1",
+        "generated_at": "2026-12-20T07:32:54.463709+00:00",
+        "model": "qwen4:35b-a3b-local",
+        "front_hits": 1,
+        "back_hits": 0,
+        "causes": [
+          {
+            "code": "odd_even_mismatch",
+            "text": "奇偶结构错位：推荐前区奇数2个、实际4个。"
+          },
+          {
+            "code": "far_miss",
+            "text": "方向偏差：前区仅命中1个，且未命中开奖号多与推荐号相距较远。"
+          },
+          {
+            "code": "back_blank",
+            "text": "后区零命中：两个后区号均未中。"
+          }
+        ],
+        "improvement": {
+          "text": "奇偶比例须向均衡方向收敛，推荐前区奇数个数应贴近2:3或3:2分布，避免极端偏奇或偏偶；同时后区选号需增加与上期开奖后区的间距校验，防止连续零命中。",
+          "source_issue": "26145"
+        },
+        "verdict": {
+          "text": "上期改进要求校验邻号偏移是否同向聚集并主动修正。本期冻结前区[11,16,22,27,32]与开奖[13,16,17,25,29]对比：16直接命中，22与25偏差3、27与25偏差2、32与29偏差3，偏移方向并不统一，未见明显同向聚集，说明上期对邻号偏移聚集的判断前提在本期未复现。改进中",
+          "on_issue": "26143"
+        }
+      }
     }
   ],
   "raw_model_records": {
