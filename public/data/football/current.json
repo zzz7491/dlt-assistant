@@ -221,28 +221,62 @@
       "home_rank": 1,
       "away_rank": 10,
       "probabilities": {
-        "3": 0.5,
+        "3": 0.5235,
         "1": 0.2452,
-        "0": 0.2548
+        "0": 0.2313
       },
       "factors": {
         "available": [
           "market",
           "home_away",
-          "ranking"
+          "ranking",
+          "recent_form",
+          "head_to_head",
+          "rest_days"
         ],
         "unavailable": [
-          "recent_form",
-          "injuries",
-          "rest_days",
-          "head_to_head"
+          "injuries"
         ],
-        "uncertainty": 0.7548,
-        "data_completeness": 0.4286
+        "uncertainty": 0.7217,
+        "data_completeness": 0.8571
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.2452,
+      "confidence": 0.2783,
+      "dynamics": {
+        "home": {
+          "form_last10": {
+            "played": 10,
+            "w": 8,
+            "d": 2,
+            "l": 0,
+            "points": 26,
+            "gf": 27,
+            "ga": 10
+          },
+          "rest_days": 7,
+          "last_match_date": "2026-11-29"
+        },
+        "away": {
+          "form_last10": {
+            "played": 10,
+            "w": 3,
+            "d": 4,
+            "l": 3,
+            "points": 13,
+            "gf": 19,
+            "ga": 22
+          },
+          "rest_days": 5,
+          "last_match_date": "2026-12-01"
+        },
+        "head_to_head": {
+          "meetings": 51,
+          "home_wins": 21,
+          "draws": 15,
+          "away_wins": 15
+        }
+      },
       "sfc_choices": [
         "3"
       ]
@@ -543,62 +577,28 @@
       "home_rank": 11,
       "away_rank": 7,
       "probabilities": {
-        "3": 0.3906,
+        "3": 0.423,
         "1": 0.282,
-        "0": 0.3274
+        "0": 0.295
       },
       "factors": {
         "available": [
           "market",
           "home_away",
-          "ranking",
-          "recent_form",
-          "head_to_head",
-          "rest_days"
+          "ranking"
         ],
         "unavailable": [
-          "injuries"
+          "recent_form",
+          "injuries",
+          "rest_days",
+          "head_to_head"
         ],
-        "uncertainty": 0.9368,
-        "data_completeness": 0.8571
+        "uncertainty": 0.872,
+        "data_completeness": 0.4286
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.0632,
-      "dynamics": {
-        "home": {
-          "form_last10": {
-            "played": 10,
-            "w": 3,
-            "d": 3,
-            "l": 4,
-            "points": 12,
-            "gf": 15,
-            "ga": 17
-          },
-          "rest_days": 6,
-          "last_match_date": "2026-12-01"
-        },
-        "away": {
-          "form_last10": {
-            "played": 10,
-            "w": 6,
-            "d": 0,
-            "l": 4,
-            "points": 18,
-            "gf": 12,
-            "ga": 9
-          },
-          "rest_days": 8,
-          "last_match_date": "2026-11-29"
-        },
-        "head_to_head": {
-          "meetings": 10,
-          "home_wins": 6,
-          "draws": 3,
-          "away_wins": 1
-        }
-      },
+      "confidence": 0.128,
       "sfc_choices": [
         "3",
         "1"
