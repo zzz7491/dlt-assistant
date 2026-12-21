@@ -382,28 +382,62 @@
       "home_rank": 3,
       "away_rank": 4,
       "probabilities": {
-        "3": 0.5506,
+        "3": 0.5528,
         "1": 0.2164,
-        "0": 0.233
+        "0": 0.2308
       },
       "factors": {
         "available": [
           "market",
           "home_away",
-          "ranking"
+          "ranking",
+          "recent_form",
+          "head_to_head",
+          "rest_days"
         ],
         "unavailable": [
-          "recent_form",
-          "injuries",
-          "rest_days",
-          "head_to_head"
+          "injuries"
         ],
-        "uncertainty": 0.6824,
-        "data_completeness": 0.4286
+        "uncertainty": 0.678,
+        "data_completeness": 0.8571
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.3176,
+      "confidence": 0.322,
+      "dynamics": {
+        "home": {
+          "form_last10": {
+            "played": 10,
+            "w": 6,
+            "d": 1,
+            "l": 3,
+            "points": 19,
+            "gf": 15,
+            "ga": 9
+          },
+          "rest_days": 4,
+          "last_match_date": "2026-12-03"
+        },
+        "away": {
+          "form_last10": {
+            "played": 10,
+            "w": 4,
+            "d": 3,
+            "l": 3,
+            "points": 15,
+            "gf": 13,
+            "ga": 12
+          },
+          "rest_days": 9,
+          "last_match_date": "2026-11-28"
+        },
+        "head_to_head": {
+          "meetings": 49,
+          "home_wins": 30,
+          "draws": 11,
+          "away_wins": 8
+        }
+      },
       "sfc_choices": [
         "3"
       ]
@@ -543,28 +577,62 @@
       "home_rank": 11,
       "away_rank": 7,
       "probabilities": {
-        "3": 0.423,
+        "3": 0.3906,
         "1": 0.282,
-        "0": 0.295
+        "0": 0.3274
       },
       "factors": {
         "available": [
           "market",
           "home_away",
-          "ranking"
+          "ranking",
+          "recent_form",
+          "head_to_head",
+          "rest_days"
         ],
         "unavailable": [
-          "recent_form",
-          "injuries",
-          "rest_days",
-          "head_to_head"
+          "injuries"
         ],
-        "uncertainty": 0.872,
-        "data_completeness": 0.4286
+        "uncertainty": 0.9368,
+        "data_completeness": 0.8571
       },
       "primary": "3",
       "secondary": "0",
-      "confidence": 0.128,
+      "confidence": 0.0632,
+      "dynamics": {
+        "home": {
+          "form_last10": {
+            "played": 10,
+            "w": 3,
+            "d": 3,
+            "l": 4,
+            "points": 12,
+            "gf": 15,
+            "ga": 17
+          },
+          "rest_days": 6,
+          "last_match_date": "2026-12-01"
+        },
+        "away": {
+          "form_last10": {
+            "played": 10,
+            "w": 6,
+            "d": 0,
+            "l": 4,
+            "points": 18,
+            "gf": 12,
+            "ga": 9
+          },
+          "rest_days": 8,
+          "last_match_date": "2026-11-29"
+        },
+        "head_to_head": {
+          "meetings": 10,
+          "home_wins": 6,
+          "draws": 3,
+          "away_wins": 1
+        }
+      },
       "sfc_choices": [
         "3",
         "1"
@@ -606,10 +674,10 @@
     "status": "completed",
     "title": "AI 综合分析",
     "sections": {
-      "overview": "第26179期方案评审：结构自洽，但两方案共享同一因子体系，风险高度相关",
-      "r9_reason": "任九9场中含2场防范场次，容错为零，且与14场方案因子同源",
-      "risk": "缺少状态、伤停、休息天数、交锋数据；指数会变动，不保证中奖",
-      "sfc_reason": "5场双选覆盖分歧最大场次，9场单选必须全对，容错空间有限"
+      "overview": "本期方案的核心逻辑是「用有限的因子覆盖，把不确定性集中到少数场次上」。以下评审严格基于你提供的结构化证据，不补充任何球队新闻、伤停或走势判断。",
+      "r9_reason": "一、数据基础与可信度边界（先看清方案站在什么地基上）",
+      "risk": "1. **因子覆盖率是本期最大的结构性短板。** 只有 2/14 场同时具备市场相对概率、同联赛排名差、主客场先验、近期状态、休息天数、交锋记录六项。其余 12 场的「分歧度」实际只由前三项（市场+排名差+主客场保守先验）驱动，近期状态、休息天数、交锋记录三项缺失。这意味着 5 场双选名额的分配，在 12 场里是在信息较薄的条件下做出的。",
+      "sfc_reason": "2. **伤停完全未参与计算。** 证据明确说明伤停无结构化可靠来源。伤停恰恰是临场改变赛果分布最直接的变量之一，它的缺席意味着本期所有「分歧度」都是**赛前静态口径**，不含阵容冲击。这一点在评审任何一场时必须记住。"
     }
   },
   "review": {
