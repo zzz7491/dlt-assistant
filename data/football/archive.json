@@ -28442,28 +28442,26 @@
           "home_rank": 1,
           "away_rank": 10,
           "probabilities": {
-            "3": 0.5235,
+            "3": 0.5,
             "1": 0.2452,
-            "0": 0.2313
+            "0": 0.2548
           },
           "factors": {
             "available": [
               "market",
               "home_away",
-              "ranking",
-              "recent_form",
-              "head_to_head",
-              "rest_days"
+              "ranking"
             ],
             "unavailable": [
-              "injuries"
+              "recent_form",
+              "injuries",
+              "rest_days",
+              "head_to_head"
             ],
             "weights": {
-              "market": 0.6,
+              "market": 0.75,
               "home_away": 0.05,
-              "recent_form": 0.15,
-              "ranking": 0.15,
-              "head_to_head": 0.05
+              "ranking": 0.2
             },
             "components": {
               "market": {
@@ -28480,58 +28478,14 @@
                 "3": 0.6171,
                 "1": 0.2452,
                 "0": 0.1377
-              },
-              "recent_form": {
-                "3": 0.6975,
-                "1": 0.2452,
-                "0": 0.0573
-              },
-              "head_to_head": {
-                "3": 0.4218,
-                "1": 0.2452,
-                "0": 0.333
               }
             },
-            "uncertainty": 0.7217,
-            "data_completeness": 0.8571
+            "uncertainty": 0.7548,
+            "data_completeness": 0.4286
           },
           "primary": "3",
           "secondary": "0",
-          "confidence": 0.2783,
-          "dynamics": {
-            "home": {
-              "form_last10": {
-                "played": 10,
-                "w": 8,
-                "d": 2,
-                "l": 0,
-                "points": 26,
-                "gf": 27,
-                "ga": 10
-              },
-              "rest_days": 7,
-              "last_match_date": "2026-11-29"
-            },
-            "away": {
-              "form_last10": {
-                "played": 10,
-                "w": 3,
-                "d": 4,
-                "l": 3,
-                "points": 13,
-                "gf": 19,
-                "ga": 22
-              },
-              "rest_days": 5,
-              "last_match_date": "2026-12-01"
-            },
-            "head_to_head": {
-              "meetings": 51,
-              "home_wins": 21,
-              "draws": 15,
-              "away_wins": 15
-            }
-          },
+          "confidence": 0.2452,
           "sfc_choices": [
             "3"
           ]
@@ -29073,10 +29027,10 @@
         "status": "completed",
         "title": "AI 综合分析",
         "sections": {
-          "overview": "本期方案在算术上自洽，但证据覆盖度偏低，且任选九与14场的场次筛选口径存在需要复核的张力。以下按结构、证据、取舍、风险四层展开。",
-          "r9_reason": "任选九容错为0，却保留了两个双选场，这是本期最需要用户自行确认的决策点。",
-          "risk": "伤停信息完全缺失、指数临场变动、场次调整，三者叠加使任何方案都不具备结果保障。",
-          "sfc_reason": "5场双选×2^5=32注，与64元基本金额一致，说明双选分配是按'分歧最大优先'机械落位，而非按联赛或对阵类型人为划分。"
+          "overview": "第26179期方案评审：结构自洽，但两方案共享同一因子体系，风险高度相关",
+          "r9_reason": "任九9场中含2场防范场次，容错为零，且与14场方案因子同源",
+          "risk": "缺少状态、伤停、休息天数、交锋数据；指数会变动，不保证中奖",
+          "sfc_reason": "5场双选覆盖分歧最大场次，9场单选必须全对，容错空间有限"
         }
       },
       "review": {
