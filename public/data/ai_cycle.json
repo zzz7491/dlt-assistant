@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "game_id": "dlt",
-  "updated_at": "2026-12-21T14:04:25.518727+00:00",
+  "updated_at": "2026-12-21T14:48:16.756065+00:00",
   "analysis": {
     "status": "completed",
     "model": "qwen4:35b-a3b-local",
@@ -430,21 +430,6 @@
       "category": "unverified_numeric",
       "reason": "reflection_unverified_numeric"
     },
-    "run_failures": [
-      {
-        "at": "2026-12-21T14:05:08.522188+00:00",
-        "kind": "review",
-        "section": "merged",
-        "category": "json_parse",
-        "reason": "json_or_schema_error"
-      },
-      {
-        "at": "2026-12-21T14:06:03.115505+00:00",
-        "kind": "reflection",
-        "section": "-",
-        "category": "unverified_numeric",
-        "reason": "reflection_unverified_numeric"
-      }
-    ]
+    "run_failures": []
   }
 }
