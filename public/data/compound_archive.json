@@ -4013,6 +4013,144 @@
         "role": "candidate_selection_and_evidence_review"
       },
       "frozen": true
+    },
+    {
+      "schema_version": 1,
+      "game_id": "dlt",
+      "algorithm_version": "dlt-compound-v1",
+      "target_issue": "26148",
+      "primary_fingerprint": "133d5673ab6918981263b8d2677c6a3648fb80758cb810b1bce4c548844cd583",
+      "primary": {
+        "front": [
+          3,
+          11,
+          19,
+          25,
+          33
+        ],
+        "back": [
+          7,
+          12
+        ]
+      },
+      "generated_at": "2026-12-23T13:59:38.007344+00:00",
+      "history_cutoff": "26147",
+      "window": 50,
+      "evidence": {
+        "front": {
+          "2": 13,
+          "17": 13,
+          "1": 11,
+          "25": 11,
+          "6": 10,
+          "11": 10,
+          "18": 10,
+          "29": 9,
+          "32": 9,
+          "12": 8,
+          "14": 8,
+          "24": 8,
+          "26": 8,
+          "3": 7,
+          "10": 7,
+          "13": 7,
+          "21": 7,
+          "35": 7,
+          "5": 6,
+          "15": 6,
+          "19": 6,
+          "20": 6,
+          "27": 6,
+          "28": 6,
+          "33": 6,
+          "4": 5,
+          "7": 5,
+          "9": 5,
+          "22": 5,
+          "31": 5,
+          "34": 5,
+          "8": 4,
+          "16": 4,
+          "23": 4,
+          "30": 3
+        },
+        "back": {
+          "9": 14,
+          "12": 12,
+          "6": 11,
+          "4": 10,
+          "8": 9,
+          "1": 8,
+          "7": 8,
+          "2": 7,
+          "10": 7,
+          "3": 6,
+          "5": 4,
+          "11": 4
+        }
+      },
+      "candidates": [
+        {
+          "format": "8+4",
+          "front": [
+            1,
+            2,
+            3,
+            11,
+            17,
+            19,
+            25,
+            33
+          ],
+          "back": [
+            6,
+            7,
+            9,
+            12
+          ],
+          "tickets": 336,
+          "basic_yuan": 672,
+          "additional_yuan": 1008
+        },
+        {
+          "format": "10+3",
+          "front": [
+            1,
+            2,
+            3,
+            6,
+            11,
+            17,
+            18,
+            19,
+            25,
+            33
+          ],
+          "back": [
+            7,
+            9,
+            12
+          ],
+          "tickets": 756,
+          "basic_yuan": 1512,
+          "additional_yuan": 2268
+        }
+      ],
+      "selected_format": "8+4",
+      "ai": {
+        "status": "completed",
+        "model": "qwen4:35b-a3b-local",
+        "factor_refs": [
+          "front:2",
+          "front:17",
+          "front:1",
+          "front:25",
+          "back:9",
+          "back:12"
+        ],
+        "role": "candidate_selection_and_evidence_review"
+      },
+      "frozen": true
     }
   ]
 }

@@ -1852,7 +1852,57 @@
         "disclaimer": "本解释仅描述内部算法如何构造候选组合，不代表任何号码会中奖，亦不构成预测。"
       },
       "snapshot_hash": "613df7d2047ebb3dc8ae1bbf285a51448abe3db33871970f314c7ab8d9b93d39"
+    },
+    {
+      "schema_version": "1.1",
+      "issue": "26148",
+      "published_at": "2026-12-23 13:59:37",
+      "primary_strategy": "F-综合AI型",
+      "numbers": {
+        "front": [
+          3,
+          11,
+          19,
+          25,
+          33
+        ],
+        "back": [
+          7,
+          12
+        ]
+      },
+      "reason": "本期推荐理由暂未生成（缺少可追溯的统计依据）。",
+      "final_score": 31.57,
+      "final_breakdown": {
+        "base": 60.0,
+        "history": 50.0,
+        "recent": 17.14,
+        "structure": 50.0,
+        "risk": -15.0,
+        "weights": {
+          "base": 0.4,
+          "history": 0.2,
+          "recent": 0.15,
+          "structure": 0.2
+        },
+        "degraded": false,
+        "stage": "stable",
+        "effective_sample": 55
+      },
+      "model_version": null,
+      "explanation": {
+        "explanation_version": "1.1",
+        "strategy_type": "unknown",
+        "strategy": "F-综合AI型",
+        "target_issue": "26148",
+        "summary": "本期推荐理由暂未生成（缺少可追溯的统计依据）。",
+        "factors": [],
+        "generated_from": [],
+        "reason_status": "unavailable",
+        "disclaimer": "本解释仅描述内部算法如何构造候选组合，不代表任何号码会中奖，亦不构成预测。"
+      },
+      "snapshot_hash": "7b941a72c816ae38bd49e8e19ac0a6f7d75111971f4e087aecd84666997db0cd"
     }
   ],
-  "updated_at": "2026-12-21 14:04:20"
+  "updated_at": "2026-12-23 13:59:37"
 }
