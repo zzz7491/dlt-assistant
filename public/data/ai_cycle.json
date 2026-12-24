@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "game_id": "dlt",
-  "updated_at": "2026-12-23T13:59:45.318239+00:00",
+  "updated_at": "2026-12-24T08:15:24.985341+00:00",
   "analysis": {
     "status": "completed",
     "model": "qwen4:35b-a3b-local",
@@ -428,14 +428,6 @@
       "category": "json_parse",
       "reason": "json_or_schema_error"
     },
-    "run_failures": [
-      {
-        "at": "2026-12-23T14:01:22.939897+00:00",
-        "kind": "analysis",
-        "section": "merged",
-        "category": "json_parse",
-        "reason": "json_or_schema_error"
-      }
-    ]
+    "run_failures": []
   }
 }
