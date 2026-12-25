@@ -22,6 +22,8 @@ import pathlib
 import random
 import unittest
 
+from tests.offline_ai import offline_ai
+
 from src.evaluation import baselines, leakage, metrics, prize, walk_forward
 
 
@@ -214,6 +216,7 @@ class TestMetrics(unittest.TestCase):
         self.assertTrue(c["in_random_p05_p95"])
 
 
+@offline_ai()
 class TestWalkForward(unittest.TestCase):
     """16-22: warmup exclusion, A/B/C/D walk-forward, selector leakage guard."""
 

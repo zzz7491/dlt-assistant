@@ -27,10 +27,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+
+from tests.offline_ai import offline_ai
 
 from src.deterministic_rng import (  # noqa: E402
     derive_deterministic_seed, publication_seed, SeedDerivationError,
@@ -218,6 +221,7 @@ class TestSeedDerivation(unittest.TestCase):
         self.assertEqual(publication_seed(26113), publication_seed(26113))
 
 
+@offline_ai()
 class TestExplicitSeedBackCompat(unittest.TestCase):
     """STEP 8: explicit seed (0 / 1 / 20260930) behaviour unchanged by patch."""
 
@@ -252,6 +256,7 @@ class TestExplicitSeedBackCompat(unittest.TestCase):
         self.assertIsInstance(exp, tuple)
 
 
+@offline_ai()
 class TestRepeatability(unittest.TestCase):
     """STEP 9: same-process 100-context repeatability + cross-process + D."""
 
@@ -403,6 +408,7 @@ class TestPublicationIdempotency(unittest.TestCase):
             self.assertEqual(upsert_published_snapshot(p, other), "conflict")
 
 
+@offline_ai()
 class TestConcurrentGeneration(unittest.TestCase):
     """STEP 13: two concurrent generation attempts agree on the semantic payload."""
 

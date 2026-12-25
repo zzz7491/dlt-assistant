@@ -10,6 +10,8 @@ import json
 import pathlib
 import unittest
 
+from tests.offline_ai import offline_ai
+
 from src.evaluation import selector_candidates as sc
 from src.evaluation import statistics as stats, prize
 
@@ -23,7 +25,8 @@ def _issues(n=150, front=(1, 2, 3, 4, 5), back=(1, 2)) -> list[dict]:
 
 
 _ISSUES = _issues(150)
-_CACHE = sc.build_extended_cache(_ISSUES, warmup=130, verbose=False)  # 20 评测期
+with offline_ai():
+    _CACHE = sc.build_extended_cache(_ISSUES, warmup=130, verbose=False)  # 20 评测期
 _KEYS = sorted(_CACHE["candidates"].keys())
 
 

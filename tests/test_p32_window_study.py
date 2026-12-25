@@ -11,6 +11,8 @@ import json
 import pathlib
 import unittest
 
+from tests.offline_ai import offline_ai
+
 from src.evaluation import window_study as ws
 from src.evaluation import statistics as stats
 from src.evaluation import baselines, prize, history_integrity as hi
@@ -78,6 +80,7 @@ class TestWindowSemantics(unittest.TestCase):
                                  ws._ISSUES[t - 1]["issue"])  # 每窗口末 = t-1
 
 
+@offline_ai()
 class TestRealStrategyFunctions(unittest.TestCase):
     """12-15, 17: A/B/C/D 走真实生产函数 + C 不变 + equivalence。"""
 
