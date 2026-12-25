@@ -509,6 +509,16 @@ jobs:
           if ! grep -q '"failure_class": "PASS"' reports/last-run-status.json 2>/dev/null; then
             :
           fi
+
+      - name: Upload last run status
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: last-run-status-${{ github.run_id }}
+          path: reports/last-run-status.json
+          retention-days: 14
+          if-no-files-found: warn
+
   weekly-experiment:
     # 实验层重度重验证（Phase 16 Step 5 · 周级自动化）
     # 仅周日 04:00 UTC 或手动 dispatch(experiment_mode=weekly) 运行。
