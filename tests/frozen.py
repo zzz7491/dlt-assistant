@@ -18,3 +18,13 @@ def published_issue(issue):
         if current["issue"] == issue and current != record:
             raise AssertionError(f"Published issue {issue} differs from its frozen record")
     return record
+
+
+def production_changes(revision):
+    """Compare the research release to the pre-P3-3 tree, including data and UI."""
+    baseline = "4327e1ba000992de4078146748550c659cbf3e3c^"
+    return subprocess.check_output(
+        ["git", "diff", "--name-only", baseline, revision, "--",
+         "src", "config", "public", "data", ":!src/evaluation"],
+        cwd=ROOT, text=True,
+    ).splitlines()

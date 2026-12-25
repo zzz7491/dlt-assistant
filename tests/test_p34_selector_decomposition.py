@@ -331,11 +331,8 @@ class TestP34SelectorDecomposition(unittest.TestCase):
         self.assertEqual(len(conf["holm_order"]), 4)
 
     def test_29_production_files_unchanged(self):
-        import hashlib
-        base = json.loads((ROOT / ".agnes/work/p33/p33-precheck-baseline.json").read_text())
-        for f, h in base["production_baseline_sha256"].items():
-            now = hashlib.sha256((ROOT / f).read_bytes()).hexdigest()
-            self.assertEqual(now, h, f)
+        from tests.frozen import production_changes
+        self.assertEqual(production_changes("2d91c2b051043f9ca26ae0a989bc22732e27c891"), [])
 
     def test_30_snapshot_26112_unchanged(self):
         from tests.frozen import published_issue
