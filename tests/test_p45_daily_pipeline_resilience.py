@@ -16,6 +16,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
@@ -177,6 +179,19 @@ class TestWorkflowStaticAssertions(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.yml = WORKFLOW.read_text(encoding="utf-8")
+
+    def test_daily_status_upload_after_dump(self):
+        steps = yaml.safe_load(self.yml)["jobs"]["analyze"]["steps"]
+        dump, upload = steps[-2:]
+        self.assertIn("scripts/ops_status.py dump", dump["run"])
+        self.assertEqual(upload["if"], "always()")
+        self.assertEqual(upload["uses"], "actions/upload-artifact@v7")
+        self.assertEqual(upload["with"], {
+            "name": "last-run-status-${{ github.run_id }}",
+            "path": "reports/last-run-status.json",
+            "retention-days": 14,
+            "if-no-files-found": "warn",
+        })
 
     def test_07_backup_before_publisher(self):
         b = self.yml.find("backup_published_store.py")
