@@ -13,6 +13,12 @@ const fs=require('fs');
     return route.fulfill({json:record});
   });
   await page.goto('http://127.0.0.1:8878/',{waitUntil:'networkidle'});
+  // Open the user-facing disclosures before checking visible text. The review
+  // also contains payout disclosures, so target its analysis summary by name.
+  for (const id of ['ai-single', 'ai-compound', 'ai-next']) {
+    await page.locator('#' + id + ' > details > summary').click();
+  }
+  await page.locator('#ai-review > details > summary').filter({hasText:'查看 AI 复盘详情'}).click();
   for(const id of ['ai-overview','ai-single','ai-compound','ai-review','ai-next']){
     const text=await page.locator('#'+id).innerText();
     if(!text.includes('本期依据真实数据'))throw Error('AI section not rendered: '+id);
