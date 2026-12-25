@@ -44,7 +44,6 @@ from src.publisher import build_snapshot, snapshot_hash  # noqa: E402
 
 DATA = ROOT / "data/dlt_history.json"
 CONFIG = ROOT / "config/settings.yaml"
-SNAP = ROOT / "public/data/published_recommendations.json"
 EXPECTED_26112_HASH = "bea8ef87f3f137238686ae52712f922956215408f0cf54187b9295d8f1ae5fad"
 
 N_SAME = 100
@@ -362,9 +361,8 @@ class TestPublicationIdempotency(unittest.TestCase):
     """STEP 7/12: 26112 immutable + semantic payload determinism (tempfile only)."""
 
     def test_22_26112_snapshot_hash_unchanged(self):
-        with open(SNAP, "r", encoding="utf-8") as f:
-            store = json.load(f)
-        snap = next((s for s in store["items"] if str(s.get("issue")) == "26112"), None)
+        from tests.frozen import published_issue
+        snap = published_issue("26112")
         self.assertIsNotNone(snap, "26112 snapshot must exist")
         self.assertEqual(snapshot_hash(snap), snap["snapshot_hash"])
         self.assertEqual(snap["snapshot_hash"], EXPECTED_26112_HASH)

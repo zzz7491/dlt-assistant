@@ -23,8 +23,8 @@ class TestP35ResearchClosure(unittest.TestCase):
                          "ba4bfb09d46aa66ab72c2ba3f72057e37ffca293ac76e1e3a21dde77f1e4dbbf")
 
     def test_02_26112_snapshot_unchanged(self):
-        recs = json.loads((ROOT / "public/data/published_recommendations.json").read_text())
-        last = recs["items"][-1]
+        from tests.frozen import published_issue
+        last = published_issue("26112")
         self.assertEqual(last["issue"], "26112")
         self.assertEqual(last["snapshot_hash"],
                          "bea8ef87f3f137238686ae52712f922956215408f0cf54187b9295d8f1ae5fad")

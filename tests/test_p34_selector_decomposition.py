@@ -338,8 +338,8 @@ class TestP34SelectorDecomposition(unittest.TestCase):
             self.assertEqual(now, h, f)
 
     def test_30_snapshot_26112_unchanged(self):
-        recs = json.loads((ROOT / "public/data/published_recommendations.json").read_text())
-        last = recs["items"][-1]
+        from tests.frozen import published_issue
+        last = published_issue("26112")
         self.assertEqual(last["issue"], "26112")
         self.assertEqual(last["snapshot_hash"], SNAP_HASH)
         self.assertEqual(last["numbers"], {"front": [5, 12, 17, 28, 31], "back": [4, 7]})

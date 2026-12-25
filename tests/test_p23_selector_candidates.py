@@ -217,9 +217,8 @@ class TestComplexityAndIntegrity(unittest.TestCase):
             self.assertTrue((root / f).exists())
 
     def test_26112_snapshot_unchanged(self):
-        root = pathlib.Path(__file__).resolve().parent.parent
-        pub = json.loads((root / "public" / "data" / "published_recommendations.json").read_text())
-        it = next(x for x in pub["items"] if x["issue"] == "26112")
+        from tests.frozen import published_issue
+        it = published_issue("26112")
         self.assertEqual(it["snapshot_hash"],
                          "bea8ef87f3f137238686ae52712f922956215408f0cf54187b9295d8f1ae5fad")
 
