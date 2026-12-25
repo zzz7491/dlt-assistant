@@ -114,6 +114,10 @@ class TestP35ResearchClosure(unittest.TestCase):
         b = self.historical
         self.assertLessEqual(b["B7_CURRENT"]["full"], b["B5_random_choice_ABCD"]["full"],
                              "CURRENT should not beat random-choice")
+        # The small fixture has different outcomes. Check both computed means
+        # against the selected and average candidate hit counts.
+        self.assertEqual(self.computed["B7_CURRENT"]["full"], 61 / 50)
+        self.assertEqual(self.computed["B5_random_choice_ABCD"]["full"], 224 / 200)
 
     # 14-15 complexity
     def test_14_complexity_costs_all_baselines(self):
@@ -135,11 +139,14 @@ class TestP35ResearchClosure(unittest.TestCase):
         key = "current_vs_random_choice_ABCD"
         self.assertTrue(self.historical_ci[key]["holdout"]["contains_zero"])
         self.assertFalse(self.historical_ci[key]["claim_allowed"])
+        self.assertFalse(self.computed_ci[key]["claim_allowed"])
+        self.assertEqual(self.computed_ci[key]["holdout"]["delta"], 0.225)
         self._check_interval(key)
 
     def test_17_counterfactual_fixed_D_ci(self):
         key = "current_vs_fixed_D_deterministic"
         self.assertTrue(self.historical_ci[key]["holdout"]["contains_zero"])
+        self.assertEqual(self.computed_ci[key]["holdout"]["delta"], 0.1)
         self._check_interval(key)
 
     def _check_interval(self, key):
@@ -147,6 +154,7 @@ class TestP35ResearchClosure(unittest.TestCase):
             interval = result[key]["holdout"]
             self.assertEqual(interval["n_pairs"], count)
             low, high = interval["ci"]
+            self.assertTrue(interval["contains_zero"])
             self.assertEqual(interval["contains_zero"], low <= 0 <= high)
             self.assertEqual(result[key]["claim_allowed"], low > 0)
 
