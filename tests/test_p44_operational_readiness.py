@@ -172,7 +172,7 @@ class TestRecoveryDryRun(unittest.TestCase):
 
     def test_10_recover_default_dry_run(self):
         """No restore flag → no write to the store."""
-        with tempfile.TemporaryDirectory() as td:
+        with tempfile.TemporaryDirectory(dir=ROOT) as td:
             store = Path(td) / "pub.json"
             store.write_text(json.dumps({"items": []}), encoding="utf-8")
             before = store.read_text(encoding="utf-8")
