@@ -162,15 +162,14 @@ def build_explanation(*, strategy: Any, front: list[int], back: list[int],
         # C-AI智能型：如实说明 AI 基于历史统计摘要直接出号，
         # 不虚构模型内部的推理过程。
         result["summary"] = (
-            f"AI智能型：AI 模型基于近 {obs_f['window']} 期历史统计摘要直接出号"
-            "（与 A/B 策略相同的统计口径：近50期频率、热冷与遗漏）；"
-            "模型内部的推理过程不可追溯，以下仅描述输入的统计事实。"
+            "AI智能型：AI 模型基于历史统计摘要直接出号。"
+            "模型内部的推理过程不可追溯，以下仅描述输入类型和号码结构。"
         )
         result["factors"] = [
             _factor("ai_input", "AI 输入的统计摘要",
-                    f"近 {obs_f['window']} 期频率/热冷/遗漏摘要（与 A/B 同口径）。",
-                    {"window": obs_f["window"], "front_hot": obs_f["in_hot"],
-                     "front_cold": obs_f["in_cold"]}),
+                    "前区统计包括按总体频率划分的热冷号、近期频率和当前遗漏。",
+                    {"front_fields": ["front_hot", "front_cold",
+                                      "front_recent_freq_top10", "front_omit_top10"]}),
             _factor("structure", "结构分布（仅描述）",
                     f"前区 {_summarize_structure(obs_f, 'front')}。",
                     {"front_odd_even": obs_f["odd_even"], "front_big_small": obs_f["big_small"],
