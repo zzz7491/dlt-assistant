@@ -435,7 +435,10 @@ class TestProductionIntegrity(unittest.TestCase):
         self.assertEqual(int(cfg["scrape"]["recent_issues"]), 1000)
 
     def test_27_strategies_labels_unchanged(self):
-        self.assertEqual(set(STRATEGY_LABELS.keys()), {"A", "B", "C", "D"})
+        self.assertEqual(STRATEGY_LABELS, {
+            "A": "均衡统计型", "B": "冷热组合型", "C": "AI智能型",
+            "D": "综合评分型", "E": "走势AI型", "F": "综合AI型",
+        })
 
     def test_28_p41_production_change_surface(self):
         """P4-1 PRODUCTION CHANGE CONTRACT (frozen, HEAD-independent).
