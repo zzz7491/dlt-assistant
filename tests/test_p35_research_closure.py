@@ -77,54 +77,41 @@ class TestP35ResearchClosure(unittest.TestCase):
                 self.assertNotIn("PREDICTIVE_SUPPORTED", v["classification"],
                                   f"{k} marked ENTERTAINMENT but also PREDICTIVE_SUPPORTED")
 
-    # 11-13 baselines
+    @classmethod
+    def setUpClass(cls):
+        from src.evaluation import baselines, selector_decomposition, window_study
+
+        # The full P3-2 matrix was local only. Keep the historical conclusions
+        # tied to the tracked 1,930-period study and exercise the real pipeline
+        # separately with a reproducible matrix of legal candidate tickets.
+        report = json.loads((ROOT / "reports/p35-baseline-comparison.json").read_text())
+        cls.historical = report["baselines"]
+        cls.historical_ci = report["simplification_counterfactual"]
+        issues = window_study.load_issues(str(ROOT / "data/research/dlt-full-history.json"))
+        targets = list(range(1000, 1050))
+        cache = {
+            t: {g: baselines.random_combo(4 * t + i) for i, g in enumerate("ABCD")}
+            for t in targets
+        }
+        records = selector_decomposition.reconstruct_selector(issues, cache, targets)
+        hits = [r["sel_hits"] for r in records]
+        cls.computed = rc.build_baselines(cache, issues, targets, current_vec=hits)
+        cls.computed_ci = rc.simplification_counterfactual(cache, issues, targets, hits)
+
     def test_11_baselines_8_total(self):
-        # 8 baselines: B0..B7
-        import json as _json, pathlib as _pl
-        from src.evaluation import window_study as ws
-        issues = ws.load_issues(str(ROOT / "data/research/dlt-full-history.json"))
-        cache = {}
-        for c in range(10):
-            cf = ROOT / (".agnes/work/p32/matrix_chunk_%d.json" % c)
-            for t_str, rec in _json.loads(cf.read_text()).items():
-                cache[int(t_str)] = rec["1000"]
-        t_idxs = list(range(ws.COMMON_WARMUP, len(issues)))
-        from src.evaluation import selector_decomposition as sd
-        cur = sd.reconstruct_selector(issues, cache, t_idxs)
-        b = rc.build_baselines(cache, issues, t_idxs, current_vec=[r["sel_hits"] for r in cur])
-        self.assertEqual(len(b), 8)
+        self.assertEqual(len(self.historical), 8)
+        self.assertEqual(set(self.computed), set(self.historical))
 
     def test_12_baseline_fields(self):
-        import json as _json
-        from src.evaluation import window_study as ws
-        issues = ws.load_issues(str(ROOT / "data/research/dlt-full-history.json"))
-        cache = {}
-        for c in range(10):
-            cf = ROOT / (".agnes/work/p32/matrix_chunk_%d.json" % c)
-            for t_str, rec in _json.loads(cf.read_text()).items():
-                cache[int(t_str)] = rec["1000"]
-        t_idxs = list(range(ws.COMMON_WARMUP, len(issues)))
-        from src.evaluation import selector_decomposition as sd
-        cur = sd.reconstruct_selector(issues, cache, t_idxs)
-        b = rc.build_baselines(cache, issues, t_idxs, current_vec=[r["sel_hits"] for r in cur])
-        for k, v in b.items():
-            for f in ("full", "dev", "holdout", "variance", "n"):
-                self.assertIn(f, v, f"{k} missing {f}")
+        for results, count in ((self.historical, 1930), (self.computed, 50)):
+            for k, v in results.items():
+                for f in ("full", "dev", "holdout", "variance", "n"):
+                    self.assertIn(f, v, f"{k} missing {f}")
+                self.assertEqual(v["n"], count)
 
     def test_13_b7_below_b5_or_b6(self):
         """CURRENT (B7) must not beat random-choice (B5/B6) on full mean."""
-        import json as _json
-        from src.evaluation import window_study as ws
-        issues = ws.load_issues(str(ROOT / "data/research/dlt-full-history.json"))
-        cache = {}
-        for c in range(10):
-            cf = ROOT / (".agnes/work/p32/matrix_chunk_%d.json" % c)
-            for t_str, rec in _json.loads(cf.read_text()).items():
-                cache[int(t_str)] = rec["1000"]
-        t_idxs = list(range(ws.COMMON_WARMUP, len(issues)))
-        from src.evaluation import selector_decomposition as sd
-        cur = sd.reconstruct_selector(issues, cache, t_idxs)
-        b = rc.build_baselines(cache, issues, t_idxs, current_vec=[r["sel_hits"] for r in cur])
+        b = self.historical
         self.assertLessEqual(b["B7_CURRENT"]["full"], b["B5_random_choice_ABCD"]["full"],
                              "CURRENT should not beat random-choice")
 
@@ -145,38 +132,23 @@ class TestP35ResearchClosure(unittest.TestCase):
 
     # 16-17 simplification counterfactual
     def test_16_counterfactual_ci_contains_zero(self):
-        import json as _json
-        from src.evaluation import window_study as ws
-        issues = ws.load_issues(str(ROOT / "data/research/dlt-full-history.json"))
-        cache = {}
-        for c in range(10):
-            cf = ROOT / (".agnes/work/p32/matrix_chunk_%d.json" % c)
-            for t_str, rec in _json.loads(cf.read_text()).items():
-                cache[int(t_str)] = rec["1000"]
-        t_idxs = list(range(ws.COMMON_WARMUP, len(issues)))
-        from src.evaluation import selector_decomposition as sd
-        cur = sd.reconstruct_selector(issues, cache, t_idxs)
-        cf_res = rc.simplification_counterfactual(cache, issues, t_idxs,
-                                                  [r["sel_hits"] for r in cur])
-        self.assertTrue(cf_res["current_vs_random_choice_ABCD"]["holdout"]["contains_zero"],
-                         "CI must contain 0 → cannot claim complex selector benefit")
-        self.assertFalse(cf_res["current_vs_random_choice_ABCD"]["claim_allowed"])
+        key = "current_vs_random_choice_ABCD"
+        self.assertTrue(self.historical_ci[key]["holdout"]["contains_zero"])
+        self.assertFalse(self.historical_ci[key]["claim_allowed"])
+        self._check_interval(key)
 
     def test_17_counterfactual_fixed_D_ci(self):
-        import json as _json
-        from src.evaluation import window_study as ws
-        issues = ws.load_issues(str(ROOT / "data/research/dlt-full-history.json"))
-        cache = {}
-        for c in range(10):
-            cf = ROOT / (".agnes/work/p32/matrix_chunk_%d.json" % c)
-            for t_str, rec in _json.loads(cf.read_text()).items():
-                cache[int(t_str)] = rec["1000"]
-        t_idxs = list(range(ws.COMMON_WARMUP, len(issues)))
-        from src.evaluation import selector_decomposition as sd
-        cur = sd.reconstruct_selector(issues, cache, t_idxs)
-        cf_res = rc.simplification_counterfactual(cache, issues, t_idxs,
-                                                  [r["sel_hits"] for r in cur])
-        self.assertTrue(cf_res["current_vs_fixed_D_deterministic"]["holdout"]["contains_zero"])
+        key = "current_vs_fixed_D_deterministic"
+        self.assertTrue(self.historical_ci[key]["holdout"]["contains_zero"])
+        self._check_interval(key)
+
+    def _check_interval(self, key):
+        for result, count in ((self.historical_ci, 386), (self.computed_ci, 10)):
+            interval = result[key]["holdout"]
+            self.assertEqual(interval["n_pairs"], count)
+            low, high = interval["ci"]
+            self.assertEqual(interval["contains_zero"], low <= 0 <= high)
+            self.assertEqual(result[key]["claim_allowed"], low > 0)
 
     # 18-19 RNG
     def test_18_rng_reproducibility_risk(self):
