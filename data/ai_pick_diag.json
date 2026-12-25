@@ -18,9 +18,10 @@
    "trend_skipped_all_segments_failed": 30
   },
   "pl5": {
-   "trend_segment_failed": 950,
-   "trend_degraded_last_segment_only": 192,
-   "trend_skipped_all_segments_failed": 33
+   "trend_segment_failed": 953,
+   "trend_degraded_last_segment_only": 193,
+   "trend_skipped_all_segments_failed": 34,
+   "trend_degraded_missing_segments": 1
   },
   "dlt": {
    "trend_segment_failed": 295,
@@ -29,42 +30,6 @@
   }
  },
  "events": [
-  {
-   "at": "2026-12-23T07:21:21.596653+00:00",
-   "game": "ssq",
-   "event": "trend_degraded_missing_segments",
-   "detail": "missing 3,4,5"
-  },
-  {
-   "at": "2026-12-23T07:21:26.624867+00:00",
-   "game": "ssq",
-   "event": "trend_segment_failed",
-   "detail": "budget exhausted before segment 1/5"
-  },
-  {
-   "at": "2026-12-23T07:21:26.625402+00:00",
-   "game": "ssq",
-   "event": "trend_degraded_last_segment_only",
-   "detail": ""
-  },
-  {
-   "at": "2026-12-23T07:21:26.625908+00:00",
-   "game": "ssq",
-   "event": "trend_skipped_all_segments_failed",
-   "detail": ""
-  },
-  {
-   "at": "2026-12-23T16:42:53.563955+00:00",
-   "game": "ssq",
-   "event": "trend_segment_failed",
-   "detail": "segment 5/5"
-  },
-  {
-   "at": "2026-12-23T16:42:53.564624+00:00",
-   "game": "ssq",
-   "event": "trend_degraded_missing_segments",
-   "detail": "missing 5"
-  },
   {
    "at": "2026-12-23T16:42:58.958594+00:00",
    "game": "ssq",
@@ -208,7 +173,43 @@
    "game": "ssq",
    "event": "trend_skipped_all_segments_failed",
    "detail": ""
+  },
+  {
+   "at": "2026-12-25T08:15:56.627738+00:00",
+   "game": "pl5",
+   "event": "trend_segment_failed",
+   "detail": "segment 3/5"
+  },
+  {
+   "at": "2026-12-25T08:15:56.628247+00:00",
+   "game": "pl5",
+   "event": "trend_segment_failed",
+   "detail": "budget exhausted before segment 4/5"
+  },
+  {
+   "at": "2026-12-25T08:15:56.628733+00:00",
+   "game": "pl5",
+   "event": "trend_degraded_missing_segments",
+   "detail": "missing 3,4,5"
+  },
+  {
+   "at": "2026-12-25T08:16:05.811880+00:00",
+   "game": "pl5",
+   "event": "trend_segment_failed",
+   "detail": "budget exhausted before segment 1/5"
+  },
+  {
+   "at": "2026-12-25T08:16:05.812422+00:00",
+   "game": "pl5",
+   "event": "trend_degraded_last_segment_only",
+   "detail": ""
+  },
+  {
+   "at": "2026-12-25T08:16:05.812831+00:00",
+   "game": "pl5",
+   "event": "trend_skipped_all_segments_failed",
+   "detail": ""
   }
  ],
- "updated_at": "2026-12-25T07:47:58.523419+00:00"
+ "updated_at": "2026-12-25T08:16:05.812835+00:00"
 }
