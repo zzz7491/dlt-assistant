@@ -461,7 +461,7 @@ class TestProductionIntegrity(unittest.TestCase):
         import subprocess as sp
 
         def git_show_exists(sha):
-            r = sp.run(["/opt/homebrew/bin/git", "cat-file", "-e", sha + "^{commit}"],
+            r = sp.run(["git", "cat-file", "-e", sha + "^{commit}"],
                        capture_output=True, text=True, cwd=ROOT)
             self.assertEqual(r.returncode, 0,
                              f"frozen P4-1 commit {sha} is missing from this repo; "
@@ -472,7 +472,7 @@ class TestProductionIntegrity(unittest.TestCase):
         git_show_exists(P41_PRODUCTION_COMMIT)
 
         rng = f"{PRE_P41_BASELINE}..{P41_PRODUCTION_COMMIT}"
-        out = sp.run(["/opt/homebrew/bin/git", "diff", "--name-only", rng],
+        out = sp.run(["git", "diff", "--name-only", rng],
                      capture_output=True, text=True, cwd=ROOT)
         # STEP 5: git diff must succeed.
         self.assertEqual(out.returncode, 0, f"git diff {rng} failed: {out.stderr}")
