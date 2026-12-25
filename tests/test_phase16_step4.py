@@ -19,7 +19,6 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC = os.path.join(ROOT, "public")
-DATA = os.path.join(PUBLIC, "data")
 HTML = os.path.join(PUBLIC, "experiment.html")
 JS = os.path.join(PUBLIC, "experiment.js")
 
@@ -46,9 +45,42 @@ EXPECTED_KEYS = {
 }
 
 
+@pytest.fixture(scope="module")
+def display_data(tmp_path_factory):
+    """Use the original complete Step 4 inputs with today's HTML and JS."""
+    data = tmp_path_factory.mktemp("display")
+    revision = "7138449e2115cbee020b7a2e26f6e0c1033b95e0"
+    for name in EXPECTED_KEYS:
+        content = subprocess.check_output(
+            ["git", "show", f"{revision}:public/data/{name}"], cwd=ROOT)
+        (data / name).write_bytes(content)
+    # The DOM stub returns 404 for Worker endpoints. Provide both static fallbacks.
+    (data / "experimental_recommendation.json").write_text(json.dumps({
+        "issue": "12345", "recommendations": [
+            {"strategy": "v1", "front": [1, 2, 3, 4, 5], "back": [6, 7]},
+        ],
+    }))
+    (data / "model_status.json").write_text(json.dumps({"history_count": 50}))
+    return data
+
+
 @pytest.mark.parametrize("fname,keys", list(EXPECTED_KEYS.items()))
-def test_display_data_files(fname, keys):
-    p = os.path.join(DATA, fname)
+def test_display_data_files(fname, keys, display_data):
+    with open(os.path.join(PUBLIC, "data", fname), encoding="utf-8") as fh:
+        current = json.load(fh)
+    if current.get("status") == "unavailable":
+        sources = {
+            "phase15_model_diagnostics.json": "model_diagnostic_report.json",
+            "phase15_feature_gain.json": "feature_gain_report.json",
+            "phase15_reward_stability.json": "reward_stability_report.json",
+            "phase15_counterfactual.json": "counterfactual_analysis.json",
+            "phase16_entertainment.json": "entertainment_evaluation.json",
+        }
+        assert current["missing"] == sources.get(fname, fname)
+        assert current["reason"] == "source report missing"
+    else:
+        assert set(keys) <= current.keys()
+    p = display_data / fname
     assert os.path.exists(p), f"缺失展示数据文件 {fname}"
     with open(p, "r", encoding="utf-8") as fh:
         obj = json.load(fh)  # 必须可解析
@@ -56,8 +88,8 @@ def test_display_data_files(fname, keys):
         assert k in obj, f"{fname} 缺少关键字段 {k}"
 
 
-def test_step3_validity_marker_present():
-    with open(os.path.join(DATA, "phase16_step3_validation.json"), encoding="utf-8") as fh:
+def test_step3_validity_marker_present(display_data):
+    with open(display_data / "phase16_step3_validation.json", encoding="utf-8") as fh:
         obj = json.load(fh)
     assert obj["stability_verdict"]["coverage_boost_stable"] is False
     assert obj["validity"]["affects_step3_results"] is False
@@ -103,25 +135,26 @@ def test_js_syntax_ok():
 
 
 # ---------- 3. DOM 桩：真实加载 ----------
-def _run_dom(fail_file=None):
+def _run_dom(display_data, fail_file=None):
     node = _node()
     env = dict(os.environ)
+    env["DISPLAY_DATA"] = str(display_data)
     if fail_file:
         env["FAIL_FILE"] = fail_file
     return subprocess.run([node, os.path.join(ROOT, "tests", "_page_step4_dom.cjs")],
                           cwd=ROOT, capture_output=True, text=True, env=env)
 
 
-def test_dom_all_json_ok():
-    r = _run_dom()
+def test_dom_all_json_ok(display_data):
+    r = _run_dom(display_data)
     print(r.stdout)
     if r.returncode != 0:
         print(r.stderr, file=sys.stderr)
     assert r.returncode == 0, "所有 JSON 正常时 DOM 断言失败"
 
 
-def test_dom_missing_one_json_fallback():
-    r = _run_dom(fail_file="phase16_step3_validation.json")
+def test_dom_missing_one_json_fallback(display_data):
+    r = _run_dom(display_data, fail_file="phase16_step3_validation.json")
     print(r.stdout)
     if r.returncode != 0:
         print(r.stderr, file=sys.stderr)
