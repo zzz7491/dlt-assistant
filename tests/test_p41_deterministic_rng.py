@@ -27,10 +27,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+
+from tests.offline_ai import offline_ai
 
 from src.deterministic_rng import (  # noqa: E402
     derive_deterministic_seed, publication_seed, SeedDerivationError,
@@ -41,7 +44,6 @@ from src.publisher import build_snapshot, snapshot_hash  # noqa: E402
 
 DATA = ROOT / "data/dlt_history.json"
 CONFIG = ROOT / "config/settings.yaml"
-SNAP = ROOT / "public/data/published_recommendations.json"
 EXPECTED_26112_HASH = "bea8ef87f3f137238686ae52712f922956215408f0cf54187b9295d8f1ae5fad"
 
 N_SAME = 100
@@ -218,6 +220,7 @@ class TestSeedDerivation(unittest.TestCase):
         self.assertEqual(publication_seed(26113), publication_seed(26113))
 
 
+@offline_ai()
 class TestExplicitSeedBackCompat(unittest.TestCase):
     """STEP 8: explicit seed (0 / 1 / 20260930) behaviour unchanged by patch."""
 
@@ -252,6 +255,7 @@ class TestExplicitSeedBackCompat(unittest.TestCase):
         self.assertIsInstance(exp, tuple)
 
 
+@offline_ai()
 class TestRepeatability(unittest.TestCase):
     """STEP 9: same-process 100-context repeatability + cross-process + D."""
 
@@ -357,9 +361,8 @@ class TestPublicationIdempotency(unittest.TestCase):
     """STEP 7/12: 26112 immutable + semantic payload determinism (tempfile only)."""
 
     def test_22_26112_snapshot_hash_unchanged(self):
-        with open(SNAP, "r", encoding="utf-8") as f:
-            store = json.load(f)
-        snap = next((s for s in store["items"] if str(s.get("issue")) == "26112"), None)
+        from tests.frozen import published_issue
+        snap = published_issue("26112")
         self.assertIsNotNone(snap, "26112 snapshot must exist")
         self.assertEqual(snapshot_hash(snap), snap["snapshot_hash"])
         self.assertEqual(snap["snapshot_hash"], EXPECTED_26112_HASH)
@@ -403,6 +406,7 @@ class TestPublicationIdempotency(unittest.TestCase):
             self.assertEqual(upsert_published_snapshot(p, other), "conflict")
 
 
+@offline_ai()
 class TestConcurrentGeneration(unittest.TestCase):
     """STEP 13: two concurrent generation attempts agree on the semantic payload."""
 
@@ -431,7 +435,10 @@ class TestProductionIntegrity(unittest.TestCase):
         self.assertEqual(int(cfg["scrape"]["recent_issues"]), 1000)
 
     def test_27_strategies_labels_unchanged(self):
-        self.assertEqual(set(STRATEGY_LABELS.keys()), {"A", "B", "C", "D"})
+        self.assertEqual(STRATEGY_LABELS, {
+            "A": "均衡统计型", "B": "冷热组合型", "C": "AI智能型",
+            "D": "综合评分型", "E": "走势AI型", "F": "综合AI型",
+        })
 
     def test_28_p41_production_change_surface(self):
         """P4-1 PRODUCTION CHANGE CONTRACT (frozen, HEAD-independent).
@@ -457,7 +464,7 @@ class TestProductionIntegrity(unittest.TestCase):
         import subprocess as sp
 
         def git_show_exists(sha):
-            r = sp.run(["/opt/homebrew/bin/git", "cat-file", "-e", sha + "^{commit}"],
+            r = sp.run(["git", "cat-file", "-e", sha + "^{commit}"],
                        capture_output=True, text=True, cwd=ROOT)
             self.assertEqual(r.returncode, 0,
                              f"frozen P4-1 commit {sha} is missing from this repo; "
@@ -468,7 +475,7 @@ class TestProductionIntegrity(unittest.TestCase):
         git_show_exists(P41_PRODUCTION_COMMIT)
 
         rng = f"{PRE_P41_BASELINE}..{P41_PRODUCTION_COMMIT}"
-        out = sp.run(["/opt/homebrew/bin/git", "diff", "--name-only", rng],
+        out = sp.run(["git", "diff", "--name-only", rng],
                      capture_output=True, text=True, cwd=ROOT)
         # STEP 5: git diff must succeed.
         self.assertEqual(out.returncode, 0, f"git diff {rng} failed: {out.stderr}")

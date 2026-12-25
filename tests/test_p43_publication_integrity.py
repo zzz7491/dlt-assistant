@@ -320,31 +320,20 @@ class TestImmutableReference(unittest.TestCase):
     """26112 / 26113 reference: hash must match expected."""
 
     def test_20_26112_hash_reference(self):
-        """The 26112 snapshot in public/data/published_recommendations.json must
-        have the exact expected hash (reference check, read-only)."""
-        store = _load(ROOT / "public" / "data" / "published_recommendations.json")
-        for s in store["items"]:
-            if s["issue"] == "26112":
-                self.assertEqual(snapshot_hash(s), EXPECTED_26112_HASH)
-                self.assertEqual(s["numbers"]["front"], [5, 12, 17, 28, 31])
-                self.assertEqual(s["numbers"]["back"], [4, 7])
-                break
-        else:
-            self.fail("26112 snapshot not found in published store")
+        from tests.frozen import published_issue
+        s = published_issue("26112")
+        self.assertEqual(snapshot_hash(s), EXPECTED_26112_HASH)
+        self.assertEqual(s["numbers"]["front"], [5, 12, 17, 28, 31])
+        self.assertEqual(s["numbers"]["back"], [4, 7])
 
     def test_21_26113_hash_reference(self):
-        store = _load(ROOT / "public" / "data" / "published_recommendations.json")
-        for s in store["items"]:
-            if s["issue"] == "26113":
-                # hash must be non-empty and stable
-                h = snapshot_hash(s)
-                self.assertIsNotNone(h)
-                self.assertEqual(len(h), 64, "SHA-256 hex digest")
-                # recompute: must equal stored hash
-                self.assertEqual(h, s["snapshot_hash"])
-                break
-        else:
-            self.fail("26113 snapshot not found in published store")
+        from tests.frozen import published_issue
+        s = published_issue("26113")
+        h = snapshot_hash(s)
+        self.assertIsNotNone(h)
+        self.assertEqual(len(h), 64, "SHA-256 hex digest")
+        self.assertEqual(h, s["snapshot_hash"])
+        self.assertEqual(h, "40232f05865bd857b54dbc6488d7e2ce0af2711141d0cfa02abab14c08b02378")
 
 
 class TestPublishFunction(unittest.TestCase):

@@ -10,6 +10,8 @@ import json
 import pathlib
 import unittest
 
+from tests.offline_ai import offline_ai
+
 from src.evaluation import selector_candidates as sc
 from src.evaluation import statistics as stats, prize
 
@@ -23,7 +25,8 @@ def _issues(n=150, front=(1, 2, 3, 4, 5), back=(1, 2)) -> list[dict]:
 
 
 _ISSUES = _issues(150)
-_CACHE = sc.build_extended_cache(_ISSUES, warmup=130, verbose=False)  # 20 评测期
+with offline_ai():
+    _CACHE = sc.build_extended_cache(_ISSUES, warmup=130, verbose=False)  # 20 评测期
 _KEYS = sorted(_CACHE["candidates"].keys())
 
 
@@ -214,9 +217,8 @@ class TestComplexityAndIntegrity(unittest.TestCase):
             self.assertTrue((root / f).exists())
 
     def test_26112_snapshot_unchanged(self):
-        root = pathlib.Path(__file__).resolve().parent.parent
-        pub = json.loads((root / "public" / "data" / "published_recommendations.json").read_text())
-        it = next(x for x in pub["items"] if x["issue"] == "26112")
+        from tests.frozen import published_issue
+        it = published_issue("26112")
         self.assertEqual(it["snapshot_hash"],
                          "bea8ef87f3f137238686ae52712f922956215408f0cf54187b9295d8f1ae5fad")
 

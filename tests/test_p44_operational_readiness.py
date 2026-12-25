@@ -58,17 +58,19 @@ class TestReadinessStatus(unittest.TestCase):
         self.assertIn("cloudflare", combined)
         self.assertIn("RESULT:", combined)
         # the machine-readable failure_class field lives in the written JSON
-        with mock.patch.object(sys, "argv", ["r", "--offline", "--write-status"]):
-            # run and confirm a structured artifact is produced when requested
-            out2 = subprocess.run([sys.executable, READY, "--offline", "--write-status"],
-                                   capture_output=True, text=True, cwd=str(ROOT))
-            status_path = ROOT / "reports" / "last-run-status.json"
+        # Redirect the report without overwriting an existing daily status.
+        with tempfile.TemporaryDirectory(dir=ROOT) as td:
+            scripts = Path(td) / "scripts"
+            scripts.mkdir()
+            checker = shutil.copy(READY, scripts)
+            shutil.copy(ROOT / "scripts/check_cloudflare_account.py", scripts)
+            subprocess.run([sys.executable, checker, "--offline", "--write-status"],
+                           capture_output=True, text=True, cwd=td)
+            status_path = Path(td) / "reports" / "last-run-status.json"
             self.assertTrue(status_path.exists(), "structured status artifact must be written")
             status = json.loads(status_path.read_text(encoding="utf-8"))
             self.assertIn("failure_class", status)
             self.assertIn("issues", status.get("published", {}))
-            # clean up the generated artifact so it is not committed
-            status_path.unlink()
 
     def test_02_no_secret_leakage(self):
         """No token/JWT/secret markers may appear in checker output."""
@@ -172,7 +174,7 @@ class TestRecoveryDryRun(unittest.TestCase):
 
     def test_10_recover_default_dry_run(self):
         """No restore flag → no write to the store."""
-        with tempfile.TemporaryDirectory() as td:
+        with tempfile.TemporaryDirectory(dir=ROOT) as td:
             store = Path(td) / "pub.json"
             store.write_text(json.dumps({"items": []}), encoding="utf-8")
             before = store.read_text(encoding="utf-8")

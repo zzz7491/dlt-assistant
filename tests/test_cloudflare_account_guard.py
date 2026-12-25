@@ -20,7 +20,6 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 GUARD_PATH = str(ROOT / "scripts" / "check_cloudflare_account.py")
-WRANGLER_CACHE = ROOT / ".wrangler" / "cache" / "wrangler-account.json"
 
 EXPECTED_ACCOUNT_ID = "8770e4917f904aed5df91c883cf058af"
 WRONG_ACCOUNT_ID = "6bbedf3d4f904606559e551e6c19bc9a"
@@ -34,16 +33,23 @@ def _import_guard():
     return mod
 
 
-def run_guard(*extra_args, env_overrides=None):
+def run_guard(*extra_args, env_overrides=None, account_id=EXPECTED_ACCOUNT_ID):
     env = os.environ.copy()
     env.pop("CLOUDFLARE_ACCOUNT_ID", None)
     if env_overrides:
         env.update(env_overrides)
-    proc = subprocess.run(
-        [sys.executable, GUARD_PATH, *extra_args],
-        capture_output=True, text=True, timeout=180,
-        env=env, cwd=str(ROOT),
-    )
+    with tempfile.TemporaryDirectory() as td:
+        # The CLI locates its offline cache relative to its own script.
+        guard = Path(td) / "scripts" / Path(GUARD_PATH).name
+        guard.parent.mkdir()
+        shutil.copyfile(GUARD_PATH, guard)
+        cache = Path(td) / ".wrangler/cache/wrangler-account.json"
+        cache.parent.mkdir(parents=True)
+        cache.write_text(json.dumps({"account": {"id": account_id}}), encoding="utf-8")
+        proc = subprocess.run(
+            [sys.executable, str(guard), *extra_args],
+            capture_output=True, text=True, timeout=180, env=env, cwd=td,
+        )
     return proc.returncode, proc.stdout, proc.stderr
 
 
@@ -74,17 +80,9 @@ class TestWrongAccount(unittest.TestCase):
         self.assertIn("FAIL-CLOSED", out)
 
     def test_offline_wrong_cache(self):
-        """Patch the cache file to hold a wrong account ID, then restore."""
-        original = WRANGLER_CACHE.read_text(encoding="utf-8")
-        try:
-            data = json.loads(original)
-            data["account"]["id"] = WRONG_ACCOUNT_ID
-            WRANGLER_CACHE.write_text(json.dumps(data), encoding="utf-8")
-            rc, out, _ = run_guard("--offline")
-            self.assertEqual(rc, 1, out)
-            self.assertIn("MISMATCH", out)
-        finally:
-            WRANGLER_CACHE.write_text(original, encoding="utf-8")
+        rc, out, _ = run_guard("--offline", account_id=WRONG_ACCOUNT_ID)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("MISMATCH", out)
 
     def test_mismatch_via_imported_module(self):
         """Call main() in-process with a mocked check function returning a wrong ID."""
@@ -139,17 +137,11 @@ class TestMalformed(unittest.TestCase):
 
     def test_malformed_cache(self):
         guard = _import_guard()
-        with mock.patch.object(guard, "WRANGLER_ACCOUNT_CACHE",
-                               Path("/nonexistent/path/.wrangler/cache/wrangler-account.json")):
-            # Write a malformed JSON at the real cache path temporarily
-            original = WRANGLER_CACHE.read_text(encoding="utf-8")
-            try:
-                WRANGLER_CACHE.write_text("not valid json", encoding="utf-8")
-                # Now point guard at it
-                with mock.patch.object(guard, "WRANGLER_ACCOUNT_CACHE", WRANGLER_CACHE):
-                    status, actual, ok = guard.check_account_offline()
-            finally:
-                WRANGLER_CACHE.write_text(original, encoding="utf-8")
+        with tempfile.TemporaryDirectory() as td:
+            cache = Path(td) / "wrangler-account.json"
+            cache.write_text("not valid json", encoding="utf-8")
+            with mock.patch.object(guard, "WRANGLER_ACCOUNT_CACHE", cache):
+                status, actual, ok = guard.check_account_offline()
         self.assertFalse(ok, "malformed cache must fail closed")
         self.assertIn("FAIL", status)
 

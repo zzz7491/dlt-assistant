@@ -293,13 +293,8 @@ class TestP33FeatureStudy(unittest.TestCase):
         self.assertIsInstance(m["high_corr_pairs"], list)
 
     def test_32_production_unchanged(self):
-        """32) production unchanged（9 文件 baseline SHA）。"""
-        import hashlib
-        base = json.loads((pathlib.Path(__file__).resolve().parent.parent /
-                           ".agnes/work/p33/p33-precheck-baseline.json").read_text())
-        for f, h in base["production_baseline_sha256"].items():
-            now = hashlib.sha256((pathlib.Path(__file__).resolve().parent.parent / f).read_bytes()).hexdigest()
-            self.assertEqual(now, h, f)
+        from tests.frozen import production_changes
+        self.assertEqual(production_changes("4327e1ba000992de4078146748550c659cbf3e3c"), [])
 
     def test_33_production_cap_unchanged(self):
         """33) production cap unchanged（recent_issues=1000）。"""
@@ -309,9 +304,8 @@ class TestP33FeatureStudy(unittest.TestCase):
 
     def test_34_snapshot_unchanged(self):
         """34) 26112 snapshot unchanged。"""
-        recs = json.loads((pathlib.Path(__file__).resolve().parent.parent /
-                           "public/data/published_recommendations.json").read_text())
-        last = recs["items"][-1]
+        from tests.frozen import published_issue
+        last = published_issue("26112")
         self.assertEqual(last["issue"], "26112")
         self.assertEqual(last["snapshot_hash"],
                          "bea8ef87f3f137238686ae52712f922956215408f0cf54187b9295d8f1ae5fad")

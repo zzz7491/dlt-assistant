@@ -52,7 +52,7 @@ EXPECTED_CLOUDFLARE_ACCOUNT_ID = "8770e4917f904aed5df91c883cf058af"
 
 def _git_cmd(*args: str) -> str:
     proc = subprocess.run(
-        ["/opt/homebrew/bin/git", *args],
+        ["git", *args],
         capture_output=True, text=True, cwd=str(ROOT), timeout=30,
     )
     return proc.stdout.strip()

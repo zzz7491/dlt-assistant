@@ -86,6 +86,11 @@ class TestStrategyExplanations(unittest.TestCase):
         self.assertNotIn("随机", joined)
         # AI 分支应标注统计输入
         self.assertTrue(any(f.get("type") == "ai_input" for f in e["factors"]))
+        # Selected-number observations cannot reconstruct the provider payload.
+        evidence = next(f["evidence"] for f in e["factors"] if f["type"] == "ai_input")
+        self.assertEqual(evidence, {"front_fields": [
+            "front_hot", "front_cold", "front_recent_freq_top10", "front_omit_top10",
+        ]})
 
     def test_06_d_uses_real_basis(self):
         e, _ = self._build(3)  # D

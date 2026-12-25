@@ -42,7 +42,7 @@ class TestOpsStatus(unittest.TestCase):
     """P12/P17: structured, machine-readable, no secrets."""
 
     def test_01_status_has_required_fields(self):
-        with tempfile.TemporaryDirectory() as td:
+        with tempfile.TemporaryDirectory(dir=ROOT) as td:
             target = Path(td) / "status.json"
             # ops_status writes to reports/last-run-status.json; point it via env?
             # Instead run the script and read the default path, then clean up.
@@ -83,7 +83,7 @@ class TestOpsStatus(unittest.TestCase):
         self.assertEqual(mod._scrub({"issue": "26112"})["issue"], "26112")
 
     def test_03_atomic_status_write_no_debris(self):
-        with tempfile.TemporaryDirectory() as td:
+        with tempfile.TemporaryDirectory(dir=ROOT) as td:
             target = Path(td) / "s.json"
             import importlib.util
             spec = importlib.util.spec_from_file_location("ops3", OPS_STATUS)

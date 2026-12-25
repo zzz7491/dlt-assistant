@@ -11,6 +11,8 @@ import json
 import pathlib
 import unittest
 
+from tests.offline_ai import offline_ai
+
 from src.evaluation import window_study as ws
 from src.evaluation import statistics as stats
 from src.evaluation import baselines, prize, history_integrity as hi
@@ -78,6 +80,7 @@ class TestWindowSemantics(unittest.TestCase):
                                  ws._ISSUES[t - 1]["issue"])  # 每窗口末 = t-1
 
 
+@offline_ai()
 class TestRealStrategyFunctions(unittest.TestCase):
     """12-15, 17: A/B/C/D 走真实生产函数 + C 不变 + equivalence。"""
 
@@ -224,9 +227,8 @@ class TestProductionIntegrity(unittest.TestCase):
             self.assertTrue((root / f).exists())
 
     def test_26112_snapshot_unchanged(self):
-        root = pathlib.Path(__file__).resolve().parent.parent
-        pub = json.loads((root / "public" / "data" / "published_recommendations.json").read_text())
-        it = next(x for x in pub["items"] if x["issue"] == "26112")
+        from tests.frozen import published_issue
+        it = published_issue("26112")
         self.assertEqual(it["snapshot_hash"],
                          "bea8ef87f3f137238686ae52712f922956215408f0cf54187b9295d8f1ae5fad")
 

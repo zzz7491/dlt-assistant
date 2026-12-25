@@ -67,7 +67,9 @@ const fetch = async (url) => {
   let p = String(url).replace(/^\.?\//, "");
   if (p.startsWith("data/")) p = path.join("public", p);
   if (p.startsWith("api/")) return { ok: false, status: 404, json: async () => null };
-  const fp = path.join(ROOT, p);
+  const fp = process.env.DISPLAY_DATA && p.startsWith("public/data/")
+    ? path.join(process.env.DISPLAY_DATA, path.basename(p))
+    : path.join(ROOT, p);
   if (!fs.existsSync(fp)) return { ok: false, status: 404, json: async () => null };
   const txt = fs.readFileSync(fp, "utf8");
   return { ok: true, status: 200, json: async () => JSON.parse(txt) };
@@ -97,7 +99,7 @@ require(path.join(PUBLIC, "experiment.js"));
     assert(get("error").hidden === true, "缺失单份 JSON 时整页错误框不显示（error.hidden=true）");
     assert(/随机基准/.test(get("model-overview").fullText), "缺失单份 JSON 时『模型研究总览』仍正常显示 random 基准");
     assert(/adaptive 覆盖率问题/.test(get("entertainment").fullText), "缺失单份 JSON 时『娱乐价值』仍正常渲染（含 adaptive 覆盖率问题）");
-    assert(/稳定性验证数据暂未生成/.test(get("stability").fullText), "缺失 step3 JSON 时『稳定性验证』显示 fallback 提示而非崩溃");
+    assert(/稳定性验证数据暂未更新，请稍后查看。/.test(get("stability").fullText), "缺失 step3 JSON 时『稳定性验证』显示 fallback 提示而非崩溃");
     assert(!/自动调权已启用/.test(allText), "任意场景下页面不出现『自动调权已启用』错误状态");
   } else {
     console.log("\n[场景] 所有 JSON 正常加载");

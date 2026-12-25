@@ -10,6 +10,8 @@ import json
 import pathlib
 import unittest
 
+from tests.offline_ai import offline_ai
+
 from src.evaluation import ablation, baselines, statistics as stats, walk_forward
 
 
@@ -24,8 +26,9 @@ def _issues(n=140, front=(1, 2, 3, 4, 5), back=(1, 2)) -> list[dict]:
 # 小样本 cache（warmup=120 → 20 评测期；D 20 期 × 1s ≈ 20s，可接受）
 _SMALL_WARMUP = 120
 _SMALL_ISSUES = _issues(140)
-_SMALL_CACHE = ablation.build_candidate_cache(_SMALL_ISSUES, warmup=_SMALL_WARMUP,
-                                              verbose=False)
+with offline_ai():
+    _SMALL_CACHE = ablation.build_candidate_cache(_SMALL_ISSUES, warmup=_SMALL_WARMUP,
+                                                  verbose=False)
 
 
 class TestLeakageAndIntegrity(unittest.TestCase):
@@ -49,9 +52,8 @@ class TestLeakageAndIntegrity(unittest.TestCase):
             self.assertTrue((root / f).exists())
 
     def test_26112_snapshot_unchanged(self):
-        root = pathlib.Path(__file__).resolve().parent.parent
-        pub = json.loads((root / "public" / "data" / "published_recommendations.json").read_text())
-        it = next(x for x in pub["items"] if x["issue"] == "26112")
+        from tests.frozen import published_issue
+        it = published_issue("26112")
         self.assertEqual(it["snapshot_hash"],
                          "bea8ef87f3f137238686ae52712f922956215408f0cf54187b9295d8f1ae5fad")
 
@@ -197,6 +199,7 @@ class TestS7AndS8(unittest.TestCase):
             self.assertEqual(got, best)
 
 
+@offline_ai()
 class TestFullRun(unittest.TestCase):
     """端到端 run_ablation（小样本、少 seed、少 bootstrap）跑通完整 pipeline。"""
 
