@@ -39,7 +39,7 @@ DISCLAIMER = "本解释仅描述内部算法如何构造候选组合，不代表
 
 def _strategy_prefix(strategy: Any) -> str:
     head = str(strategy or "").split("-")[0].strip().upper()
-    return head if head in _STRATEGY_TYPE else ""
+    return head if head in _STRATEGY_TYPE or head == "C" else ""
 
 
 def _pad(n: int) -> str:
