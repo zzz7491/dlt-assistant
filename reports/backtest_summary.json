@@ -1,124 +1,124 @@
 {
-  "update_time": "2026-12-26 08:00:08",
-  "total_periods": 55,
+  "update_time": "2026-12-26 13:50:02",
+  "total_periods": 56,
   "strategies": {
     "A": {
-      "count": 55,
-      "avg_front_hit": 0.709,
-      "avg_back_hit": 0.309,
+      "count": 56,
+      "avg_front_hit": 0.714,
+      "avg_back_hit": 0.304,
       "avg_total_hit": 1.018,
       "max_total_hit": 3,
       "avg_distance_score": 5.98,
       "hit_level_dist": {
-        "1": 39,
+        "1": 40,
         "0": 13,
         "2": 3
       },
       "front_hit_dist": {
         "0": 24,
-        "1": 24,
+        "1": 25,
         "2": 6,
         "3": 1
       },
       "back_hit_dist": {
         "1": 15,
         "2": 1,
-        "0": 39
+        "0": 40
       }
     },
     "B": {
-      "count": 55,
-      "avg_front_hit": 0.691,
-      "avg_back_hit": 0.218,
-      "avg_total_hit": 0.909,
+      "count": 56,
+      "avg_front_hit": 0.679,
+      "avg_back_hit": 0.232,
+      "avg_total_hit": 0.911,
       "max_total_hit": 2,
       "avg_distance_score": 6.09,
       "hit_level_dist": {
         "0": 20,
-        "1": 35
+        "1": 36
       },
       "front_hit_dist": {
-        "0": 27,
+        "0": 28,
         "1": 18,
         "2": 10
       },
       "back_hit_dist": {
         "0": 43,
-        "1": 12
+        "1": 13
       }
     },
     "C": {
-      "count": 23,
-      "avg_front_hit": 0.87,
-      "avg_back_hit": 0.478,
-      "avg_total_hit": 1.348,
+      "count": 24,
+      "avg_front_hit": 0.833,
+      "avg_back_hit": 0.5,
+      "avg_total_hit": 1.333,
       "max_total_hit": 3,
-      "avg_distance_score": 5.65,
+      "avg_distance_score": 5.67,
       "hit_level_dist": {
-        "1": 16,
+        "1": 17,
         "0": 4,
         "2": 3
       },
       "front_hit_dist": {
         "1": 12,
-        "0": 7,
+        "0": 8,
         "2": 4
       },
       "back_hit_dist": {
         "0": 13,
-        "1": 9,
+        "1": 10,
         "2": 1
       }
     },
     "D": {
-      "count": 54,
-      "avg_front_hit": 0.741,
-      "avg_back_hit": 0.37,
-      "avg_total_hit": 1.111,
+      "count": 55,
+      "avg_front_hit": 0.764,
+      "avg_back_hit": 0.382,
+      "avg_total_hit": 1.145,
       "max_total_hit": 3,
-      "avg_distance_score": 5.89,
+      "avg_distance_score": 5.85,
       "hit_level_dist": {
         "0": 14,
         "1": 37,
-        "2": 3
+        "2": 4
       },
       "front_hit_dist": {
         "0": 23,
         "1": 24,
-        "2": 5,
+        "2": 6,
         "3": 2
       },
       "back_hit_dist": {
         "0": 34,
-        "1": 20
+        "1": 21
       }
     }
   },
   "factor_analysis": {
     "D": {
-      "count": 54,
-      "median_score": 41.47,
+      "count": 55,
+      "median_score": 41.46,
       "high_score": {
-        "count": 27,
-        "avg_front_hit": 0.667,
-        "avg_back_hit": 0.519,
-        "avg_total_hit": 1.185
+        "count": 31,
+        "avg_front_hit": 0.645,
+        "avg_back_hit": 0.452,
+        "avg_total_hit": 1.097
       },
       "low_score": {
-        "count": 27,
-        "avg_front_hit": 0.815,
-        "avg_back_hit": 0.222,
-        "avg_total_hit": 1.037
+        "count": 24,
+        "avg_front_hit": 0.917,
+        "avg_back_hit": 0.292,
+        "avg_total_hit": 1.208
       },
       "note": "高/低评分组平均命中对比（娱乐参考），用于后续评估评分有效性"
     }
   },
   "recommendation_quality": {
-    "total_groups": 229,
-    "validated_periods": 55,
-    "avg_front_hit": 0.721,
-    "avg_back_hit": 0.323,
-    "avg_total_hit": 1.044,
+    "total_groups": 235,
+    "validated_periods": 56,
+    "avg_front_hit": 0.719,
+    "avg_back_hit": 0.328,
+    "avg_total_hit": 1.047,
     "best": {
       "issue": "26110",
       "strategy": "A-均衡统计型",

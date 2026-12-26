@@ -12,7 +12,7 @@
       "json_parse": 5,
       "http": 9,
       "unverified_numeric": 4,
-      "length": 1
+      "length": 2
     },
     "analysis": {
       "unverified_numeric": 14,
@@ -24,13 +24,6 @@
     }
   },
   "events": [
-    {
-      "at": "2026-12-08T12:49:16.502723+00:00",
-      "kind": "review",
-      "section": "summary",
-      "category": "http",
-      "reason": "http_404"
-    },
     {
       "at": "2026-12-08T12:49:29.868854+00:00",
       "kind": "analysis",
@@ -233,18 +226,25 @@
       "section": "merged",
       "category": "json_parse",
       "reason": "json_or_schema_error"
+    },
+    {
+      "at": "2026-12-26T14:00:28.460486+00:00",
+      "kind": "reflection",
+      "section": "-",
+      "category": "length",
+      "reason": "verdict_length"
     }
   ],
   "last_statuses": {
     "review": "completed",
     "analysis": "completed"
   },
-  "updated_at": "2026-12-26T08:09:48.769799+00:00",
+  "updated_at": "2026-12-26T14:01:37.483840+00:00",
   "last_failure": {
-    "at": "2026-12-23T14:01:22.939897+00:00",
-    "kind": "analysis",
-    "section": "merged",
-    "category": "json_parse",
-    "reason": "json_or_schema_error"
+    "at": "2026-12-26T14:00:28.460486+00:00",
+    "kind": "reflection",
+    "section": "-",
+    "category": "length",
+    "reason": "verdict_length"
   }
 }

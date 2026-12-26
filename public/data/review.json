@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-23 13:59:37",
+  "updated_at": "2026-12-26 13:59:29",
   "empty": false,
-  "issue": "26147",
+  "issue": "26148",
   "snapshot_status": "ok",
   "authoritative": true,
-  "snapshot_hash": "613df7d2047ebb3dc8ae1bbf285a51448abe3db33871970f314c7ab8d9b93d39",
+  "snapshot_hash": "7b941a72c816ae38bd49e8e19ac0a6f7d75111971f4e087aecd84666997db0cd",
   "recommendation": {
     "strategy": "F-综合AI型",
     "front": [
-      5,
-      10,
-      17,
-      22,
+      3,
+      11,
+      19,
+      25,
       33
     ],
     "back": [
-      6,
-      9
+      7,
+      12
     ],
-    "score_total": 45.71,
+    "score_total": 31.57,
     "model_version": null
   },
   "reason": "本期推荐理由暂未生成（缺少可追溯的统计依据）。",
@@ -26,7 +26,7 @@
     "explanation_version": "1.1",
     "strategy_type": "unknown",
     "strategy": "F-综合AI型",
-    "target_issue": "26147",
+    "target_issue": "26148",
     "summary": "本期推荐理由暂未生成（缺少可追溯的统计依据）。",
     "factors": [],
     "generated_from": [],
@@ -35,15 +35,15 @@
   },
   "actual_result": {
     "front": [
-      2,
-      17,
-      18,
+      4,
+      10,
       23,
-      32
+      28,
+      33
     ],
     "back": [
-      5,
-      12
+      4,
+      9
     ]
   },
   "hit_count": {
@@ -57,7 +57,7 @@
     "amount": 0
   },
   "analysis": {
-    "sum_diff": 5,
+    "sum_diff": 7,
     "factor_review": {}
   },
   "next_adjustment": [
