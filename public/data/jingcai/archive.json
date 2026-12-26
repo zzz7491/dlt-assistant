@@ -4669,11 +4669,14 @@
           "spf_label": "主胜",
           "rq_pick": "0",
           "rq_label": "让负",
-          "score": null,
-          "spf_result": null,
-          "rq_result": null,
-          "spf_hit": null,
-          "rq_hit": null
+          "score": [
+            2,
+            0
+          ],
+          "spf_result": "3",
+          "rq_result": "3",
+          "spf_hit": true,
+          "rq_hit": false
         },
         "周六005": {
           "code": "周六005",
@@ -4825,11 +4828,14 @@
           "spf_label": "主胜",
           "rq_pick": "0",
           "rq_label": "让负",
-          "score": null,
-          "spf_result": null,
-          "rq_result": null,
-          "spf_hit": null,
-          "rq_hit": null
+          "score": [
+            2,
+            0
+          ],
+          "spf_result": "3",
+          "rq_result": "3",
+          "spf_hit": true,
+          "rq_hit": false
         },
         "周六005": {
           "code": "周六005",
@@ -4933,11 +4939,14 @@
           "spf_label": "主胜",
           "rq_pick": "3",
           "rq_label": "让胜",
-          "score": null,
-          "spf_result": null,
-          "rq_result": null,
-          "spf_hit": null,
-          "rq_hit": null
+          "score": [
+            4,
+            2
+          ],
+          "spf_result": "3",
+          "rq_result": "3",
+          "spf_hit": true,
+          "rq_hit": true
         },
         "周日001": {
           "code": "周日001",
@@ -5107,11 +5116,14 @@
           "spf_label": "主胜",
           "rq_pick": "3",
           "rq_label": "让胜",
-          "score": null,
-          "spf_result": null,
-          "rq_result": null,
-          "spf_hit": null,
-          "rq_hit": null
+          "score": [
+            4,
+            2
+          ],
+          "spf_result": "3",
+          "rq_result": "3",
+          "spf_hit": true,
+          "rq_hit": true
         },
         "周六002": {
           "code": "周六002",
@@ -5125,11 +5137,14 @@
           "spf_label": "主胜",
           "rq_pick": "0",
           "rq_label": "让负",
-          "score": null,
-          "spf_result": null,
-          "rq_result": null,
-          "spf_hit": null,
-          "rq_hit": null
+          "score": [
+            2,
+            0
+          ],
+          "spf_result": "3",
+          "rq_result": "3",
+          "spf_hit": true,
+          "rq_hit": false
         },
         "周六005": {
           "code": "周六005",
@@ -5341,11 +5356,14 @@
           "spf_label": "客胜",
           "rq_pick": "3",
           "rq_label": "让胜",
-          "score": null,
-          "spf_result": null,
-          "rq_result": null,
-          "spf_hit": null,
-          "rq_hit": null
+          "score": [
+            1,
+            0
+          ],
+          "spf_result": "3",
+          "rq_result": "3",
+          "spf_hit": false,
+          "rq_hit": true
         },
         "周六004": {
           "code": "周六004",
@@ -5359,11 +5377,14 @@
           "spf_label": "主胜",
           "rq_pick": "0",
           "rq_label": "让负",
-          "score": null,
-          "spf_result": null,
-          "rq_result": null,
-          "spf_hit": null,
-          "rq_hit": null
+          "score": [
+            2,
+            1
+          ],
+          "spf_result": "3",
+          "rq_result": "1",
+          "spf_hit": true,
+          "rq_hit": false
         },
         "周六008": {
           "code": "周六008",
@@ -5586,16 +5607,16 @@
         {
           "name": "稳健2串1",
           "codes": [
-            "周六016",
-            "周六007"
+            "周日006",
+            "周一002"
           ],
           "picks": [
             {
-              "code": "周六016",
+              "code": "周日006",
               "pick_label": "客胜"
             },
             {
-              "code": "周六007",
+              "code": "周一002",
               "pick_label": "客胜"
             }
           ],
@@ -5604,22 +5625,22 @@
         {
           "name": "进取3串1",
           "codes": [
-            "周六016",
-            "周六007",
-            "周六005"
+            "周日006",
+            "周一002",
+            "周日003"
           ],
           "picks": [
             {
-              "code": "周六016",
+              "code": "周日006",
               "pick_label": "客胜"
             },
             {
-              "code": "周六007",
+              "code": "周一002",
               "pick_label": "客胜"
             },
             {
-              "code": "周六005",
-              "pick_label": "主胜"
+              "code": "周日003",
+              "pick_label": "客胜"
             }
           ],
           "hit": null
