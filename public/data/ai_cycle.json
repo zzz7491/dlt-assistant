@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "game_id": "dlt",
-  "updated_at": "2026-12-26T13:59:36.339176+00:00",
+  "updated_at": "2026-12-27T08:10:56.945176+00:00",
   "analysis": {
     "status": "completed",
     "model": "qwen4:35b-a3b-local",
@@ -427,14 +427,6 @@
       "category": "length",
       "reason": "verdict_length"
     },
-    "run_failures": [
-      {
-        "at": "2026-12-26T14:00:28.460486+00:00",
-        "kind": "reflection",
-        "section": "-",
-        "category": "length",
-        "reason": "verdict_length"
-      }
-    ]
+    "run_failures": []
   }
 }
