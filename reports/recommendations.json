@@ -4825,11 +4825,11 @@
     "strategy": "A-均衡统计型",
     "idx": 0,
     "front": [
-      6,
+      1,
+      2,
       11,
-      24,
-      26,
-      29
+      17,
+      25
     ],
     "back": [
       9,
@@ -4842,15 +4842,15 @@
     "strategy": "B-冷热组合型",
     "idx": 0,
     "front": [
-      5,
       7,
+      9,
+      14,
       20,
-      24,
-      26
+      22
     ],
     "back": [
-      1,
-      7
+      7,
+      8
     ]
   },
   {
@@ -4863,7 +4863,7 @@
       11,
       22,
       25,
-      29
+      28
     ],
     "back": [
       7,
@@ -4876,29 +4876,29 @@
     "strategy": "D-综合评分型",
     "idx": 0,
     "front": [
+      3,
       12,
       14,
-      3,
       19,
-      27
+      20
     ],
     "back": [
-      8,
-      7
+      7,
+      8
     ],
-    "model_version": "C-2-D-v1",
-    "score_total": 41.39,
+    "model_version": "D-number-v2",
+    "score_total": 40.94,
     "basis": {
-      "heat": 15.71,
+      "heat": 15.86,
       "missing": 80.0,
-      "trend": 48.81,
+      "trend": 48.74,
       "inherit": 0.0,
       "structure": {
         "inherit_match": 56.26,
-        "odd_even_match": 35.9,
-        "big_small_match": 0.0,
-        "zone_match": 20.24,
-        "sum_span_match": 100.0
+        "odd_even_match": 30.5,
+        "big_small_match": 32.4,
+        "zone_match": 20.26,
+        "sum_span_match": 83.33
       }
     }
   },
@@ -4908,15 +4908,15 @@
     "strategy": "E-走势AI型",
     "idx": 0,
     "front": [
-      4,
-      10,
+      13,
       17,
       23,
-      28
+      24,
+      33
     ],
     "back": [
-      5,
-      9
+      9,
+      12
     ]
   },
   {
@@ -4925,14 +4925,14 @@
     "strategy": "F-综合AI型",
     "idx": 0,
     "front": [
-      6,
+      2,
       11,
-      24,
-      26,
-      29
+      14,
+      17,
+      25
     ],
     "back": [
-      3,
+      7,
       9
     ]
   }
