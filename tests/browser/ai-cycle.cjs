@@ -14,6 +14,12 @@ const fs=require('fs');
   });
   await page.goto('http://127.0.0.1:8878/',{waitUntil:'networkidle'});
   for(const id of ['ai-overview','ai-single','ai-compound','ai-review','ai-next']){
+    // Read the visible result after opening the real mobile disclosure.
+    if(id!=='ai-overview'){
+      const selector='#'+id+' > details > summary';
+      const toggle=page.locator(selector).filter({hasText:id==='ai-review'?'查看 AI 复盘详情':'点开看'});
+      await toggle.click({timeout:5000});
+    }
     const text=await page.locator('#'+id).innerText();
     if(!text.includes('本期依据真实数据'))throw Error('AI section not rendered: '+id);
   }

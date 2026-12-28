@@ -252,7 +252,16 @@ def main() -> int:
         print("⚠️ D1 查询无数据，保留现有文件")
         return 0
     payload = aggregate(draws, recs)
-    export(payload, args.output)
+    if export(payload, args.output):
+        try:
+            from pathlib import Path
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+            from src.dlt_structure import refresh
+            path = (Path("reports/dlt_structure.json") if args.output == DEFAULT_OUT
+                    else Path(args.output).with_suffix(".structure.json"))
+            print("DLT structure", refresh(draws, recs, path))
+        except Exception as exc:
+            print("::warning::DLT structure failed, retained previous report", type(exc).__name__)
     return 0
 
 

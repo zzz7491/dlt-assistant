@@ -1,14 +1,6 @@
-"""娱乐推荐算法：三种策略（仅娱乐，不预测中奖）。
-
-策略 A 均衡统计型：热号 + 冷号混合抽样，并强制奇偶平衡与大小平衡。
-策略 B 冷热组合型：前区约 60% 热号 + 40% 冷号。
-策略 C AI智能型：LLM 基于与 A/B 相同的统计口径直接出号（无密钥或调用失败则跳过该策略，不出号；用户 2026-10-20 指令：推荐必须全部是分析产出）。
-
-重要：本模块仅基于历史统计做娱乐性组合，绝不声称可以预测中奖。
-"""
+"""大乐透统计候选与 AI 综合。形态仅供描述，不强制分区、奇偶或大小比例。"""
 from __future__ import annotations
 
-import itertools
 import random
 from typing import Any
 
@@ -23,135 +15,33 @@ STRATEGY_LABELS: dict[str, str] = {
 }
 
 
-def _latest_review_improvement(target_issue: str | None, _path=None) -> str | None:
-    """读取最新 AI 复盘立下的改进要求（反思型复盘闭环）。
-
-    主数据源 public/data/ai_cycle.json 的 review.reflection.improvement；
-    P3（2026-11-17）起增加归档兜底：ai_cycle.json 的 review 缺失/未完成时，
-    改读同目录 ai_cycle_archive.json 中最新一条 completed 且带 improvement
-    的复盘——失败轮次不再静默丢掉改进要求。两处都无才返回 None
-    （fail-open，合成行为与无改进时完全一致）。"""
-    import json as _json
-    from pathlib import Path as _Path
-
-    path = _path or (_Path(__file__).resolve().parent.parent / "public" / "data" / "ai_cycle.json")
-    try:
-        data = _json.loads(path.read_text(encoding="utf-8"))
-        review = data.get("review") or {}
-        if review.get("status") == "completed":
-            improvement = ((review.get("reflection") or {}).get("improvement") or {}).get("text")
-            if improvement and str(review.get("issue", "")) < str(target_issue or ""):
-                return str(improvement)
-    except Exception:
-        pass
-    try:
-        archive = _json.loads(path.with_name("ai_cycle_archive.json").read_text(encoding="utf-8"))
-        best = None
-        for record in archive.get("reviews") or []:
-            if record.get("status") != "completed":
-                continue
-            text = ((record.get("reflection") or {}).get("improvement") or {}).get("text")
-            if text and str(record.get("issue", "")) < str(target_issue or ""):
-                if best is None or str(record["issue"]) > str(best["issue"]):
-                    best = record
-        if best is not None:
-            return str(((best.get("reflection") or {}).get("improvement") or {})["text"])
-    except Exception:
-        return None
-    return None
-
-
 def _norm(d: dict[int, float]) -> dict[int, float]:
     s = sum(d.values()) or 1.0
     return {k: v / s for k, v in d.items()}
 
 
-def _weighted_unique(pool: list[int], weights: dict[int, float], n: int, rng: random.Random) -> set[int]:
-    """按权重无放回抽取 n 个（权重全部为 0 时退化为均匀抽样），返回集合。"""
-    chosen: set[int] = set()
-    guard = 0
-    while len(chosen) < n and guard < 1000:
-        k = rng.choices(pool, weights=[weights.get(x, 0) for x in pool], k=1)[0]
-        chosen.add(k)
-        guard += 1
-    while len(chosen) < n:  # 极端兜底
-        chosen.add(rng.choice(pool))
-    return chosen
+def _ranked(analysis, zone, count, cold=False):
+    """Rank all numbers by evidence. No quotas or randomized tie breaking."""
+    overall = _norm(analysis[zone + "_freq"])
+    recent = _norm(analysis[zone + "_recent_freq"])
+    omission = _norm(analysis[zone + "_cur_omit"])
+    def score(n):
+        if cold:
+            # A number can rank highly by recent activity OR long absence.
+            return (0.6 * recent[n] + 0.4 * omission[n], overall[n])
+        return (0.5 * overall[n] + 0.5 * recent[n], recent[n])
+    return sorted(sorted(overall, key=score, reverse=True)[:count])
 
 
-def _balance(front: set[int], fmin: int, fmax: int, rng: random.Random, boundary: int = 18) -> list[int]:
-    """在不改变数量前提下，微调奇偶/大小分布，使其更均衡（奇 2~3、大 2~3）。"""
-    front = set(front)
-    pool = list(range(fmin, fmax + 1))
-    for _ in range(30):
-        odd = sum(1 for x in front if x % 2 == 1)
-        big = sum(1 for x in front if x >= boundary)
-        if odd in (2, 3) and big in (2, 3):
-            break
-        cand = list(front)
-        rng.shuffle(cand)
-        swapped = False
-        if odd > 3 or odd < 2:
-            for rm in cand:
-                opp = [x for x in pool if x not in front and (x % 2) != (rm % 2)]
-                if opp:
-                    front.discard(rm)
-                    front.add(rng.choice(opp))
-                    swapped = True
-                    break
-        elif big > 3 or big < 2:
-            for rm in cand:
-                opp = [x for x in pool if x not in front and (x >= boundary) != (rm >= boundary)]
-                if opp:
-                    front.discard(rm)
-                    front.add(rng.choice(opp))
-                    swapped = True
-                    break
-        if not swapped:
-            break
-    return sorted(front)
+def _strategy_balanced(analysis, cfg, rng):
+    """A balances long and short observations, never the shape of the ticket."""
+    return {"front": _ranked(analysis, "front", 5), "back": _ranked(analysis, "back", 2)}
 
 
-def _weighted_back(analysis: dict[str, Any], rng: random.Random) -> list[int]:
-    bmin, bmax = analysis["back_min"], analysis["back_max"]
-    bbase = _norm(analysis["back_freq"])
-    brec = _norm(analysis["back_recent_freq"])
-    w = {k: 0.5 * bbase.get(k, 0) + 0.5 * brec.get(k, 0) for k in range(bmin, bmax + 1)}
-    return sorted(_weighted_unique(list(range(bmin, bmax + 1)), w, 2, rng))
-
-
-def _strategy_balanced(analysis: dict[str, Any], cfg: dict[str, Any], rng: random.Random) -> dict[str, Any]:
-    """A 均衡统计型：热号+冷号混合，强制奇偶/大小平衡。"""
-    fmin, fmax = analysis["front_min"], analysis["front_max"]
-    hot = [k for k, _ in analysis["front_hot"]]
-    cold = [k for k, _ in analysis["front_cold"]]
-    fbase = _norm(analysis["front_freq"])
-    frec = _norm(analysis["front_recent_freq"])
-    w = {k: 0.5 * fbase.get(k, 0) + 0.5 * frec.get(k, 0) for k in range(fmin, fmax + 1)}
-    front: set[int] = set()
-    if hot:
-        front |= set(rng.sample(hot, min(2, len(hot))))
-    if cold:
-        front |= set(rng.sample(cold, min(2, len(cold))))
-    while len(front) < 5:
-        front |= _weighted_unique(list(range(fmin, fmax + 1)), w, 1, rng)
-    front = _balance(front, fmin, fmax, rng)
-    return {"front": front, "back": _weighted_back(analysis, rng)}
-
-
-def _strategy_hotcold(analysis: dict[str, Any], cfg: dict[str, Any], rng: random.Random) -> dict[str, Any]:
-    """B 冷热组合型：前区约 60% 热号 + 40% 冷号。"""
-    fmin, fmax = analysis["front_min"], analysis["front_max"]
-    hot = [k for k, _ in analysis["front_hot"]]
-    cold = [k for k, _ in analysis["front_cold"]]
-    front: set[int] = set()
-    if hot:
-        front |= set(rng.sample(hot, min(3, len(hot))))
-    if cold:
-        front |= set(rng.sample(cold, min(2, len(cold))))
-    while len(front) < 5:
-        front.add(rng.choice(list(range(fmin, fmax + 1))))
-    return {"front": sorted(front), "back": _weighted_back(analysis, rng)}
+def _strategy_hotcold(analysis, cfg, rng):
+    """B combines short-term activity and current omission without quotas."""
+    return {"front": _ranked(analysis, "front", 5, True),
+            "back": _ranked(analysis, "back", 2, True)}
 
 
 def _top_items(d: dict, n: int) -> list[dict[str, Any]]:
@@ -224,26 +114,12 @@ def _strategy_trend(recent_issues: list[dict[str, Any]] | None = None,
 
 def _strategy_scored(analysis: dict[str, Any], cfg: dict[str, Any], rng: random.Random,
                      stats: dict[str, Any] | None = None) -> dict[str, Any]:
-    """D 综合评分型（C-2-Step2）：C-1 四因素统计 + scorer 双层评分，遍历组合取 Top1。
-
-    流程：单号层评分（前区 Top15 / 后区 Top8）→ itertools 组合遍历 →
-          calculate_combination_score（结构分）→ 综合分 = single×单号均分 + combo×结构分 → 排序取 Top。
-
-    仅依赖 scorer 与 stats（C-1 统计输出 + prev_issue）；A/B/C 策略零影响。
-    权重全部来自 config settings.yaml（recommend.weights），inherit 硬上限 15%（scorer clamp 双保险）。
-    返回：{"front", "back", "model_version", "score_total", "factors", "basis"}。
-    """
+    """D ranks the entire field by number score. Structure is descriptive only."""
     from .scorer import calculate_number_score, calculate_combination_score, normalize_score
 
     w_cfg = (cfg.get("recommend") or {}).get("weights") or {}
     num_w = w_cfg.get("number")
     combo_w = w_cfg.get("combo")
-    svc = w_cfg.get("single_vs_combo") or {}
-    w_single = float(svc.get("single", 0.7))
-    w_combo = float(svc.get("combo", 0.3))
-    top_front = int(w_cfg.get("top_front", 15))
-    top_back = int(w_cfg.get("top_back", 8))
-
     stats = stats or {}
     overlap = stats.get("overlap")
     temperature = stats.get("temperature") or {}
@@ -270,31 +146,15 @@ def _strategy_scored(analysis: dict[str, Any], cfg: dict[str, Any], rng: random.
         scored.sort(key=lambda x: x["score_total"], reverse=True)
         return scored
 
-    front_top = pool_scores(1, 35, "front")[:top_front]
-    back_top = pool_scores(1, 12, "back")[:top_back]
-    if not front_top or not back_top:  # 防御：统计缺失时不出号（调用方跳过该策略）
-        return None
-
-    fnums = [s["number"] for s in front_top]
-    bnums = [s["number"] for s in back_top]
-    fmap = {s["number"]: s["score_total"] for s in front_top}
-    bmap = {s["number"]: s["score_total"] for s in back_top}
+    front_top = pool_scores(1, 35, "front")[:5]
+    back_top = pool_scores(1, 12, "back")[:2]
+    combo = {"front": sorted(s["number"] for s in front_top),
+             "back": sorted(s["number"] for s in back_top)}
+    total = normalize_score(sum(s["score_total"] for s in front_top + back_top) / 7)
+    cs = calculate_combination_score(combo, overlap, structure, stats.get("sum_span"),
+                                     prev_front, prev_back, weights=combo_w)
     ffactors = {s["number"]: s["factors"] for s in front_top}
     bfactors = {s["number"]: s["factors"] for s in back_top}
-
-    scored_combos: list[tuple[float, dict[str, Any], dict[str, Any]]] = []
-    for fc in itertools.combinations(fnums, 5):
-        for bc in itertools.combinations(bnums, 2):
-            combo = {"front": list(fc), "back": list(bc)}
-            cs = calculate_combination_score(combo, overlap, structure,
-                                             stats.get("sum_span"),
-                                             prev_front, prev_back, weights=combo_w)
-            avg_single = (sum(fmap[n] for n in fc) + sum(bmap[n] for n in bc)) / 7.0
-            total = normalize_score(w_single * avg_single + w_combo * cs["score_total"])
-            scored_combos.append((total, combo, cs))
-
-    scored_combos.sort(key=lambda x: (-x[0], x[1]["front"], x[1]["back"]))
-    total, combo, cs = scored_combos[0]
 
     def mean_factor(key: str) -> float:
         vals = [ffactors[n][key] for n in combo["front"]] + [bfactors[n][key] for n in combo["back"]]
@@ -303,7 +163,7 @@ def _strategy_scored(analysis: dict[str, Any], cfg: dict[str, Any], rng: random.
     return {
         "front": combo["front"],
         "back": combo["back"],
-        "model_version": "C-2-D-v1",
+        "model_version": "D-number-v2",
         "score_total": total,
         "factors": cs["factors"],
         "basis": {
@@ -359,13 +219,23 @@ def recommend(analysis: dict[str, Any], cfg: dict[str, Any],
     ]
     synth = None
     if len(views) >= 2:
+        from .dlt_structure import ACTIVE_REVIEW
+        review = ACTIVE_REVIEW.get()
+        if review and review["target"] != str(target_issue):
+            raise ValueError("stale DLT review")
         try:
             from .common import ai_pick as _ai_pick
             r = _ai_pick.synthesize("dlt", str(target_issue or ""), views,
-                                    guidance=_latest_review_improvement(target_issue))
-            if r:
-                synth = {"front": r["front"], "back": r["back"]}
-        except Exception:
-            synth = None
+                                    guidance=(review or {}).get("text"))
+        except Exception as exc:
+            print("DLT synthesis unavailable", type(exc).__name__)
+            r = None
+        if r and review:
+            from .dlt_weights import blend
+            synth, evidence = blend(views, r, review["scorecard"])
+            review["decision"] = {"method": "weighted-v1", "proposal": r,
+                                  "result": synth, "evidence": evidence, "inputs": views}
+        elif r:
+            synth = {"front": r["front"], "back": r["back"]}
     out["F"] = [synth] if synth else []
     return out

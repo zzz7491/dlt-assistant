@@ -147,7 +147,7 @@ def _load_published_store(path: str) -> dict[str, Any]:
 
 
 def _build_primary_explanation(primary: dict[str, Any], history_data: Any,
-                               recent_window: int = 50) -> dict[str, Any] | None:
+                               recent_window: int = 50, candidates=None) -> dict[str, Any] | None:
     """P1-2：为唯一 primary 生成确定性 explanation（惰性导入 src.explanation，失败安全）。
 
     输入：primary 记录（strategy/front/back/basis/factors/model_version/score_total/target_issue）
@@ -158,6 +158,7 @@ def _build_primary_explanation(primary: dict[str, Any], history_data: Any,
         from .explanation import build_explanation  # 惰性导入，不强制顶层依赖
         issues = (history_data or {}).get("issues") if isinstance(history_data, dict) else None
         return build_explanation(
+            candidates=candidates,
             strategy=primary.get("strategy"),
             front=primary.get("front") or [],
             back=primary.get("back") or [],
@@ -800,7 +801,7 @@ def publish(*, rec_path: str = "reports/recommendations.json",
             primary["reason"] = frozen_snapshot.get("reason")
         else:
             # P1-2：用真实历史数据为该 primary 生成确定性 explanation（不改 numbers/score/is_primary）。
-            expl = _build_primary_explanation(primary, _load_json(history_path), recent_window=recent_window)
+            expl = _build_primary_explanation(primary, _load_json(history_path), recent_window=recent_window, candidates=recs)
             primary["explanation"] = expl                      # 仅新增加法字段，供快照冻结 + 前端展示
             primary["reason"] = primary.get("reason") or (expl.get("summary") if expl else None)
         snap = build_snapshot(primary, published_at=_now())
