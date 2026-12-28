@@ -8,8 +8,8 @@ from datetime import date
 from pathlib import Path
 
 SNAPSHOTS = Path(__file__).resolve().parents[1] / "public/data/published_recommendations.json"
-POLICY = ("前后区连号、三连及更长连号、两组连号、同尾、聚集和极端奇偶大小均合法。"
-          "不得因间距小而拆散候选，不要求均匀分布，也不强制凑连号或补齐历史比例。"
+POLICY = ("允许前区全小、全大、全奇、全偶、同区集中、同尾、两组连号、二连、三连、四连、五连及后区连号。禁止按区分配名额。"
+          "依据给出的统计证据选取，不得纯随机。不得因间距小而拆散候选，不要求均匀分布，也不强制凑连号或补齐历史比例。"
           "结构频率仅用于检查选择偏差，不能推断下一期。")
 
 
@@ -35,7 +35,7 @@ def features(pair, previous=()):
         "run5": longest == 5, "two_groups": sum(v >= 2 for v in runs.values()) >= 2,
         "back_run": back[1] == back[0] + 1,
         "same_tail": len({n % 10 for n in front}) < 5,
-        "odd": sum(n % 2 for n in front), "large": sum(n > 18 for n in front),
+        "odd": sum(n % 2 for n in front), "large": sum(n >= 18 for n in front),
         "sum": sum(front), "span": front[-1] - front[0],
         "cluster": max(Counter((n-1)//12 for n in front).values()),
         "repeat": len(set(front) & set(previous)) if previous else None,

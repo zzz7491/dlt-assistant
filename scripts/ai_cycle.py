@@ -8,7 +8,7 @@ import os
 import re
 import time
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 import requests
@@ -564,6 +564,51 @@ def compute_causes(record):
         causes.append({'code': 'no_major_cause',
                        'text': f'无显著结构性错因：前区命中{fh}个、后区命中{bh}个，偏差不在预设结构类别内。'})
     return {'front_hits': fh, 'back_hits': bh, 'causes': causes}
+
+
+# Legacy archive helpers; not used for new decisions.
+def validate_reflection(raw, allowed_numbers):
+    """校验模型反思产出：字段/长度/禁用表述/数字必须来自核算证据。"""
+    if not isinstance(raw, dict) or set(raw) != {'improvement', 'verdict'}:
+        raise ValueError('reflection_keys')
+    imp, ver = raw['improvement'], raw['verdict']
+    if not isinstance(imp, str) or not 12 <= len(imp) <= 160:
+        raise ValueError('improvement_length')
+    if not isinstance(ver, str) or len(ver) > 220:
+        raise ValueError('verdict_length')
+    for text in (imp, ver):
+        if re.search(r'[%％]|保证中奖|必中奖|稳赚|稳中|精准预测|提高中奖概率|提升中奖概率', text):
+            raise ValueError('reflection_promise')
+        for pattern in FORBIDDEN:
+            if re.search(pattern, text):
+                raise ValueError('reflection_forbidden')
+        for token in re.findall(r'[0-9]+(?:\.[0-9]+)?', text):
+            if Decimal(token) not in allowed_numbers:
+                raise ValueError('reflection_unverified_numeric')
+    return {'improvement': imp, 'verdict': ver}
+
+
+def resolve_prior_reflection(archive, issue, published_at):
+    """找出本期冻结推荐实际遵循的上期改进（按时间戳判定，避免期号推算出错）。
+
+    候选 = 归档中已带 reflection.improvement 的其他期复盘；本期快照
+    published_at 之前生成的最新一条即为被遵循的那条。时间信息缺失时
+    退化为期号最大的一条。"""
+    cands = [r for r in archive.get('reviews', [])
+             if str(r.get('issue')) != str(issue)
+             and ((r.get('reflection') or {}).get('improvement') or {}).get('text')]
+    if not cands:
+        return None
+    if published_at:
+        try:
+            pub = datetime.fromisoformat(str(published_at)).replace(tzinfo=timezone(timedelta(hours=8)))
+            elig = [r for r in cands
+                    if datetime.fromisoformat(r['reflection']['generated_at']) < pub]
+            if elig:
+                return max(elig, key=lambda r: r['reflection']['generated_at'])
+        except Exception:
+            pass
+    return max(cands, key=lambda r: str(r['issue']))
 
 
 def request_reflection(record, prior=None):

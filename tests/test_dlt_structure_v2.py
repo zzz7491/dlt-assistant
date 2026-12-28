@@ -120,3 +120,32 @@ class TestStructure(unittest.TestCase):
                     prompt = post.call_args.kwargs["payload"]["messages"][-1]["content"]
                     self.assertIn(review["text"], prompt)
                     self.assertIn(ds.POLICY, prompt)
+
+    def test_concentrated_shapes_survive(self):
+        from src import recommender as rec
+        from collections import Counter
+        for front in ([1, 2, 3, 4, 5], [31, 32, 33, 34, 35], [1, 3, 5, 7, 9],
+                      [22, 24, 26, 28, 30], [5, 6, 7, 8, 22], [5, 6, 17, 18, 27]):
+            shape = dict(front=front, back=[11, 12])
+            data = {}
+            for zone, limit in (("front", 35), ("back", 12)):
+                for name in ("freq", "recent_freq", "cur_omit"):
+                    data[zone+"_"+name] = {n: int(n in shape[zone]) for n in range(1, limit+1)}
+            self.assertEqual(rec._strategy_balanced(data, {}, None), shape)
+            self.assertEqual(rec._strategy_hotcold(data, {}, None), shape)
+            self.assertEqual(ai_pick._validate("dlt", shape), shape)
+            def score(n, *args, **kwargs):
+                return {"number": n, "score_total": 90 if n in front else 10,
+                        "factors": Counter()}
+            with patch("src.scorer.calculate_number_score", side_effect=score):
+                self.assertEqual(rec._strategy_scored(data, {}, None, {})["front"], front)
+
+    def test_only_matched_candidates_explain_f(self):
+        from src.publisher import _build_primary_explanation
+        primary = dict(PICK, strategy="F-AI", target_issue="26149")
+        peers = [dict(PICK, strategy="D-x", target_issue="26149"),
+                 dict(PICK, strategy="A-x", target_issue="26148")]
+        expl = _build_primary_explanation(primary, {"issues": [DRAW]}, candidates=peers)
+        self.assertEqual(expl["reason_status"], "ok")
+        self.assertIn("03（D）", expl["factors"][0]["detail"])
+        self.assertNotIn("A", expl["factors"][0]["detail"])

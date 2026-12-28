@@ -170,7 +170,9 @@ def calculate_combination_score(combo: dict[str, list[int]],
         if structure_stats:
             dist = structure_stats.get(key_prefix, {}) or {}
         s = sum(float(v) for v in dist.values()) or 1.0
-        return normalize_score(float(dist.get(f"奇{odd}:偶{total_c - odd}", 0.0)) / s * 100.0)
+        label = (f"大{odd}:小{total_c - odd}" if key_prefix == "big_small"
+                 else f"奇{odd}:偶{total_c - odd}")
+        return normalize_score(float(dist.get(label, 0.0)) / s * 100.0)
 
     odd = sum(1 for x in front if x % 2 == 1)
     odd_even_match = _shape_match("odd_even", odd, 5)

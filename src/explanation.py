@@ -7,7 +7,7 @@
   - 描述「算法为何构造出这组候选」，绝不描述「这些号码会中奖」。
     不暗示预测确定性，不出现 建设中/开发中/待完善/TODO/coming soon。
   - 按策略真实逻辑分类：
-      A balanced_statistical（热冷混合 + 奇偶/大小均衡）
+      A balanced_statistical（长短窗口频率）
       B hot_cold_mix（热冷组合）
       C ai_pick（AI 基于历史统计摘要直接出号——如实标注其统计输入，不虚构模型推理过程）
       D scored（综合评分——基于记录自带的 basis/factors）
@@ -32,6 +32,7 @@ _STRATEGY_TYPE = {
     "A": "balanced_statistical",
     "B": "hot_cold_mix",
     "D": "scored",
+    "F": "ai_synthesis",
 }
 
 DISCLAIMER = "本解释仅描述内部算法如何构造候选组合，不代表任何号码会中奖，亦不构成预测。"
@@ -123,7 +124,7 @@ def build_explanation(*, strategy: Any, front: list[int], back: list[int],
                       factors: dict[str, Any] | None = None,
                       model_version: Any = None,
                       score_total: Any = None,
-                      target_issue: Any = None) -> dict[str, Any]:
+                      candidates=None, target_issue: Any = None) -> dict[str, Any]:
     """生成该推荐记录的确定性 explanation。
 
     history 为空 → reason_status="unavailable"（前端显示中性占位，不编造）。
@@ -158,7 +159,23 @@ def build_explanation(*, strategy: Any, front: list[int], back: list[int],
     obs_f = _observed(issues, front, "front", recent_window)
     obs_b = _observed(issues, back, "back", recent_window)
 
-    if stype == "ai_pick":
+    if stype == "ai_synthesis":
+        peers = [r for r in (candidates or []) if str(r.get("target_issue")) == str(target_issue)
+                 and str(r.get("strategy")).split("-")[0] in tuple("ABCDE")
+                 and "纯随机" not in str(r.get("strategy"))]
+        result["summary"] = ("综合各路候选和已开奖数据选取。下列记录可核对每个号码的候选来源与历史表现，"
+                             "未在其他候选中出现的号码单独标明。")
+        for zone, label, obs in (("front", "前区", obs_f), ("back", "后区", obs_b)):
+            origins = {str(n): sorted({r["strategy"].split("-")[0] for r in peers
+                                      if n in (r.get(zone) or [])}) for n in obs["freq"]}
+            detail = "；".join(f"{int(n):02d}（{'、'.join(names) or '无同号候选'}）"
+                              for n, names in origins.items())
+            result["factors"].append(_factor("support", label + "同期候选", detail, origins))
+            detail = "；".join(f"{n:02d} 出现{v}次、遗漏{obs['omit'][n]}期"
+                              for n, v in obs["freq"].items())
+            result["factors"].append(_factor("frequency", f"{label}近{obs['window']}期频次与当前遗漏",
+                                             detail, {"freq": obs["freq"], "omit": obs["omit"]}))
+    elif stype == "ai_pick":
         # C-AI智能型：如实说明 AI 基于历史统计摘要直接出号，
         # 不虚构模型内部的推理过程。
         result["summary"] = (
@@ -179,8 +196,7 @@ def build_explanation(*, strategy: Any, front: list[int], back: list[int],
     elif stype == "balanced_statistical":
         hf, hb = len(obs_f["in_hot"]), len(obs_b["in_hot"])
         result["summary"] = (
-            f"均衡统计型：依据近 {obs_f['window']} 期频率与遗漏，前区混合热号 {hf} 个、"
-            f"冷号 {len(obs_f['in_cold'])} 个并强制奇偶/大小均衡后生成；"
+            "长期和近期相对频率各占一半，按单号得分选取。"
             f"本组前区 {_summarize_structure(obs_f, 'front')}。"
         )
         result["factors"] = [
@@ -190,9 +206,9 @@ def build_explanation(*, strategy: Any, front: list[int], back: list[int],
             _factor("frequency", "频率依据",
                     "前区号码取自近期基础频率与近期频率加权（0.5/0.5）的候选池。",
                     {"front_freq": obs_f["freq"]}),
-            _factor("balance", "奇偶/大小均衡",
+            _factor("balance", "奇偶与大小",
                     f"前区奇偶比 {obs_f['odd_even'][0]}:{obs_f['odd_even'][1]}、"
-                    f"大小比 {obs_f['big_small'][0]}:{obs_f['big_small'][1]}（算法强制均衡到 2~3）。",
+                    f"大小比 {obs_f['big_small'][0]}:{obs_f['big_small'][1]}（仅描述，不做配平）。",
                     {"front_odd_even": obs_f["odd_even"], "front_big_small": obs_f["big_small"]}),
             _factor("structure", "结构分布",
                     f"前区和值 {obs_f['sum']}、跨度 {obs_f['span']}。",
@@ -200,13 +216,13 @@ def build_explanation(*, strategy: Any, front: list[int], back: list[int],
         ]
     elif stype == "hot_cold_mix":
         result["summary"] = (
-            f"冷热组合型：前区约 60% 热号 + 40% 冷号构造；"
+            f"冷热组合型：近期相对频率和当前相对遗漏分别占 60% 和 40%；"
             f"本组前区命中当前窗口热号 {len(obs_f['in_hot'])} 个、冷号 {len(obs_f['in_cold'])} 个，"
             f"{_summarize_structure(obs_f, 'front')}。"
         )
         result["factors"] = [
             _factor("hot_cold", "热冷组合",
-                    f"前区约 60% 热号 / 40% 冷号（按近 {obs_f['window']} 期频率与遗漏界定）。",
+                    f"按单号加权分排序，不设冷热名额（按近 {obs_f['window']} 期频率与遗漏界定）。",
                     {"front_hot": obs_f["in_hot"], "front_cold": obs_f["in_cold"], "window": obs_f["window"]}),
             _factor("frequency", "频率依据",
                     "热号/冷号判定基于近期出现次数与当前遗漏。",
@@ -229,7 +245,7 @@ def build_explanation(*, strategy: Any, front: list[int], back: list[int],
             parts.append(f"sum_span_match={struct_sum}")
         basis_txt = ("，".join(parts) if parts else "综合评分")
         result["summary"] = (
-            f"综合评分型：对单号（热/遗漏/趋势/继承）与组合（结构/和值跨度）双层评分后取 Top1；"
+            f"综合评分型：按单号热度、遗漏、趋势与继承评分选取，结构仅作描述；"
             f"本组关键依据：{basis_txt}。"
             + (f"（模型 {model_version}，评分 {score_total}）" if model_version else "")
         )
@@ -252,6 +268,8 @@ def build_explanation(*, strategy: Any, front: list[int], back: list[int],
     result["generated_from"] = [
         "dlt_history.json", f"window={obs_f['window']}", f"strategy_type={stype}",
     ]
+    if stype == "ai_synthesis":
+        result["generated_from"].append("recommendations.json")
     if stype == "scored":
         result["generated_from"].extend(["basis", "factors"])
     result["reason_status"] = "ok"

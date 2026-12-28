@@ -575,6 +575,9 @@ def synthesize(game_id: str, target_issue: str, picks: list[dict],
     for p in usable:
         label = str(p["strategy"])
         note = _METHOD_NOTES.get(label.split("-")[0].strip().upper(), "")
+        if game_id == "dlt":
+            note = {"A": "长期与近期相对频率各半", "B": "近期相对频率与当前遗漏加权",
+                    "D": "按单号得分排序，结构不参与筛选"}.get(label.split("-")[0], note)
         lines.append(f"- {label}（{note}）：{_pick_text(p)}")
     rule = RULES[game_id]
     balance = "同时保持结构均衡（和值、跨度、奇偶、区间分布合理）。"

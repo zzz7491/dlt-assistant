@@ -319,10 +319,22 @@ class TestOutOrderPublish(unittest.TestCase):
 class TestImmutableReference(unittest.TestCase):
     """26112 / 26113 reference: hash must match expected."""
 
+    # Retired pure-random rows were deliberately removed from the site.
+    # Exact unmodified reference from f90f118a2b5ec7793e4bd1f780e3209ee02fcff0.
+    ARCHIVE = ROOT / "tests/fixtures/dlt-retired-26112-26113.json"
+
+    def test_current_store_integrity(self):
+        rows = _load(ROOT / "public/data/published_recommendations.json")["items"]
+        self.assertTrue(rows)
+        self.assertEqual(len(rows), len({r["issue"] for r in rows}))
+        for row in rows:
+            self.assertNotIn("纯随机", row["primary_strategy"])
+            self.assertEqual(snapshot_hash(row), row["snapshot_hash"])
+
     def test_20_26112_hash_reference(self):
-        """The 26112 snapshot in public/data/published_recommendations.json must
+        """The 26112 snapshot in the frozen test archive must
         have the exact expected hash (reference check, read-only)."""
-        store = _load(ROOT / "public" / "data" / "published_recommendations.json")
+        store = _load(self.ARCHIVE)
         for s in store["items"]:
             if s["issue"] == "26112":
                 self.assertEqual(snapshot_hash(s), EXPECTED_26112_HASH)
@@ -330,10 +342,10 @@ class TestImmutableReference(unittest.TestCase):
                 self.assertEqual(s["numbers"]["back"], [4, 7])
                 break
         else:
-            self.fail("26112 snapshot not found in published store")
+            self.fail("26112 snapshot not found in archive")
 
     def test_21_26113_hash_reference(self):
-        store = _load(ROOT / "public" / "data" / "published_recommendations.json")
+        store = _load(self.ARCHIVE)
         for s in store["items"]:
             if s["issue"] == "26113":
                 # hash must be non-empty and stable
@@ -344,7 +356,7 @@ class TestImmutableReference(unittest.TestCase):
                 self.assertEqual(h, s["snapshot_hash"])
                 break
         else:
-            self.fail("26113 snapshot not found in published store")
+            self.fail("26113 snapshot not found in archive")
 
 
 class TestPublishFunction(unittest.TestCase):
