@@ -14,6 +14,9 @@ const fs=require('fs');
   });
   await page.goto('http://127.0.0.1:8878/',{waitUntil:'networkidle'});
   for(const id of ['ai-overview','ai-single','ai-compound','ai-review','ai-next']){
+    // Read the visible result after opening the real mobile disclosure.
+    const toggle=page.locator('#'+id+' > details:not([open]) > summary').first();
+    if(await toggle.count()) await toggle.click();
     const text=await page.locator('#'+id).innerText();
     if(!text.includes('本期依据真实数据'))throw Error('AI section not rendered: '+id);
   }

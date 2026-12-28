@@ -149,3 +149,30 @@ class TestStructure(unittest.TestCase):
         self.assertEqual(expl["reason_status"], "ok")
         self.assertIn("03（D）", expl["factors"][0]["detail"])
         self.assertNotIn("A", expl["factors"][0]["detail"])
+
+    def test_dynamic_votes_by_zone(self):
+        from src.dlt_weights import scorecard, blend
+        rows = [dict(PICK, strategy="A-x", target_issue="26148", idx=0),
+                dict(DRAW, strategy="D-x", target_issue="26148", idx=0)]
+        with TemporaryDirectory() as folder:
+            path = Path(folder)
+            prior = {"strategies": [{"strategy": "D-x", "recent": [
+                {"issue": "26148", "hits": 0, "hits_sub": 0},
+                {"issue": "26149", "hits": 5, "hits_sub": 2}]}]}
+            (path/"strategy_reviews.json").write_text(json.dumps(prior))
+            (path/"recommendations.json").write_text(json.dumps(rows))
+            actual = ds.ticket(dict(DRAW, back=PICK["back"]))
+            scores = scorecard({26148: actual}, path)
+            self.assertEqual(scores["D"]["n"], 1)
+            self.assertEqual(scores["D"]["latest_hits"], [5, 0])
+            self.assertEqual(scores["A"]["accuracy"], [0.2, 1])
+            self.assertEqual(scores["C"]["n"], 0)
+            # Disjoint AI proposal isolates the effect of the dynamic weights.
+            neutral = {"front": [15, 16, 17, 18, 20], "back": [1, 2]}
+            result, evidence = blend(rows, neutral, scores)
+            self.assertGreater(evidence["front"]["weights"]["D"], .5)
+            self.assertGreater(evidence["back"]["weights"]["A"], .5)
+            self.assertNotIn("F", evidence["front"]["weights"])
+            self.assertEqual(result["front"], DRAW["front"])
+            self.assertEqual(result["back"], PICK["back"])
+            self.assertEqual(result, blend(rows[::-1], neutral, scores)[0])

@@ -219,14 +219,23 @@ def recommend(analysis: dict[str, Any], cfg: dict[str, Any],
     ]
     synth = None
     if len(views) >= 2:
+        from .dlt_structure import ACTIVE_REVIEW
+        review = ACTIVE_REVIEW.get()
+        if review and review["target"] != str(target_issue):
+            raise ValueError("stale DLT review")
         try:
             from .common import ai_pick as _ai_pick
-            from .dlt_structure import ACTIVE_REVIEW
             r = _ai_pick.synthesize("dlt", str(target_issue or ""), views,
-                                    guidance=(ACTIVE_REVIEW.get() or {}).get("text"))
-            if r:
-                synth = {"front": r["front"], "back": r["back"]}
-        except Exception:
-            synth = None
+                                    guidance=(review or {}).get("text"))
+        except Exception as exc:
+            print("DLT synthesis unavailable", type(exc).__name__)
+            r = None
+        if r and review:
+            from .dlt_weights import blend
+            synth, evidence = blend(views, r, review["scorecard"])
+            review["decision"] = {"method": "weighted-v1", "proposal": r,
+                                  "result": synth, "evidence": evidence, "inputs": views}
+        elif r:
+            synth = {"front": r["front"], "back": r["back"]}
     out["F"] = [synth] if synth else []
     return out

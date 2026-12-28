@@ -88,7 +88,9 @@ def preflight(history, target, path=SNAPSHOTS):
             a, b = (sum(row[key] for row in rows) for rows in (picks, results))
             summary.append(f"{label}推荐{a}、实际{b}。")
     summary.append("只检查选择偏差，不根据上期得失追补或排斥号码。")
-    return {"version": "math-v2", "issue": str(latest), "target": str(target),
+    from .dlt_weights import scorecard
+    scores = scorecard(draws, path.parent)
+    return {"scorecard": scores, "version": "math-v2", "issue": str(latest), "target": str(target),
             "snapshot_hash": frozen[latest]["snapshot_hash"], "front_hits": fh,
             "back_hits": bh, "distances": distances, "text": "".join(summary)}
 
@@ -98,11 +100,16 @@ def reviewed(history, target, folder=Path("reports/dlt_reviews"), path=SNAPSHOTS
     review = preflight(history, target, path)
     folder.mkdir(parents=True, exist_ok=True)
     dest = folder / (str(int(target)) + ".json")
-    atomic_json(review, dest)
+    locked = any(str(s["issue"]) == str(target) for s in
+                 json.loads(path.read_text(encoding="utf-8"))["items"])
+    if not locked:
+        atomic_json(review, dest)
     print("DLT review before selection", review["text"])
     token = ACTIVE_REVIEW.set(review)
     try:
         yield review
+        if not locked:
+            atomic_json(review, dest)
     finally:
         ACTIVE_REVIEW.reset(token)
 

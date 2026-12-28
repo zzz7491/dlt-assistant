@@ -163,7 +163,7 @@ def build_explanation(*, strategy: Any, front: list[int], back: list[int],
         peers = [r for r in (candidates or []) if str(r.get("target_issue")) == str(target_issue)
                  and str(r.get("strategy")).split("-")[0] in tuple("ABCDE")
                  and "纯随机" not in str(r.get("strategy"))]
-        result["summary"] = ("综合各路候选和已开奖数据选取。下列记录可核对每个号码的候选来源与历史表现，"
+        result["summary"] = ("依据最近十期已开奖表现，前后区分别给各路候选加权，AI 合成意见占一份平均权重。下列记录可核对每个号码的候选来源与历史表现，"
                              "未在其他候选中出现的号码单独标明。")
         for zone, label, obs in (("front", "前区", obs_f), ("back", "后区", obs_b)):
             origins = {str(n): sorted({r["strategy"].split("-")[0] for r in peers
@@ -171,10 +171,14 @@ def build_explanation(*, strategy: Any, front: list[int], back: list[int],
             detail = "；".join(f"{int(n):02d}（{'、'.join(names) or '无同号候选'}）"
                               for n, names in origins.items())
             result["factors"].append(_factor("support", label + "同期候选", detail, origins))
-            detail = "；".join(f"{n:02d} 出现{v}次、遗漏{obs['omit'][n]}期"
+            trail = {str(n): [str(d["issue"]) for d in issues[-obs["window"]:]
+                               if d.get("issue") and n in (d.get(zone) or [])][-3:]
+                     for n in obs["freq"]}
+            detail = "；".join(f"{n:02d} 出现{v}次，当前遗漏{obs['omit'][n]}期"
+                              + ("，近期见于" + "、".join(trail[str(n)]) + "期" if trail[str(n)] else "")
                               for n, v in obs["freq"].items())
             result["factors"].append(_factor("frequency", f"{label}近{obs['window']}期频次与当前遗漏",
-                                             detail, {"freq": obs["freq"], "omit": obs["omit"]}))
+                                             detail, {"freq": obs["freq"], "omit": obs["omit"], "trail": trail}))
     elif stype == "ai_pick":
         # C-AI智能型：如实说明 AI 基于历史统计摘要直接出号，
         # 不虚构模型内部的推理过程。
