@@ -1,4 +1,4 @@
-"""每日编排入口：抓取 -> 保存 -> 分析 -> 推荐 -> 报告 ->（可选）图表/通知。
+"""每日编排入口：抓取 -> 保存 -> 分析 -> 复盘 -> 推荐 -> 报告 ->（可选）图表/通知。
 
 用法：
   每日定时（容器内 cron）： python -m src.scheduler
@@ -52,6 +52,39 @@ def run_once(config_path: str = "config/settings.yaml") -> dict:
     analysis = analyze(recent, cfg)
     print("分析完成")
 
+    rec_cfg = cfg["recommend"]
+    # 2.1) 先验证、回测和复盘历史记录，再生成新一期候选。
+    val_cfg = cfg.get("validate", {})
+    validation_summary: dict[str, Any] | None = None
+    if val_cfg.get("enabled"):
+        try:
+            from .validator import validate as run_validate
+            vr = run_validate(rec_cfg["log_path"], db_path, val_cfg.get("report_path", "reports/validation_report.md"))
+            validation_summary = vr.get("summary")
+        except Exception as e:
+            print(f"[validator] 验证失败（已跳过）：{e}")
+
+    # 2.2) 推荐回测（C-2-Step3：命中统计/策略表现/因素有效性 → backtest_summary.json；失败不阻断）
+    if val_cfg.get("enabled", True):
+        try:
+            from .backtest import run_backtest
+            bt = run_backtest(rec_cfg["log_path"], db_path,
+                              val_cfg.get("backtest_path", "reports/backtest_summary.json"))
+            print(f"[backtest] 回测完成：已验证 {bt['total_periods']} 期")
+        except Exception as e:
+            print(f"[backtest] 回测失败（已跳过）：{e}")
+
+    # 2.3) 推荐复盘（C-2-Step4：单期复盘/因素三态/策略排行 → reflection_report.json；失败不阻断）
+    if val_cfg.get("enabled", True):
+        try:
+            from .reflection import run_reflect
+            bt_path = val_cfg.get("backtest_path", "reports/backtest_summary.json")
+            rf = run_reflect(rec_cfg["log_path"], db_path, bt_path,
+                             val_cfg.get("reflection_path", "reports/reflection_report.json"))
+            print(f"[reflection] 复盘完成：{len(rf['periods'])} 期已复盘")
+        except Exception as e:
+            print(f"[reflection] 复盘失败（已跳过）：{e}")
+
     # 3) 娱乐推荐（A/B/C 三策略 + D 综合评分型）
     stats = {
         "overlap": analyze_previous_overlap(issues),
@@ -61,7 +94,6 @@ def run_once(config_path: str = "config/settings.yaml") -> dict:
         "sum_span": analyze_sum_span(issues),
         "prev_issue": issues[-1] if issues else None,
     }
-    rec_cfg = cfg["recommend"]
 
     # P4-1 deterministic RNG (STEP 6 minimal patch):
     # Compute target_issue up front. When the production seed is None, inject a
@@ -70,20 +102,22 @@ def run_once(config_path: str = "config/settings.yaml") -> dict:
     # (research/tests) is preserved unchanged (STEP 8 backward compat).
     # Fail-closed: if the latest issue is missing the exception propagates — we
     # never silently fall back to a nondeterministic seed (STEP 14).
-    latest_issue = int(db["issues"][-1]["issue"])
+    latest_issue = int(issues[-1]["issue"])
     target_issue = next_issue(latest_issue)
     if rec_cfg.get("seed") is None:
         rec_cfg["seed"] = publication_seed(target_issue)
 
-    recommendations = recommend(
-        analysis, cfg, stats=stats,
-        # C-AI智能型用最近10期（其内部自行截取）；E-走势AI型看最近300期走势图
-        recent_issues=[
-            {"issue": it.get("issue"), "front": it.get("front"), "back": it.get("back")}
-            for it in db["issues"][-300:]
-        ],
-        target_issue=str(target_issue),
-    )
+    from .dlt_structure import reviewed
+    with reviewed(issues, target_issue):
+        recommendations = recommend(
+            analysis, cfg, stats=stats,
+            # C-AI智能型用最近10期（其内部自行截取）；E-走势AI型看最近300期走势图
+            recent_issues=[
+                {"issue": it.get("issue"), "front": it.get("front"), "back": it.get("back")}
+                for it in issues[-300:]
+            ],
+            target_issue=str(target_issue),
+        )
 
     # 3.1) 落盘推荐记录（供开奖验证模块比对），按策略分别记录
     # target_issue 已在上方 P4-1 deterministic seed 注入前计算完成，复用同值。
@@ -105,38 +139,6 @@ def run_once(config_path: str = "config/settings.yaml") -> dict:
     save_recs(rec_cfg["log_path"], all_recs)
     done_keys = "/".join(k for k in ("A", "B", "C", "D", "E", "F") if recommendations.get(k))
     print(f"[scheduler] 已记录推荐 {len(all_recs)} 组（{done_keys}），目标期号 {target_issue}")
-
-    # 4) 开奖验证（比对历史推荐 vs 真实开奖），在生成报告前取得汇总
-    val_cfg = cfg.get("validate", {})
-    validation_summary: dict[str, Any] | None = None
-    if val_cfg.get("enabled"):
-        try:
-            from .validator import validate as run_validate
-            vr = run_validate(rec_cfg["log_path"], db_path, val_cfg.get("report_path", "reports/validation_report.md"))
-            validation_summary = vr.get("summary")
-        except Exception as e:
-            print(f"[validator] 验证失败（已跳过）：{e}")
-
-    # 4.5) 推荐回测（C-2-Step3：命中统计/策略表现/因素有效性 → backtest_summary.json；失败不阻断）
-    if val_cfg.get("enabled", True):
-        try:
-            from .backtest import run_backtest
-            bt = run_backtest(rec_cfg["log_path"], db_path,
-                              val_cfg.get("backtest_path", "reports/backtest_summary.json"))
-            print(f"[backtest] 回测完成：已验证 {bt['total_periods']} 期")
-        except Exception as e:
-            print(f"[backtest] 回测失败（已跳过）：{e}")
-
-    # 4.6) 推荐复盘（C-2-Step4：单期复盘/因素三态/策略排行 → reflection_report.json；失败不阻断）
-    if val_cfg.get("enabled", True):
-        try:
-            from .reflection import run_reflect
-            bt_path = val_cfg.get("backtest_path", "reports/backtest_summary.json")
-            rf = run_reflect(rec_cfg["log_path"], db_path, bt_path,
-                             val_cfg.get("reflection_path", "reports/reflection_report.json"))
-            print(f"[reflection] 复盘完成：{len(rf['periods'])} 期已复盘")
-        except Exception as e:
-            print(f"[reflection] 复盘失败（已跳过）：{e}")
 
     # 5) 生成报告（含验证统计汇总）
     gen_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")

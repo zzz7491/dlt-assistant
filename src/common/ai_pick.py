@@ -577,17 +577,24 @@ def synthesize(game_id: str, target_issue: str, picks: list[dict],
         note = _METHOD_NOTES.get(label.split("-")[0].strip().upper(), "")
         lines.append(f"- {label}（{note}）：{_pick_text(p)}")
     rule = RULES[game_id]
+    balance = "同时保持结构均衡（和值、跨度、奇偶、区间分布合理）。"
+    if game_id == "dlt":
+        from src.dlt_structure import POLICY
+        balance = POLICY
     prompt = (
         "你是一名彩票娱乐分析合成师。下面是本期各策略 independently 给出的号码，"
         "它们的方法各不相同：\n"
         + "\n".join(lines)
         + f"\n\n请综合研判，合成唯一一注{rule['label']}号码作为本期唯一推荐："
         "权衡各路方法的可靠程度与号码之间的呼应（多路共同看好的号码权重更高），"
-        "同时保持结构均衡（和值、跨度、奇偶、区间分布合理）。"
+        f"{balance}"
         "不要整注照抄任何一路，也不要机械多数投票，要做出独立取舍。"
         f"目标期号 {target_issue}。只输出严格 JSON，格式为 " + rule["schema"] + "，不要输出任何解释、前后缀或 markdown 代码块。"
     )
-    if guidance:
+    if game_id == "dlt":
+        if guidance:
+            prompt += "\n历史偏差检查：" + guidance
+    elif guidance:
         prompt += (f"\n\n另须落实上期复盘立下的改进要求：{guidance}"
                    "在不违反号码规则与结构均衡的前提下，合成时优先满足这条改进。")
     if prompt_sink is not None:
@@ -620,6 +627,13 @@ def _call(game_id: str, target_issue: str | None, prompt: str, tag: str, local: 
     if game_id not in RULES:
         print(f"[ai_pick] 未知彩种 {game_id}，跳过 {tag}")
         return None
+    if game_id == "dlt":
+        from src.dlt_structure import ACTIVE_REVIEW, POLICY
+        review = ACTIVE_REVIEW.get()
+        if POLICY not in prompt:
+            prompt = POLICY + "\n" + prompt
+        if review and review["target"] == str(target_issue) and review["text"] not in prompt:
+            prompt = review["text"] + "\n" + prompt
     key, base, models = _env_chain(local)
     chan = "openrouter" if base.startswith("https://openrouter.ai") else "local"
     if not key:
