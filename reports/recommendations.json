@@ -4979,12 +4979,12 @@
       2,
       11,
       18,
-      25,
-      32
+      22,
+      25
     ],
     "back": [
-      9,
-      12
+      7,
+      9
     ]
   },
   {
@@ -4993,29 +4993,29 @@
     "strategy": "D-综合评分型",
     "idx": 0,
     "front": [
+      2,
       6,
-      12,
-      14,
-      19,
-      27
+      17,
+      18,
+      25
     ],
     "back": [
-      8,
-      11
+      9,
+      12
     ],
-    "model_version": "D-number-v2",
-    "score_total": 40.99,
+    "model_version": "D-number-v3",
+    "score_total": 36.23,
     "basis": {
-      "heat": 15.43,
-      "missing": 80.0,
-      "trend": 49.43,
-      "inherit": 0.0,
+      "heat": 18.76,
+      "missing": 50.01,
+      "trend": 53.43,
+      "inherit": 14.96,
       "structure": {
-        "inherit_match": 56.31,
+        "inherit_match": 53.3,
         "odd_even_match": 30.5,
         "big_small_match": 32.4,
-        "zone_match": 20.23,
-        "sum_span_match": 100.0
+        "zone_match": 20.4,
+        "sum_span_match": 83.33
       }
     }
   },
@@ -5025,10 +5025,10 @@
     "strategy": "E-走势AI型",
     "idx": 0,
     "front": [
-      17,
+      1,
+      10,
       18,
       23,
-      24,
       33
     ],
     "back": [
@@ -5049,8 +5049,8 @@
       25
     ],
     "back": [
-      8,
-      9
+      9,
+      12
     ]
   }
 ]
