@@ -13,6 +13,7 @@ const fs=require('fs');
     return route.fulfill({json:record});
   });
   await page.goto('http://127.0.0.1:8878/',{waitUntil:'networkidle'});
+  await page.locator("details.fold:has(#ai-overview) > summary").click({timeout:5000});
   for(const id of ['ai-overview','ai-single','ai-compound','ai-review','ai-next']){
     // Read the visible result after opening the real mobile disclosure.
     if(id!=='ai-overview'){
@@ -28,8 +29,10 @@ const fs=require('fs');
   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('overflow');
   await page.screenshot({path:'/tmp/ai-cycle-mobile.png',fullPage:true});
   mode='stale';await page.reload({waitUntil:'networkidle'});
+  await page.locator("details.fold:has(#ai-overview) > summary").click({timeout:5000});
   if(!(await page.locator('#ai-single').innerText()).includes('暂未更新') || !(await page.locator('#ai-review').innerText()).includes('暂未更新'))throw Error('stale AI shown');
   mode='failed';await page.reload({waitUntil:'networkidle'});
+  await page.locator("details.fold:has(#ai-overview) > summary").click({timeout:5000});
   if(!(await page.locator('#ai-overview').innerText()).includes('暂不可用') || !await page.locator('#content').isVisible() || await page.locator('#primary-recommendation .ball').count()!==7)throw Error('AI failure blocked homepage');
   if(errors.length)throw Error(errors.join('\n'));
   console.log('AI mobile sections / stale identity / missing data / original primary: PASS');

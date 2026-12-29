@@ -256,7 +256,7 @@ def build_explanation(*, strategy: Any, front: list[int], back: list[int],
         result["factors"] = [
             _factor("heat", "热度", f"本组单号热度均值 {b.get('heat')}。", {"heat": b.get("heat")}) if b.get("heat") is not None
             else _factor("heat", "热度", "热度依据未提供。", {"heat": None}),
-            _factor("missing", "遗漏", f"本组单号遗漏均值 {b.get('missing')}（越高=越久未出）。", {"missing": b.get("missing")}) if b.get("missing") is not None
+            _factor("missing", "遗漏", (f"本组遗漏间隔相对同组基线的平均分 {b.get('missing')}，50 为中性。" if model_version == "D-number-v3" else f"本组单号遗漏均值 {b.get('missing')}（越高=越久未出）。"), {"missing": b.get("missing")}) if b.get("missing") is not None
             else _factor("missing", "遗漏", "遗漏依据未提供。", {"missing": None}),
             _factor("structure", "组合结构", f"和值/跨度贴合度 {f.get('sum_span_match')}、区间贴合 {f.get('zone_match')}。",
                     {"sum_span_match": f.get("sum_span_match"), "zone_match": f.get("zone_match")}) if isinstance(f, dict)

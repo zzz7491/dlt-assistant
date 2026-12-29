@@ -164,6 +164,26 @@ def analyze_previous_overlap(issues: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def gap_evidence(seq, key, low, high):
+    """Estimate next-draw rates for known gaps, counting exposure before each draw."""
+    last, counts, wins = {}, Counter(), Counter()
+    size = high - low + 1
+    k = 5 if key == "front" else 2
+    # Group the sparse tail at two expected inter-arrival intervals.
+    cap = 2 * size // k
+    for i, row in enumerate(seq):
+        actual = set(row[key])
+        for n, pos in last.items():
+            gap = min(i - pos - 1, cap)
+            counts[gap] += 1
+            wins[gap] += int(n in actual)
+        last.update(dict.fromkeys(actual, i))
+    def rate(g):
+        # Shrink sparse bins toward the uniform per-number baseline.
+        return (wins[g] + 100 * k / size) / (counts[g] + 100)
+    return {n: rate(min(len(seq) - pos - 1, cap)) for n, pos in last.items()}
+
+
 def analyze_number_temperature(issues: list[dict[str, Any]],
                                front_min: int = 1, front_max: int = 35,
                                back_min: int = 1, back_max: int = 12) -> dict[str, Any]:
@@ -192,6 +212,7 @@ def analyze_number_temperature(issues: list[dict[str, Any]],
             trend = round((r30.get(num, 0) / w30 if w30 else 0) - (r100.get(num, 0) / w100 if w100 else 0), 4)
             out[num] = {
                 "total_count": total.get(num, 0),
+                "window_30": w30, "window_100": w100,
                 "recent_30": r30.get(num, 0),
                 "recent_100": r100.get(num, 0),
                 "trend": trend,
@@ -216,6 +237,7 @@ def analyze_missing_cycle(issues: list[dict[str, Any]],
     seq = sorted(issues, key=lambda x: x["issue"])
 
     def calc(pmin: int, pmax: int, key: str) -> dict:
+        rates = gap_evidence(seq, key, pmin, pmax)
         out: dict[int, dict] = {}
         for num in range(pmin, pmax + 1):
             cur = 0
@@ -244,7 +266,7 @@ def analyze_missing_cycle(issues: list[dict[str, Any]],
                 status = "over_avg"
             else:
                 status = "at_max"
-            out[num] = {"current_missing": cur, "avg_missing": avg, "max_missing": mx, "cycle_status": status}
+            out[num] = {"current_missing": cur, "avg_missing": avg, "max_missing": mx, "cycle_status": status, "gap_rate": rates.get(num)}
         return out
 
     return {"front": calc(front_min, front_max, "front"), "back": calc(back_min, back_max, "back")}
