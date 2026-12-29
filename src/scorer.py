@@ -39,14 +39,6 @@ DEFAULT_COMBO_WEIGHTS: dict[str, float] = {
 # 继承因素硬上限：任何调用方都不得超过 15%
 INHERIT_MAX_WEIGHT = 0.15
 
-# 遗漏周期状态 → 基础分（历史统计语义，非预测）
-MISSING_STATUS_SCORES: dict[str, float] = {
-    "just_hit": 40.0,      # 刚开出：本期再现概率按历史分布一般
-    "within_cycle": 55.0,  # 周期内：中性偏稳
-    "over_avg": 80.0,      # 超平均遗漏：回补观察窗口
-    "at_max": 88.0,        # 接近/达到历史最大遗漏：强回补信号
-}
-
 NEUTRAL = 50.0  # 缺失信息时的中性分
 
 
@@ -79,7 +71,8 @@ def calculate_number_score(number: int,
                            missing: dict[str, Any],
                            overlap_dist: dict[str, Any] | None = None,
                            is_previous: bool = False,
-                           weights: dict[str, float] | None = None) -> dict[str, Any]:
+                           weights: dict[str, float] | None = None,
+                           zone: str = "front") -> dict[str, Any]:
     """单号码评分（纯函数，不生成号码）。
 
     参数：
@@ -88,8 +81,8 @@ def calculate_number_score(number: int,
                    {total_count, recent_30, recent_100, trend}
       missing      analyze_missing_cycle 的单号输出
                    {current_missing, avg_missing, max_missing, cycle_status}
-      overlap_dist analyze_previous_overlap 输出（取前区分布给继承边际概率；可省略）
-      is_previous  该号码是否为上一期开出号码（继承因素只对它有值）
+      overlap_dist analyze_previous_overlap 输出（按区域计算单号继承率；可省略）
+      is_previous  该号码是否为上一期开出号码（用于区分上期出现与未出现）
       weights      自定义权重（inherit 硬上限 15%）
 
     输出：{"number", "score_total", "factors": {"heat", "missing", "trend", "inherit"}}
@@ -101,22 +94,30 @@ def calculate_number_score(number: int,
     r100 = int(temp.get("recent_100", 0) or 0)
     heat = normalize_score(r100 / 100.0 * 100.0)
 
-    # missing：遗漏周期状态 → 0-100
-    status = missing.get("cycle_status", "within_cycle")
-    miss = round(MISSING_STATUS_SCORES.get(status, NEUTRAL), 2)
+    if zone not in ("front", "back"):
+        raise ValueError("invalid DLT zone")
+    size, k = (35, 5) if zone == "front" else (12, 2)
+    base = k / size
+    # Remove the latest draw from the two frequency windows. Its membership
+    # is already reflected in the conditional rates below.
+    if "recent_30" in temp:
+        prior = int(is_previous)
+        def prior_rate(count, window):
+            return (count - prior) / (window - 1) if window > 1 else base
 
-    # trend：近期每期频率差（裁剪 [-1, 1]）映射到 0-100（0.5 为中性）
-    t = max(-1.0, min(1.0, float(temp.get("trend", 0.0) or 0.0)))
-    trend = normalize_score((t + 1.0) / 2.0 * 100.0)
-
-    # inherit：仅上期开出号码有值——按「重复 1-2 个」边际概率给分（弱权重）
-    if is_previous:
-        fdist = (overlap_dist or {}).get("front_overlap_distribution", {}) or {}
-        p1 = float(fdist.get("1", 0.39))
-        p2 = float(fdist.get("2", 0.14))
-        inherit = normalize_score((p1 + p2) * 100.0)
+        long_rate = prior_rate(r100, temp.get("window_100", 100))
+        heat = normalize_score(100 * long_rate)
+        t = prior_rate(temp["recent_30"], temp.get("window_30", 30)) - long_rate
     else:
-        inherit = 0.0
+        t = float(temp.get("trend", 0) or 0)
+    trend = normalize_score((t + 1) * 50)
+    expected = (overlap_dist or {}).get("expected_" + zone + "_overlap", k * base)
+    rate = expected / k if is_previous else (k - expected) / (size - k)
+    inherit = normalize_score(100 * rate)
+    # Gap zero is the repeat group itself. Only add within-group residuals.
+    gap_rate = missing.get("gap_rate")
+    residual = 0 if is_previous or gap_rate is None else gap_rate - rate
+    miss = normalize_score(50 + 100 * residual)
 
     factors = {"heat": heat, "missing": miss, "trend": trend, "inherit": round(inherit, 2)}
     score_total = normalize_score(sum(w[k] * factors[k] for k in ("heat", "missing", "trend", "inherit")))

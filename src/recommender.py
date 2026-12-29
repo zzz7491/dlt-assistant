@@ -140,7 +140,7 @@ def _strategy_scored(analysis: dict[str, Any], cfg: dict[str, Any], rng: random.
                 (missing_cycle.get(kind) or {}).get(n, {}),
                 overlap,
                 is_previous=(n in prev_front_set) if kind == "front" else (n in prev_back_set),
-                weights=num_w,
+                weights=num_w, zone=kind,
             )
             scored.append(s)
         scored.sort(key=lambda x: x["score_total"], reverse=True)
@@ -163,7 +163,7 @@ def _strategy_scored(analysis: dict[str, Any], cfg: dict[str, Any], rng: random.
     return {
         "front": combo["front"],
         "back": combo["back"],
-        "model_version": "D-number-v2",
+        "model_version": "D-number-v3",
         "score_total": total,
         "factors": cs["factors"],
         "basis": {
@@ -233,6 +233,14 @@ def recommend(analysis: dict[str, Any], cfg: dict[str, Any],
         if r and review:
             from .dlt_weights import blend
             synth, evidence = blend(views, r, review["scorecard"])
+            def pairs(pick):
+                nums = set(pick["front"])
+                return sorted(n for n in nums if n + 1 in nums)
+            # Each integer is the smaller member of an adjacent pair.
+            evidence["front_pairs"] = {
+                "inputs": [pairs(v) for v in views],
+                "proposal": pairs(r), "weighted": pairs(synth),
+            }
             review["decision"] = {"method": "weighted-v1", "proposal": r,
                                   "result": synth, "evidence": evidence, "inputs": views}
         elif r:
