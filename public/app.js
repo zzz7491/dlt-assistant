@@ -422,6 +422,55 @@
   }
 
   /* ---------- 启动 ---------- */
+  // A dated, pre-draw revision is independent of the frozen settlement ledger.
+  function showRevision(v, issues, primary) {
+    if (!v || v.version !== 1 || !/^\d{5}$/.test(v.issue)) return;
+    function valid(p) {
+      return p && ["front","back"].every(function (z) {
+        var a = p[z];
+        return Array.isArray(a) && a.length === (z === "front" ? 5 : 2) &&
+          a.every(function (n,i) { return Number.isInteger(n) && n >= 1 &&
+            n <= (z === "front" ? 35 : 12) && (!i || n > a[i-1]); });
+      });
+    }
+    if (!valid(v.original) || !valid(v.revised)) return;
+    var latest = issues[issues.length-1];
+    var root = document.getElementById("primary-recommendation");
+    if (!root) return;
+    if (String(latest.issue) === v.issue) {
+      var audit = document.getElementById("revision-result");
+      if (!audit) return;
+      function hits(p) {
+        return ["front","back"].map(function (z) {
+          return p[z].filter(function (n) { return latest[z].indexOf(n) >= 0; }).length;
+        }).join(" + ");
+      }
+      audit.textContent = "第 " + v.issue + " 期命中对照（前区 + 后区）　原版 " +
+        hits(v.original) + "　修订版 " + hits(v.revised) + "。原版用于归档结算。";
+      audit.hidden = false;
+      return;
+    }
+    if (!primary || String(primary.target_issue) !== v.issue ||
+        String(latest.issue) !== v.cutoff || v.cutoff >= v.issue ||
+        !["front","back"].every(function (z) {
+          return JSON.stringify(primary[z]) === JSON.stringify(v.original[z]);
+        })) return;
+    var archive = document.createElement("details");
+    archive.className = "fold";
+    archive.innerHTML = "<summary>查看首发原单与原评分</summary>";
+    var label = root.querySelector("div > div > span");
+    if (label) label.textContent = "首发原单";
+    while (root.firstChild) archive.appendChild(root.firstChild);
+    root.innerHTML = '<div style="border:1px solid var(--accent,#6d28d9);border-radius:14px;padding:16px">' +
+      '<strong>第 ' + v.issue + ' 期 · 开奖前修订</strong>' +
+      '<div class="ball-row" style="margin:12px 0">前区 ' + balls(v.revised.front,"front") + '</div>' +
+      '<div class="ball-row">后区 ' + balls(v.revised.back,"back") + '</div>' +
+      '<div class="hint">按前后区分别重算重号与遗漏评分，沿用原 AI 提议重新投票。原单用于复式、原 AI 分析和归档结算，开奖后分别对照。</div></div>';
+    root.after(archive);
+    var heading = document.getElementById("compound-title");
+    if (heading) heading.textContent = "🧩 首发原单的复式方案";
+  }
+
   function showError(msg) {
     document.getElementById("content").hidden = true;
     var box = document.getElementById("error");
@@ -546,6 +595,10 @@
     var authPrimary = selectPrimary(recs);
     if (recTargetEl) recTargetEl.textContent = (authPrimary && authPrimary.target_issue) ? authPrimary.target_issue : "—";
     renderPrimaryRecommendation(document.getElementById("primary-recommendation"), recs);
+
+    loadJSON("./data/dlt_revision.json").then(function (v) {
+      showRevision(v, issues, authPrimary);
+    }).catch(function () { /* The frozen publication remains available. */ });
 
     /* ③ 上期推荐复盘：review.json 动态渲染（缺失/empty → 降级占位） */
     renderReview(document.getElementById("review-placeholder"), review);
