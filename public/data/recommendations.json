@@ -16,9 +16,6 @@
       12
     ],
     "score": null,
-    "reason": null,
-    "is_primary": false,
-    "source": "reports/recommendations.json",
     "final_score": 41.08,
     "final_breakdown": {
       "base": 64.0,
@@ -36,7 +33,10 @@
       "stage": "stable",
       "effective_sample": 57
     },
-    "final_rank": 4
+    "final_rank": 4,
+    "is_primary": false,
+    "reason": null,
+    "source": "reports/recommendations.json"
   },
   {
     "date": "2026-12-28",
@@ -55,9 +55,6 @@
       8
     ],
     "score": null,
-    "reason": null,
-    "is_primary": false,
-    "source": "reports/recommendations.json",
     "final_score": 38.32,
     "final_breakdown": {
       "base": 60.0,
@@ -75,7 +72,10 @@
       "stage": "stable",
       "effective_sample": 57
     },
-    "final_rank": 6
+    "final_rank": 6,
+    "is_primary": false,
+    "reason": null,
+    "source": "reports/recommendations.json"
   },
   {
     "date": "2026-12-28",
@@ -94,9 +94,6 @@
       9
     ],
     "score": null,
-    "reason": null,
-    "is_primary": false,
-    "source": "reports/recommendations.json",
     "final_score": 40.34,
     "final_breakdown": {
       "base": 60.0,
@@ -114,7 +111,10 @@
       "stage": "stable",
       "effective_sample": 57
     },
-    "final_rank": 5
+    "final_rank": 5,
+    "is_primary": false,
+    "reason": null,
+    "source": "reports/recommendations.json"
   },
   {
     "date": "2026-12-28",
@@ -133,9 +133,6 @@
       11
     ],
     "score": 40.99,
-    "reason": "含超平均遗漏回补信号；和值/跨度贴合历史高频区间",
-    "is_primary": false,
-    "source": "reports/recommendations.json",
     "final_score": 42.61,
     "final_breakdown": {
       "base": 68.0,
@@ -153,7 +150,10 @@
       "stage": "stable",
       "effective_sample": 57
     },
-    "final_rank": 3
+    "final_rank": 3,
+    "is_primary": false,
+    "reason": "含超平均遗漏回补信号；和值/跨度贴合历史高频区间",
+    "source": "reports/recommendations.json"
   },
   {
     "date": "2026-12-28",
@@ -172,48 +172,6 @@
       9
     ],
     "score": null,
-    "reason": null,
-    "is_primary": false,
-    "source": "reports/recommendations.json",
-    "final_score": 47.0,
-    "final_breakdown": {
-      "base": 60.0,
-      "history": 50.0,
-      "recent": 20.0,
-      "structure": 50.0,
-      "risk": 0.0,
-      "weights": {
-        "base": 0.4,
-        "history": 0.2,
-        "recent": 0.15,
-        "structure": 0.2
-      },
-      "degraded": false,
-      "stage": "stable",
-      "effective_sample": 57
-    },
-    "final_rank": 1
-  },
-  {
-    "date": "2026-12-28",
-    "target_issue": "26150",
-    "strategy": "F-综合AI型",
-    "idx": 0,
-    "front": [
-      2,
-      6,
-      11,
-      17,
-      25
-    ],
-    "back": [
-      8,
-      9
-    ],
-    "score": null,
-    "reason": "依据最近十期已开奖表现，前后区分别给各路候选加权，AI 合成意见占一份平均权重。下列记录可核对每个号码的候选来源与历史表现，未在其他候选中出现的号码单独标明。",
-    "is_primary": true,
-    "source": "reports/recommendations.json",
     "final_score": 47.0,
     "final_breakdown": {
       "base": 60.0,
@@ -232,6 +190,47 @@
       "effective_sample": 57
     },
     "final_rank": 1,
+    "is_primary": false,
+    "reason": null,
+    "source": "reports/recommendations.json"
+  },
+  {
+    "date": "2026-12-28",
+    "target_issue": "26150",
+    "strategy": "F-综合AI型",
+    "idx": 0,
+    "front": [
+      2,
+      6,
+      11,
+      17,
+      25
+    ],
+    "back": [
+      8,
+      9
+    ],
+    "score": null,
+    "final_score": 47.0,
+    "final_breakdown": {
+      "base": 60.0,
+      "history": 50.0,
+      "recent": 20.0,
+      "structure": 50.0,
+      "risk": 0.0,
+      "weights": {
+        "base": 0.4,
+        "history": 0.2,
+        "recent": 0.15,
+        "structure": 0.2
+      },
+      "degraded": false,
+      "stage": "stable",
+      "effective_sample": 57
+    },
+    "final_rank": 1,
+    "is_primary": true,
+    "reason": "依据最近十期已开奖表现，前后区分别给各路候选加权，AI 合成意见占一份平均权重。下列记录可核对每个号码的候选来源与历史表现，未在其他候选中出现的号码单独标明。",
     "explanation": {
       "explanation_version": "1.1",
       "strategy_type": "ai_synthesis",
@@ -367,6 +366,7 @@
       "reason_status": "ok",
       "disclaimer": "本解释仅描述内部算法如何构造候选组合，不代表任何号码会中奖，亦不构成预测。",
       "explanation_hash": "3263c01d13e66b84"
-    }
+    },
+    "source": "reports/recommendations.json"
   }
 ]
