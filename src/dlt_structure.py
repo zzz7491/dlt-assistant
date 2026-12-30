@@ -61,6 +61,13 @@ def preflight(history, target, path=SNAPSHOTS):
 
     draws = {int(d["issue"]): ticket(d) for d in history}
     latest = max(draws)
+    from .recommendations import next_issue
+    if int(history[-1]["issue"]) != latest or int(target) != next_issue(latest, history[-1].get("date")):
+        raise ValueError("not the next DLT issue")
+    for prior, current in zip(history, history[1:]):
+        if (int(prior["issue"]) >= int(current["issue"]) or
+                prior.get("date") and current.get("date") and prior["date"] >= current["date"]):
+            raise ValueError("unordered DLT history")
     if latest >= int(target) or len(draws) != len(history):
         raise ValueError("DLT target/history mismatch")
     frozen = {}
@@ -203,13 +210,39 @@ def experiment(draws, recs):
               for k in ("challenger", "F", "random")}
     leader = shadow_leader(rounds)
     status = "observe" if len(rounds) < 100 else ("review_only" if leader == "challenger" else "reject")
-    return {"version": "structure-v2", "production_write": False,
+    board = performance(actual, candidates, skipped)
+    return {"performance": board, "version": "structure-v2", "production_write": False,
             "next_shadow_leader": leader, "through": str(max(actual)), "excluded": skipped,
             "all": profile(all_shapes), "recent100": profile(all_shapes[-100:]),
             "strategies": {k: {"picks": profile(v), "draws": profile(matched[k]),
                                "recent30": profile(v[-30:]), "matched30": profile(matched[k][-30:])}
                            for k, v in shapes.items()},
             "rounds": rounds, "totals": totals, "status": status}
+
+
+def performance(actual, candidates, skipped):
+    ids = sorted(actual)
+    ledger = {i: {k: hits(p, actual[i][1]) for k, p in candidates[i].items()}
+              for i in sorted(candidates) if candidates[i]}
+
+    def summary(window):
+        result = {}
+        for k in "ABCDEF":
+            rows = [ledger[i][k] for i in window if k in ledger.get(i, {})]
+            result[k] = [len(rows), sum(t[0] for t in rows), sum(t[1] for t in rows)]
+        return result
+
+    windows = {str(w): summary(ids[-w:]) for w in (10, 30, 50, 100)}
+    # A block starts with the first eligible forecast, not the first historical draw.
+    observed = ids[ids.index(min(ledger)):] if ledger else []
+    blocks = [{"start": str(observed[j]), "end": str(observed[j+29]),
+               "scores": summary(observed[j:j+30])}
+              for j in range(0, len(observed)-29, 30)]
+    missing = [k for k in "ABCDEF" if k not in ledger.get(ids[-1], {})]
+    silent = [k for k,v in windows["10"].items() if v == [10, 0, 0]]
+    return {"through": str(ids[-1]), "windows": windows, "blocks": blocks, "silent": silent,
+            "ledger": {str(i): row for i, row in ledger.items()}, "missing": missing, "excluded": skipped,
+            "automatic_promotion": False}
 
 
 def diagnose(report):
@@ -245,8 +278,14 @@ def refresh(draws, recs, path):
         else:
             if last > int(report["through"]) or count > len(rounds):
                 raise ValueError("source regression")
+    board = report["performance"]
+    board["alerts"] = report["alerts"]
+    board["upgrade"] = "hold"
+    if (len(rounds) >= 100 and report["status"] == "review_only" and not board["missing"]
+            and not board["alerts"] and not board["silent"]):
+        board["upgrade"] = "manual_review"
     atomic_json(report, path)
-    return {"status": report["status"], "rounds": len(rounds),
+    return {"performance": board, "status": report["status"], "rounds": len(rounds),
             "excluded": report["excluded"], "alerts": report["alerts"]}
 
 

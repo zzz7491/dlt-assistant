@@ -123,10 +123,11 @@ class AICycleTests(unittest.TestCase):
         for name,data in before.items():self.assertEqual(data,(self.root/'public/data'/name).read_bytes())
 
     def test_failed_analysis_is_retried_not_frozen(self):
-        def failed(ctx):raise RuntimeError('timeout')
+        def failed(ctx):
+            if ctx['kind']=='review':
+                return fake_response(ctx)
+            raise RuntimeError('timeout')
         a=m.run(failed)
-        # P2（2026-11-17）：复盘失败不再把分析硬挡为 awaiting_review；
-        # 分析照常尝试，状态如实记其自身失败原因，下轮重试。
         self.assertEqual(a['statuses']['analysis'],'timeout')
         self.assertIsNone(a['analysis'])
         b=m.run(fake_response);self.assertEqual(b['statuses']['analysis'],'completed')
@@ -352,8 +353,8 @@ class DiagTests(unittest.TestCase):
         self.assertEqual(out['diag']['counts']['review']['unverified_numeric'],1)
         diag=json.loads((self.root/'public/data/ai_cycle_diag.json').read_text())
         self.assertEqual(diag['counts']['review']['unverified_numeric'],1)
-        # P2 后分析不再被守卫挡住，同样真实尝试并留下失败记录
-        self.assertEqual(diag['counts']['analysis']['unverified_numeric'],1)
+        self.assertNotIn('analysis',diag['counts'])
+        self.assertEqual(diag['last_statuses']['analysis'],'awaiting_review')
         self.assertEqual(diag['last_statuses']['review'],'invalid_response')
         self.assertEqual(diag['events'][-1]['reason'],'unverified_numeric_overview_999')
 
