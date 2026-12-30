@@ -402,6 +402,12 @@
     // P1-1：普通用户唯一推荐卡。只呈现权威 primary（is_primary 恰好一个），
   // 不暴露内部 strategy ID / 不并列 A/B/C/D / 不做策略诊断。
   // 0 个或多个 is_primary → fail-closed 明确异常态，不猜一组。
+  function primaryBalls(pick) {
+    return '<div class="latest-balls">' +
+      '<span class="grp-label">前区</span><div class="ball-row">' + balls(pick.front, "front") + '</div>' +
+      '<span class="grp-label">后区</span><div class="ball-row">' + balls(pick.back, "back") + '</div></div>';
+  }
+
   function renderPrimaryRecommendation(container, recs) {
     if (!container) return null;
     var p = selectPrimary(recs);
@@ -412,31 +418,11 @@
         "📭 本期推荐数据暂不可用<br><span style='font-size:12px;'>权威推荐标记缺失（契约校验），请稍后刷新或联系维护。</span></div>";
       return null;
     }
-    var issueNo = p.target_issue ? ("预测期号 " + esc(String(p.target_issue))) : "";
-    var fs = (typeof p.final_score === "number") ? p.final_score
-           : (typeof p.score === "number") ? p.score : null;
-    var scoreHtml = (fs !== null)
-      ? '<span title="综合评分为模型评价指标，不代表中奖概率">智能模型综合评分：<strong style="color:#fbbf24">' +
-        fs.toFixed(1) + " / 100</strong></span>"
-      : "";
-    container.innerHTML =
-      '<div style="border:1px solid var(--accent, #6d28d9);border-radius:14px;padding:18px;' +
-      'background:linear-gradient(135deg, rgba(109,40,217,.14), rgba(109,40,217,.04));">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;' +
-        'font-size:13px;color:#c4b5fd;letter-spacing:.5px;margin-bottom:10px;">' +
-          '<span>本期唯一推荐</span>' + (issueNo ? '<span style="opacity:.7">'+issueNo+'</span>' : "") + scoreHtml +
-        '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0;">' +
-          '<span style="color:#a78bfa;font-size:13px;min-width:36px;">前区</span>' + balls(p.front || [], "front") +
-        '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0;">' +
-          '<span style="color:#a78bfa;font-size:13px;min-width:36px;">后区</span>' + balls(p.back || [], "back") +
-        '</div>' +
-        '<div style="margin:10px 0 0;font-size:13px;line-height:1.5;">💡 <span id="reason-root">' +
-          renderReasonBlock(p) + '</span></div>' +
-        '<p style="margin:8px 0 0;font-size:11px;opacity:.7;">综合评分为模型评价指标，不代表中奖概率</p>' +
-        '<p style="margin:6px 0 0;font-size:12px;color:#fbbf24;">⚠️ 基于历史统计的娱乐产物，非中奖预测</p>' +
-      '</div>';
+    var score = typeof p.final_score === "number" ? p.final_score : p.score;
+    container.innerHTML = primaryBalls(p) +
+      '<details class="fold pick-info"><summary>查看推荐依据</summary>' +
+      (typeof score === "number" ? '<p class="hint">综合评分 ' + score.toFixed(1) + ' / 100，非中奖概率</p>' : '') +
+      '<div id="reason-root">' + renderReasonBlock(p) + '</div></details>';
     return p;
   }
 
@@ -508,16 +494,14 @@
           return JSON.stringify(primary[z]) === JSON.stringify(v.original[z]);
         })) return;
     var archive = document.createElement("details");
-    archive.className = "fold";
-    archive.innerHTML = "<summary>查看首发原单与原评分</summary>";
-    var label = root.querySelector("div > div > span");
-    if (label) label.textContent = "首发原单";
+    archive.className = "fold pick-info";
+    archive.innerHTML = "<summary>查看修订说明与首发原单</summary>" +
+      '<p class="hint">按前后区分别重算重号与遗漏评分，沿用原 AI 提议重新投票。首发原单用于复式、原 AI 分析和归档结算，开奖后分别对照。</p>' +
+      '<strong>首发原单</strong>';
     while (root.firstChild) archive.appendChild(root.firstChild);
-    root.innerHTML = '<div style="border:1px solid var(--accent,#6d28d9);border-radius:14px;padding:16px">' +
-      '<strong>第 ' + v.issue + ' 期 · 开奖前修订</strong>' +
-      '<div class="ball-row" style="margin:12px 0">前区 ' + balls(v.revised.front,"front") + '</div>' +
-      '<div class="ball-row">后区 ' + balls(v.revised.back,"back") + '</div>' +
-      '<div class="hint">按前后区分别重算重号与遗漏评分，沿用原 AI 提议重新投票。原单用于复式、原 AI 分析和归档结算，开奖后分别对照。</div></div>';
+    root.innerHTML = primaryBalls(v.revised);
+    var target = document.getElementById("rec-target");
+    if (target) target.textContent = "第 " + v.issue + " 期 · 开奖前修订";
     root.after(archive);
     var heading = document.getElementById("compound-title");
     if (heading) heading.textContent = "🧩 首发原单的复式方案";
@@ -645,7 +629,7 @@
 
     var recTargetEl = document.getElementById("rec-target");
     var authPrimary = selectPrimary(recs);
-    if (recTargetEl) recTargetEl.textContent = (authPrimary && authPrimary.target_issue) ? authPrimary.target_issue : "—";
+    if (recTargetEl) recTargetEl.textContent = (authPrimary && authPrimary.target_issue) ? "第 " + authPrimary.target_issue + " 期" : "—";
     renderPrimaryRecommendation(document.getElementById("primary-recommendation"), recs);
 
     loadJSON("./data/dlt_revision.json").then(function (v) {
