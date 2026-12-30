@@ -26,7 +26,9 @@
 
   <link rel="stylesheet" href="./style.css" />
 <style>
-#primary-recommendation div:has(>#reason-root),#primary-recommendation p,#primary-recommendation span[title]{display:none}
+.pick-info{margin-top:16px;text-align:left;font-size:.88rem;line-height:1.65;overflow-wrap:anywhere}
+.pick-info>summary{color:var(--accent);text-align:center;padding:6px}
+.pick-info .latest-balls{text-align:center}
 #compound-body>p:first-child,#compound-body>ul,#compound-body>p:has(+ul){display:none}
 .fold>summary{cursor:pointer;font-weight:600;min-height:28px}
 .fold .card{box-shadow:none;border:0;padding:12px 0;margin:0}
@@ -60,9 +62,9 @@
   </div>
 
   <main id="content" hidden>
-<section class="card">
+<section class="card latest-result">
       <h2>🔮 本期唯一推荐</h2>
-      <p class="hint">娱乐推荐，不等于中奖预测。预测期号：<span id="rec-target">—</span></p>
+      <p class="hint"><span id="rec-target">—</span> · <span style="white-space:nowrap">不等于中奖预测</span></p>
       <div id="primary-recommendation"></div>
       
     </section>
@@ -182,7 +184,7 @@
     </footer>
   </main>
 
-  <script src="./app.js?v=performance-v2" defer></script>
+  <script src="./app.js?v=pick-layout-2" defer></script>
   <script src="./draw-enhancements.js?v=task45" defer></script>
   <script src="./ai-cycle.js?v=task46" defer></script>
 </body>
