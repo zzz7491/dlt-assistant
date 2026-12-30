@@ -103,6 +103,11 @@ def reviewed(history, target, folder=Path("reports/dlt_reviews"), path=SNAPSHOTS
     locked = any(str(s["issue"]) == str(target) for s in
                  json.loads(path.read_text(encoding="utf-8"))["items"])
     if not locked:
+        try:
+            from .dlt_back_shadow import observe
+            review["back_shadow"] = observe(history, target, folder)
+        except Exception as exc:
+            print("::warning::DLT rear shadow unavailable", type(exc).__name__)
         atomic_json(review, dest)
     print("DLT review before selection", review["text"])
     token = ACTIVE_REVIEW.set(review)
