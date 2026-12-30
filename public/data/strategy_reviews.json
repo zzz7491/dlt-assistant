@@ -393,5 +393,253 @@
     "main_max": 5
   },
   "disclaimer": "命中统计仅为历史娱乐回顾；彩票开奖为独立随机事件，不代表任何预测依据。",
-  "updated_at": "2026-12-29 13:59:45"
+  "performance": {
+    "through": "26149",
+    "windows": {
+      "10": {
+        "A": [
+          10,
+          7,
+          1
+        ],
+        "B": [
+          10,
+          5,
+          3
+        ],
+        "C": [
+          9,
+          6,
+          3
+        ],
+        "D": [
+          10,
+          6,
+          6
+        ],
+        "E": [
+          10,
+          9,
+          2
+        ],
+        "F": [
+          10,
+          5,
+          3
+        ]
+      },
+      "30": {
+        "A": [
+          30,
+          22,
+          6
+        ],
+        "B": [
+          30,
+          27,
+          8
+        ],
+        "C": [
+          26,
+          19,
+          11
+        ],
+        "D": [
+          30,
+          24,
+          14
+        ],
+        "E": [
+          19,
+          17,
+          6
+        ],
+        "F": [
+          27,
+          21,
+          13
+        ]
+      },
+      "50": {
+        "A": [
+          50,
+          35,
+          13
+        ],
+        "B": [
+          50,
+          39,
+          15
+        ],
+        "C": [
+          26,
+          19,
+          11
+        ],
+        "D": [
+          50,
+          38,
+          20
+        ],
+        "E": [
+          19,
+          17,
+          6
+        ],
+        "F": [
+          27,
+          21,
+          13
+        ]
+      },
+      "100": {
+        "A": [
+          56,
+          38,
+          15
+        ],
+        "B": [
+          56,
+          41,
+          16
+        ],
+        "C": [
+          26,
+          19,
+          11
+        ],
+        "D": [
+          56,
+          42,
+          22
+        ],
+        "E": [
+          19,
+          17,
+          6
+        ],
+        "F": [
+          27,
+          21,
+          13
+        ]
+      }
+    },
+    "blocks": [
+      {
+        "start": "26094",
+        "end": "26123",
+        "scores": {
+          "A": [
+            30,
+            20,
+            10
+          ],
+          "B": [
+            30,
+            20,
+            8
+          ],
+          "C": [
+            2,
+            2,
+            0
+          ],
+          "D": [
+            30,
+            20,
+            10
+          ],
+          "E": [
+            1,
+            2,
+            0
+          ],
+          "F": [
+            2,
+            2,
+            0
+          ]
+        }
+      }
+    ],
+    "silent": [],
+    "missing": [],
+    "excluded": 2,
+    "automatic_promotion": false,
+    "alerts": [
+      {
+        "strategy": "B",
+        "feature": "same_tail",
+        "periods": 30,
+        "picks": 15,
+        "draws": 24
+      },
+      {
+        "strategy": "C",
+        "feature": "run2",
+        "periods": 26,
+        "picks": 1,
+        "draws": 9
+      },
+      {
+        "strategy": "C",
+        "feature": "back_run",
+        "periods": 26,
+        "picks": 0,
+        "draws": 6
+      },
+      {
+        "strategy": "challenger",
+        "feature": "run2",
+        "periods": 27,
+        "picks": 2,
+        "draws": 11
+      },
+      {
+        "strategy": "challenger",
+        "feature": "same_tail",
+        "periods": 27,
+        "picks": 11,
+        "draws": 22
+      },
+      {
+        "strategy": "E",
+        "feature": "run2",
+        "periods": 19,
+        "picks": 1,
+        "draws": 7
+      },
+      {
+        "strategy": "E",
+        "feature": "back_run",
+        "periods": 19,
+        "picks": 0,
+        "draws": 4
+      },
+      {
+        "strategy": "E",
+        "feature": "same_tail",
+        "periods": 19,
+        "picks": 8,
+        "draws": 14
+      },
+      {
+        "strategy": "F",
+        "feature": "run2",
+        "periods": 27,
+        "picks": 0,
+        "draws": 11
+      },
+      {
+        "strategy": "F",
+        "feature": "same_tail",
+        "periods": 27,
+        "picks": 14,
+        "draws": 22
+      }
+    ],
+    "upgrade": "hold"
+  },
+  "updated_at": "2026-12-30 03:13:21"
 }
