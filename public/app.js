@@ -181,6 +181,58 @@
   // 上期推荐复盘：review.json → 首页③模块动态渲染
   // 策略长期命中统计（公开复盘）：累计期数 / 平均每期命中 / 最近 10 期逐期明细。
   // 历史「C-纯随机娱乐型」记录已按用户指令删除，后端不再返回，无需特殊处理。
+  function renderPerformance(board, latest) {
+    var root = document.getElementById("model-board");
+    if (!root || !board || !board.windows) return;
+    var names = ["均衡统计","冷热组合","AI 智能","综合评分","走势 AI","综合主推"];
+    var stale = String(latest) !== board.through;
+    var labels = {run2:"前区连号",run3:"三连号",back_run:"后区连号",same_tail:"同尾",two_groups:"两组连号"};
+    var blocks = board.blocks || [];
+    var last = blocks[blocks.length-1];
+    function show(n) {
+      var data = n === 0 ? last.scores : board.windows[n];
+      var html = '<table style="width:100%;text-align:right;line-height:2;font-size:14px"><thead><tr><th style="text-align:left">模型</th><th>样本</th><th>前区均中</th><th>后区均中</th></tr></thead><tbody>';
+      names.forEach(function(name,i) {
+        var k = "ABCDEF"[i], s = data[k];
+        html += '<tr><th style="text-align:left;font-weight:500">'+k+' '+name+'</th><td>'+s[0]+'</td><td>'+
+          (s[0] ? (s[1]/s[0]).toFixed(2) : '—')+'</td><td>'+(s[0] ? (s[2]/s[0]).toFixed(2) : '—')+'</td></tr>';
+      });
+      root.querySelector("[data-scores]").innerHTML = html + '</tbody></table>';
+      root.querySelectorAll("button").forEach(function(b){
+        var active = Number(b.value) === n;
+        b.setAttribute("aria-pressed",String(active));
+        b.style.background = active ? "#6245ba" : "transparent";
+        b.style.color = active ? "#fff" : "inherit";
+      });
+    }
+    root.innerHTML = '<p class="hint">截至第 '+esc(board.through)+' 期'+(stale?' · 等待最新复盘':'')+
+      '。按开奖前一日及更早留档的每路首注计算，每期平均命中个数，缺期不计零分。</p>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap"></div><div data-scores aria-live="polite"></div>'+
+      '<p class="hint">最近一期缺少合格记录：'+esc(board.missing.join("、") || "无")+
+      '。实验方案'+(!stale && board.upgrade==="manual_review"?"待人工复核":"继续观察")+'，不会自动替换主推。</p>';
+    [10,30,50,100].concat(last?[0]:[]).forEach(function(n){
+      var b=document.createElement("button");
+      b.type="button"; b.value=n;
+      b.style.cssText="padding:9px;border:1px solid #9186c4;border-radius:9px;cursor:pointer";
+      b.textContent=n ? n+"期" : "阶段汇总 "+last.start+"–"+last.end;
+      b.onclick=function(){show(n);};
+      root.querySelector("div").appendChild(b);
+    });
+    if (board.silent && board.silent.length) {
+      var warning = document.createElement("p");
+      warning.textContent = board.silent.join("、")+" 连续 10 期零命中，请检查模型输入和输出。";
+      root.appendChild(warning);
+    }
+    (board.alerts||[]).forEach(function(a){
+      var p=document.createElement("p");
+      p.className="hint";
+      p.textContent=(a.strategy==="challenger"?"实验组":a.strategy)+" · "+labels[a.feature]+
+        "偏差提醒：同期 "+a.periods+" 期，推荐 "+a.picks+" 期，实际 "+a.draws+" 期。";
+      root.appendChild(p);
+    });
+    show(30);
+  }
+
   function renderStrategyReviewsDLT(container, sr) {
     if (!container) return;
     if (!sr || !sr.strategies || !sr.strategies.length) {
@@ -610,6 +662,8 @@
       naBody.innerHTML = renderNextAdjustment(review ? review.next_adjustment : null);
     }
 
+    try { renderPerformance(strategyReviews && strategyReviews.performance, lastIssue.issue); }
+    catch (_) { /* An unavailable scorecard must never block the recommendation. */ }
     document.getElementById("content").hidden = false;
     } catch (e) {
       showError(String(e && e.message ? e.message : e));

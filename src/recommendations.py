@@ -16,8 +16,20 @@ from datetime import datetime
 from typing import Any
 
 
-def next_issue(latest: int) -> int:
+def next_issue(latest: int, draw_date: str | None = None) -> int:
     """给定最新 5 位期号，返回下一期期号（处理跨年：年末 → 次年 001）。"""
+    if draw_date:
+        from datetime import date, timedelta
+        day = date.fromisoformat(draw_date)
+        if day.year % 100 != latest // 1000:
+            raise ValueError("draw year disagrees with issue")
+        # Regular DLT draw days, same schedule as dlt-analysis.yml.
+        following = day + timedelta(days=1)
+        while following.weekday() not in (0, 2, 5):
+            following += timedelta(days=1)
+        if following.year != day.year:
+            return (following.year % 100) * 1000 + 1
+        return latest + 1
     nn = latest % 1000
     yy = latest // 1000
     if nn >= 353:  # 大乐透每年约 ≤153 期，353 为安全上界

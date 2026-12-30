@@ -236,7 +236,7 @@ def analysis_context(recs, history, compound, previous_review):
     cost=settlement_cost(c)
     facts['compound_budget']=f'复式{c["format"]}，展开{cost["tickets"]}注，基本投注{cost["basic_yuan"]}元，全部追加合计{cost["additional_yuan"]}元。'
     prior=None
-    if previous_review and previous_review.get('status')=='completed' and str(previous_review['issue'])<target:
+    if previous_review and previous_review.get('status')=='completed' and str(previous_review['issue'])==str(window[-1]['issue']):
         prior={'issue':previous_review['issue'],'record_hash':digest(previous_review),'next_focus':previous_review['sections']['next_focus']}
         facts['previous_review']=f'上期AI复盘{prior["issue"]}的关注点：{prior["next_focus"]["text"]}。这只是分析参考，不是已实施的权重变更。'
     else:facts['previous_review']='尚无可用的上期AI复盘；不编造历史AI建议。'
@@ -704,14 +704,13 @@ def run(request_fn=request_analysis):
         try:
             previous_review=output['review']
             if kind=='analysis' and output['statuses'].get('review')!='completed':
-                # P2（2026-11-17 审计提案）：复盘失败不再硬挡下期分析（旧逻辑
-                # awaiting_review 单点阻塞，复盘一断整链停摆）。降级放行：
-                # 用归档中最近一条 completed 复盘作 previous_review 继续生成，
-                # 并显式标记 degraded=review_stale；归档也没有时以 None 继续
-                #（analysis_context 会如实标注无上期复盘，不编造）。
-                # 复盘本体仍会在后续轮次按原逻辑补试。
-                completed=[r for r in archive['reviews'] if r.get('status')=='completed']
-                previous_review=max(completed,key=lambda r:str(r['issue'])) if completed else None
+                # Reuse only an already completed review of this exact draw.
+                latest = max(str(h["issue"]) for h in history)
+                previous_review = next((r for r in reversed(archive["reviews"])
+                                        if r.get("status") == "completed" and str(r.get("issue")) == latest), None)
+                if previous_review is None:
+                    output["statuses"]["analysis"] = "awaiting_review"
+                    continue
                 output['degraded']={'analysis':'review_stale'}
                 print('ai_cycle analysis degraded: review_stale (previous_review=%s)'%(previous_review and previous_review.get('issue')))
             context=(review_context(history,snapshots,compounds,notices,archive['analyses']) if kind=='review' else

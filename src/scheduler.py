@@ -103,7 +103,7 @@ def run_once(config_path: str = "config/settings.yaml") -> dict:
     # Fail-closed: if the latest issue is missing the exception propagates — we
     # never silently fall back to a nondeterministic seed (STEP 14).
     latest_issue = int(issues[-1]["issue"])
-    target_issue = next_issue(latest_issue)
+    target_issue = next_issue(latest_issue, issues[-1]["date"])
     if rec_cfg.get("seed") is None:
         rec_cfg["seed"] = publication_seed(target_issue)
 
