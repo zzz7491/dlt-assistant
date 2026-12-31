@@ -2,10 +2,10 @@
  "schema_version": 1,
  "counts": {
   "ssq": {
-   "trend_segment_failed": 1125,
-   "trend_degraded_last_segment_only": 289,
-   "trend_skipped_all_segments_failed": 116,
-   "trend_degraded_missing_segments": 32
+   "trend_segment_failed": 1127,
+   "trend_degraded_last_segment_only": 290,
+   "trend_skipped_all_segments_failed": 117,
+   "trend_degraded_missing_segments": 33
   },
   "fc3d": {
    "trend_segment_failed": 954,
@@ -30,36 +30,6 @@
   }
  },
  "events": [
-  {
-   "at": "2026-12-30T13:59:56.397805+00:00",
-   "game": "ssq",
-   "event": "trend_skipped_all_segments_failed",
-   "detail": ""
-  },
-  {
-   "at": "2026-12-30T14:44:12.847608+00:00",
-   "game": "ssq",
-   "event": "trend_segment_failed",
-   "detail": "segment 1/5"
-  },
-  {
-   "at": "2026-12-30T14:44:12.848195+00:00",
-   "game": "ssq",
-   "event": "trend_segment_failed",
-   "detail": "budget exhausted before segment 2/5"
-  },
-  {
-   "at": "2026-12-30T14:44:12.848656+00:00",
-   "game": "ssq",
-   "event": "trend_degraded_last_segment_only",
-   "detail": ""
-  },
-  {
-   "at": "2026-12-30T14:44:12.849207+00:00",
-   "game": "ssq",
-   "event": "trend_skipped_all_segments_failed",
-   "detail": ""
-  },
   {
    "at": "2026-12-30T14:44:18.495934+00:00",
    "game": "ssq",
@@ -209,7 +179,37 @@
    "game": "ssq",
    "event": "trend_skipped_all_segments_failed",
    "detail": ""
+  },
+  {
+   "at": "2026-12-31T14:49:41.046372+00:00",
+   "game": "ssq",
+   "event": "trend_segment_failed",
+   "detail": "segment 5/5"
+  },
+  {
+   "at": "2026-12-31T14:49:41.047106+00:00",
+   "game": "ssq",
+   "event": "trend_degraded_missing_segments",
+   "detail": "missing 5"
+  },
+  {
+   "at": "2026-12-31T14:49:47.234475+00:00",
+   "game": "ssq",
+   "event": "trend_segment_failed",
+   "detail": "budget exhausted before segment 1/5"
+  },
+  {
+   "at": "2026-12-31T14:49:47.235044+00:00",
+   "game": "ssq",
+   "event": "trend_degraded_last_segment_only",
+   "detail": ""
+  },
+  {
+   "at": "2026-12-31T14:49:47.235582+00:00",
+   "game": "ssq",
+   "event": "trend_skipped_all_segments_failed",
+   "detail": ""
   }
  ],
- "updated_at": "2026-12-31T13:58:34.673913+00:00"
+ "updated_at": "2026-12-31T14:49:47.235589+00:00"
 }
