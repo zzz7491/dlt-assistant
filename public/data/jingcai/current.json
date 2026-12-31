@@ -343,40 +343,6 @@
         "1": 3.93,
         "0": 4.4
       },
-      "dynamics": {
-        "home": {
-          "form_last10": {
-            "played": 10,
-            "w": 1,
-            "d": 5,
-            "l": 4,
-            "points": 8,
-            "gf": 13,
-            "ga": 19
-          },
-          "rest_days": 2,
-          "last_match_date": "2026-12-30"
-        },
-        "away": {
-          "form_last10": {
-            "played": 10,
-            "w": 3,
-            "d": 4,
-            "l": 3,
-            "points": 13,
-            "gf": 12,
-            "ga": 12
-          },
-          "rest_days": 2,
-          "last_match_date": "2026-12-30"
-        },
-        "head_to_head": {
-          "meetings": 30,
-          "home_wins": 12,
-          "draws": 6,
-          "away_wins": 12
-        }
-      },
       "spf": {
         "odds": {
           "3": 2.79,
@@ -384,14 +350,14 @@
           "0": 2.16
         },
         "probabilities": {
-          "3": 0.2968,
+          "3": 0.3189,
           "1": 0.2788,
-          "0": 0.4244
+          "0": 0.4023
         },
         "pick": "0",
         "pick_label": "客胜",
-        "confidence": 0.4244,
-        "value_edge": -0.0833
+        "confidence": 0.4023,
+        "value_edge": -0.131
       },
       "rq": {
         "odds": {
@@ -400,33 +366,30 @@
           "0": 4.4
         },
         "probabilities": {
-          "3": 0.579,
+          "3": 0.5878,
           "1": 0.2236,
-          "0": 0.1974
+          "0": 0.1886
         },
         "pick": "3",
         "pick_label": "让胜",
-        "confidence": 0.579,
-        "value_edge": -0.1199,
+        "confidence": 0.5878,
+        "value_edge": -0.1065,
         "margin_model": {
-          "3": 0.5807,
+          "3": 0.5984,
           "1": 0.2239,
-          "0": 0.1954
+          "0": 0.1777
         },
         "xg": {
-          "home": 1.14,
-          "away": 1.36
+          "home": 1.09,
+          "away": 1.26
         }
       },
       "factors": {
         "available": [
           "market",
-          "home_away",
-          "recent_form",
-          "head_to_head",
-          "rest_days"
+          "home_away"
         ],
-        "data_completeness": 0.7143
+        "data_completeness": 0.2857
       }
     },
     {
@@ -1003,6 +966,6 @@
   "source": {
     "name": "澳客网竞彩赛程与固定奖金（与官方同步）",
     "url": "https://www.okooo.com/jingcai/",
-    "checked_at": "2027-01-01T04:49:16.754574+08:00"
+    "checked_at": "2027-01-01T05:11:46.513877+08:00"
   }
 }
