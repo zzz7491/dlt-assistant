@@ -2,9 +2,9 @@
  "schema_version": 1,
  "counts": {
   "ssq": {
-   "trend_segment_failed": 1127,
-   "trend_degraded_last_segment_only": 290,
-   "trend_skipped_all_segments_failed": 117,
+   "trend_segment_failed": 1128,
+   "trend_degraded_last_segment_only": 291,
+   "trend_skipped_all_segments_failed": 118,
    "trend_degraded_missing_segments": 33
   },
   "fc3d": {
@@ -30,24 +30,6 @@
   }
  },
  "events": [
-  {
-   "at": "2026-12-30T14:44:18.495934+00:00",
-   "game": "ssq",
-   "event": "trend_segment_failed",
-   "detail": "budget exhausted before segment 1/5"
-  },
-  {
-   "at": "2026-12-30T14:44:18.496536+00:00",
-   "game": "ssq",
-   "event": "trend_degraded_last_segment_only",
-   "detail": ""
-  },
-  {
-   "at": "2026-12-30T14:44:18.497096+00:00",
-   "game": "ssq",
-   "event": "trend_skipped_all_segments_failed",
-   "detail": ""
-  },
   {
    "at": "2026-12-30T17:07:00.970895+00:00",
    "game": "ssq",
@@ -209,7 +191,25 @@
    "game": "ssq",
    "event": "trend_skipped_all_segments_failed",
    "detail": ""
+  },
+  {
+   "at": "2026-12-31T17:19:50.502979+00:00",
+   "game": "ssq",
+   "event": "trend_segment_failed",
+   "detail": "budget exhausted before segment 1/5"
+  },
+  {
+   "at": "2026-12-31T17:19:50.503670+00:00",
+   "game": "ssq",
+   "event": "trend_degraded_last_segment_only",
+   "detail": ""
+  },
+  {
+   "at": "2026-12-31T17:19:50.504131+00:00",
+   "game": "ssq",
+   "event": "trend_skipped_all_segments_failed",
+   "detail": ""
   }
  ],
- "updated_at": "2026-12-31T14:49:47.235589+00:00"
+ "updated_at": "2026-12-31T17:19:50.504136+00:00"
 }
