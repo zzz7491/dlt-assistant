@@ -2,9 +2,9 @@
  "schema_version": 1,
  "counts": {
   "ssq": {
-   "trend_segment_failed": 1142,
-   "trend_degraded_last_segment_only": 297,
-   "trend_skipped_all_segments_failed": 124,
+   "trend_segment_failed": 1144,
+   "trend_degraded_last_segment_only": 299,
+   "trend_skipped_all_segments_failed": 126,
    "trend_degraded_missing_segments": 37
   },
   "fc3d": {
@@ -30,42 +30,6 @@
   }
  },
  "events": [
-  {
-   "at": "2026-12-31T20:51:41.683800+00:00",
-   "game": "ssq",
-   "event": "trend_segment_failed",
-   "detail": "segment 4/5"
-  },
-  {
-   "at": "2026-12-31T20:51:41.684282+00:00",
-   "game": "ssq",
-   "event": "trend_segment_failed",
-   "detail": "budget exhausted before segment 5/5"
-  },
-  {
-   "at": "2026-12-31T20:51:41.684669+00:00",
-   "game": "ssq",
-   "event": "trend_degraded_missing_segments",
-   "detail": "missing 4,5"
-  },
-  {
-   "at": "2026-12-31T20:51:49.165686+00:00",
-   "game": "ssq",
-   "event": "trend_segment_failed",
-   "detail": "budget exhausted before segment 1/5"
-  },
-  {
-   "at": "2026-12-31T20:51:49.169418+00:00",
-   "game": "ssq",
-   "event": "trend_degraded_last_segment_only",
-   "detail": ""
-  },
-  {
-   "at": "2026-12-31T20:51:49.172834+00:00",
-   "game": "ssq",
-   "event": "trend_skipped_all_segments_failed",
-   "detail": ""
-  },
   {
    "at": "2026-12-31T21:14:20.167348+00:00",
    "game": "ssq",
@@ -209,7 +173,43 @@
    "game": "ssq",
    "event": "trend_skipped_all_segments_failed",
    "detail": ""
+  },
+  {
+   "at": "2027-01-01T17:29:54.034368+00:00",
+   "game": "ssq",
+   "event": "trend_segment_failed",
+   "detail": "budget exhausted before segment 1/5"
+  },
+  {
+   "at": "2027-01-01T17:29:54.034817+00:00",
+   "game": "ssq",
+   "event": "trend_degraded_last_segment_only",
+   "detail": ""
+  },
+  {
+   "at": "2027-01-01T17:29:54.035221+00:00",
+   "game": "ssq",
+   "event": "trend_skipped_all_segments_failed",
+   "detail": ""
+  },
+  {
+   "at": "2027-01-01T17:29:58.909142+00:00",
+   "game": "ssq",
+   "event": "trend_segment_failed",
+   "detail": "budget exhausted before segment 1/5"
+  },
+  {
+   "at": "2027-01-01T17:29:58.909639+00:00",
+   "game": "ssq",
+   "event": "trend_degraded_last_segment_only",
+   "detail": ""
+  },
+  {
+   "at": "2027-01-01T17:29:58.910041+00:00",
+   "game": "ssq",
+   "event": "trend_skipped_all_segments_failed",
+   "detail": ""
   }
  ],
- "updated_at": "2027-01-01T14:44:57.558171+00:00"
+ "updated_at": "2027-01-01T17:29:58.910045+00:00"
 }
