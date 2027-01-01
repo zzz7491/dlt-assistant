@@ -2,113 +2,6 @@
   "sale_date": "2027-01-01",
   "matches": [
     {
-      "code": "周五002",
-      "okooo_match_id": "1333029",
-      "league": "英冠",
-      "home": "米尔沃尔",
-      "away": "伍尔弗汉普顿",
-      "home_rank": null,
-      "away_rank": null,
-      "kickoff": "2027-01-01T20:30:00+08:00",
-      "deadline": "2027-01-01T20:30:00+08:00",
-      "handicap": 1,
-      "spf_odds": {
-        "3": 3.45,
-        "1": 3.4,
-        "0": 1.8
-      },
-      "rq_odds": {
-        "3": 1.74,
-        "1": 3.42,
-        "0": 3.67
-      },
-      "dynamics": {
-        "home": {
-          "form_last10": {
-            "played": 10,
-            "w": 3,
-            "d": 3,
-            "l": 4,
-            "points": 12,
-            "gf": 12,
-            "ga": 14
-          },
-          "rest_days": 2,
-          "last_match_date": "2026-12-30"
-        },
-        "away": {
-          "form_last10": {
-            "played": 10,
-            "w": 4,
-            "d": 5,
-            "l": 1,
-            "points": 17,
-            "gf": 15,
-            "ga": 9
-          },
-          "rest_days": 2,
-          "last_match_date": "2026-12-30"
-        },
-        "head_to_head": {
-          "meetings": 17,
-          "home_wins": 4,
-          "draws": 5,
-          "away_wins": 8
-        }
-      },
-      "spf": {
-        "odds": {
-          "3": 3.45,
-          "1": 3.4,
-          "0": 1.8
-        },
-        "probabilities": {
-          "3": 0.2489,
-          "1": 0.2581,
-          "0": 0.493
-        },
-        "pick": "0",
-        "pick_label": "客胜",
-        "confidence": 0.493,
-        "value_edge": -0.1126
-      },
-      "rq": {
-        "odds": {
-          "3": 1.74,
-          "1": 3.42,
-          "0": 3.67
-        },
-        "probabilities": {
-          "3": 0.5064,
-          "1": 0.2499,
-          "0": 0.2437
-        },
-        "pick": "3",
-        "pick_label": "让胜",
-        "confidence": 0.5064,
-        "value_edge": -0.1189,
-        "margin_model": {
-          "3": 0.5085,
-          "1": 0.2432,
-          "0": 0.2483
-        },
-        "xg": {
-          "home": 0.98,
-          "away": 1.5
-        }
-      },
-      "factors": {
-        "available": [
-          "market",
-          "home_away",
-          "recent_form",
-          "head_to_head",
-          "rest_days"
-        ],
-        "data_completeness": 0.7143
-      }
-    },
-    {
       "code": "周五003",
       "okooo_match_id": "1333024",
       "league": "英冠",
@@ -120,14 +13,14 @@
       "deadline": "2027-01-01T22:00:00+08:00",
       "handicap": -1,
       "spf_odds": {
-        "3": 1.5,
-        "1": 3.7,
-        "0": 4.95
+        "3": 1.45,
+        "1": 3.87,
+        "0": 5.22
       },
       "rq_odds": {
-        "3": 2.8,
-        "1": 3.15,
-        "0": 2.15
+        "3": 2.65,
+        "1": 3.11,
+        "0": 2.27
       },
       "dynamics": {
         "home": {
@@ -165,43 +58,43 @@
       },
       "spf": {
         "odds": {
-          "3": 1.5,
-          "1": 3.7,
-          "0": 4.95
+          "3": 1.45,
+          "1": 3.87,
+          "0": 5.22
         },
         "probabilities": {
-          "3": 0.5619,
-          "1": 0.2373,
-          "0": 0.2008
+          "3": 0.578,
+          "1": 0.2267,
+          "0": 0.1953
         },
         "pick": "3",
         "pick_label": "主胜",
-        "confidence": 0.5619,
-        "value_edge": -0.1572
+        "confidence": 0.578,
+        "value_edge": -0.1619
       },
       "rq": {
         "odds": {
-          "3": 2.8,
-          "1": 3.15,
-          "0": 2.15
+          "3": 2.65,
+          "1": 3.11,
+          "0": 2.27
         },
         "probabilities": {
-          "3": 0.3231,
-          "1": 0.2612,
-          "0": 0.4157
+          "3": 0.3368,
+          "1": 0.262,
+          "0": 0.4012
         },
         "pick": "0",
         "pick_label": "让负",
-        "confidence": 0.4157,
-        "value_edge": -0.1062,
+        "confidence": 0.4012,
+        "value_edge": -0.0893,
         "margin_model": {
-          "3": 0.3328,
-          "1": 0.244,
-          "0": 0.4233
+          "3": 0.3424,
+          "1": 0.2418,
+          "0": 0.4159
         },
         "xg": {
-          "home": 1.83,
-          "away": 0.97
+          "home": 1.89,
+          "away": 0.99
         }
       },
       "factors": {
@@ -228,13 +121,13 @@
       "handicap": 1,
       "spf_odds": {
         "3": 2.86,
-        "1": 3.06,
-        "0": 2.16
+        "1": 3.04,
+        "0": 2.17
       },
       "rq_odds": {
-        "3": 1.52,
-        "1": 3.8,
-        "0": 4.57
+        "3": 1.49,
+        "1": 3.91,
+        "0": 4.7
       },
       "dynamics": {
         "home": {
@@ -273,42 +166,42 @@
       "spf": {
         "odds": {
           "3": 2.86,
-          "1": 3.06,
-          "0": 2.16
+          "1": 3.04,
+          "0": 2.17
         },
         "probabilities": {
-          "3": 0.2904,
-          "1": 0.2868,
-          "0": 0.4228
+          "3": 0.2902,
+          "1": 0.2887,
+          "0": 0.4211
         },
         "pick": "0",
         "pick_label": "客胜",
-        "confidence": 0.4228,
-        "value_edge": -0.0868
+        "confidence": 0.4211,
+        "value_edge": -0.0862
       },
       "rq": {
         "odds": {
-          "3": 1.52,
-          "1": 3.8,
-          "0": 4.57
+          "3": 1.49,
+          "1": 3.91,
+          "0": 4.7
         },
         "probabilities": {
-          "3": 0.5796,
-          "1": 0.2282,
-          "0": 0.1923
+          "3": 0.5856,
+          "1": 0.2251,
+          "0": 0.1893
         },
         "pick": "3",
         "pick_label": "让胜",
-        "confidence": 0.5796,
-        "value_edge": -0.119,
+        "confidence": 0.5856,
+        "value_edge": -0.1275,
         "margin_model": {
-          "3": 0.582,
-          "1": 0.2254,
-          "0": 0.1926
+          "3": 0.5823,
+          "1": 0.2258,
+          "0": 0.192
         },
         "xg": {
           "home": 1.11,
-          "away": 1.34
+          "away": 1.33
         }
       },
       "factors": {
@@ -334,14 +227,14 @@
       "deadline": "2027-01-01T22:00:00+08:00",
       "handicap": -1,
       "spf_odds": {
-        "3": 2.1,
-        "1": 2.95,
-        "0": 3.08
+        "3": 2.08,
+        "1": 2.8,
+        "0": 3.32
       },
       "rq_odds": {
-        "3": 4.58,
-        "1": 3.8,
-        "0": 1.52
+        "3": 4.65,
+        "1": 3.7,
+        "0": 1.53
       },
       "dynamics": {
         "home": {
@@ -379,43 +272,43 @@
       },
       "spf": {
         "odds": {
-          "3": 2.1,
-          "1": 2.95,
-          "0": 3.08
+          "3": 2.08,
+          "1": 2.8,
+          "0": 3.32
         },
         "probabilities": {
-          "3": 0.3907,
-          "1": 0.2974,
-          "0": 0.3119
+          "3": 0.3915,
+          "1": 0.3135,
+          "0": 0.295
         },
         "pick": "3",
         "pick_label": "主胜",
-        "confidence": 0.3907,
-        "value_edge": -0.1795
+        "confidence": 0.3915,
+        "value_edge": -0.1857
       },
       "rq": {
         "odds": {
-          "3": 4.58,
-          "1": 3.8,
-          "0": 1.52
+          "3": 4.65,
+          "1": 3.7,
+          "0": 1.53
         },
         "probabilities": {
-          "3": 0.1817,
-          "1": 0.2286,
-          "0": 0.5898
+          "3": 0.1789,
+          "1": 0.2334,
+          "0": 0.5877
         },
         "pick": "0",
         "pick_label": "让负",
-        "confidence": 0.5898,
-        "value_edge": -0.1035,
+        "confidence": 0.5877,
+        "value_edge": -0.1008,
         "margin_model": {
-          "3": 0.1717,
-          "1": 0.2262,
-          "0": 0.6021
+          "3": 0.1689,
+          "1": 0.2295,
+          "0": 0.6016
         },
         "xg": {
-          "home": 1.21,
-          "away": 1.04
+          "home": 1.17,
+          "away": 0.99
         }
       },
       "factors": {
@@ -441,14 +334,14 @@
       "deadline": "2027-01-01T22:00:00+08:00",
       "handicap": -1,
       "spf_odds": {
-        "3": 1.74,
-        "1": 3.25,
-        "0": 3.9
+        "3": 1.9,
+        "1": 2.95,
+        "0": 3.65
       },
       "rq_odds": {
-        "3": 3.45,
+        "3": 4.35,
         "1": 3.3,
-        "0": 1.83
+        "0": 1.65
       },
       "dynamics": {
         "home": {
@@ -486,43 +379,43 @@
       },
       "spf": {
         "odds": {
-          "3": 1.74,
-          "1": 3.25,
-          "0": 3.9
+          "3": 1.9,
+          "1": 2.95,
+          "0": 3.65
         },
         "probabilities": {
-          "3": 0.48,
-          "1": 0.2702,
-          "0": 0.2498
+          "3": 0.4453,
+          "1": 0.2975,
+          "0": 0.2572
         },
         "pick": "3",
         "pick_label": "主胜",
-        "confidence": 0.48,
-        "value_edge": -0.1648
+        "confidence": 0.4453,
+        "value_edge": -0.1539
       },
       "rq": {
         "odds": {
-          "3": 3.45,
+          "3": 4.35,
           "1": 3.3,
-          "0": 1.83
+          "0": 1.65
         },
         "probabilities": {
-          "3": 0.26,
-          "1": 0.2589,
-          "0": 0.4811
+          "3": 0.2241,
+          "1": 0.2607,
+          "0": 0.5152
         },
         "pick": "0",
         "pick_label": "让负",
-        "confidence": 0.4811,
-        "value_edge": -0.1196,
+        "confidence": 0.5152,
+        "value_edge": -0.1499,
         "margin_model": {
-          "3": 0.2656,
-          "1": 0.2517,
-          "0": 0.4827
+          "3": 0.2464,
+          "1": 0.2553,
+          "0": 0.4983
         },
         "xg": {
-          "home": 1.51,
-          "away": 0.89
+          "home": 1.41,
+          "away": 0.84
         }
       },
       "factors": {
@@ -553,9 +446,9 @@
         "0": 3.08
       },
       "rq_odds": {
-        "3": 4.3,
+        "3": 4.55,
         "1": 3.65,
-        "0": 1.58
+        "0": 1.55
       },
       "dynamics": {
         "home": {
@@ -609,19 +502,19 @@
       },
       "rq": {
         "odds": {
-          "3": 4.3,
+          "3": 4.55,
           "1": 3.65,
-          "0": 1.58
+          "0": 1.55
         },
         "probabilities": {
-          "3": 0.2124,
-          "1": 0.2407,
-          "0": 0.5469
+          "3": 0.2068,
+          "1": 0.2408,
+          "0": 0.5524
         },
         "pick": "0",
         "pick_label": "让负",
-        "confidence": 0.5469,
-        "value_edge": -0.1359,
+        "confidence": 0.5524,
+        "value_edge": -0.1438,
         "margin_model": {
           "3": 0.2207,
           "1": 0.241,
@@ -655,14 +548,14 @@
       "deadline": "2027-01-01T22:00:00+08:00",
       "handicap": 1,
       "spf_odds": {
-        "3": 2.97,
+        "3": 3.14,
         "1": 3.15,
-        "0": 2.06
+        "0": 1.99
       },
       "rq_odds": {
-        "3": 1.57,
-        "1": 3.75,
-        "0": 4.24
+        "3": 1.59,
+        "1": 3.6,
+        "0": 4.3
       },
       "dynamics": {
         "home": {
@@ -700,42 +593,42 @@
       },
       "spf": {
         "odds": {
-          "3": 2.97,
+          "3": 3.14,
           "1": 3.15,
-          "0": 2.06
+          "0": 1.99
         },
         "probabilities": {
-          "3": 0.2824,
-          "1": 0.2786,
-          "0": 0.439
+          "3": 0.2713,
+          "1": 0.2789,
+          "0": 0.4498
         },
         "pick": "0",
         "pick_label": "客胜",
-        "confidence": 0.439,
-        "value_edge": -0.0957
+        "confidence": 0.4498,
+        "value_edge": -0.1049
       },
       "rq": {
         "odds": {
-          "3": 1.57,
-          "1": 3.75,
-          "0": 4.24
+          "3": 1.59,
+          "1": 3.6,
+          "0": 4.3
         },
         "probabilities": {
-          "3": 0.5379,
-          "1": 0.235,
-          "0": 0.2271
+          "3": 0.5318,
+          "1": 0.2406,
+          "0": 0.2275
         },
         "pick": "3",
         "pick_label": "让胜",
-        "confidence": 0.5379,
-        "value_edge": -0.1555,
+        "confidence": 0.5318,
+        "value_edge": -0.1544,
         "margin_model": {
-          "3": 0.5169,
-          "1": 0.236,
-          "0": 0.2472
+          "3": 0.5116,
+          "1": 0.2375,
+          "0": 0.2509
         },
         "xg": {
-          "home": 1.07,
+          "home": 1.06,
           "away": 1.55
         }
       },
@@ -762,14 +655,14 @@
       "deadline": "2027-01-01T22:00:00+08:00",
       "handicap": -1,
       "spf_odds": {
-        "3": 1.58,
-        "1": 3.4,
-        "0": 4.7
+        "3": 1.61,
+        "1": 3.3,
+        "0": 4.65
       },
       "rq_odds": {
-        "3": 3.11,
+        "3": 3.18,
         "1": 3.15,
-        "0": 2.0
+        "0": 1.97
       },
       "dynamics": {
         "home": {
@@ -807,46 +700,44 @@
       },
       "spf": {
         "odds": {
-          "3": 1.58,
-          "1": 3.4,
-          "0": 4.7
+          "3": 1.61,
+          "1": 3.3,
+          "0": 4.65
         },
         "probabilities": {
-          "3": 0.5561,
-          "1": 0.258,
-          "0": 0.1859
+          "3": 0.5472,
+          "1": 0.266,
+          "0": 0.1868
         },
         "pick": "3",
         "pick_label": "主胜",
-        "confidence": 0.5561,
-        "value_edge": -0.1214
+        "confidence": 0.5472,
+        "value_edge": -0.119
       },
       "rq": {
         "odds": {
-          "3": 3.11,
+          "3": 3.18,
           "1": 3.15,
-          "0": 2.0
+          "0": 1.97
         },
         "probabilities": {
-          "3": 0.345,
-          "1": 0.2672,
-          "0": 0.3878
+          "3": 0.3391,
+          "1": 0.2683,
+          "0": 0.3926
         },
         "pick": "0",
         "pick_label": "让负",
-        "confidence": 0.3878,
-        "value_edge": -0.2244,
+        "confidence": 0.3926,
+        "value_edge": -0.2266,
         "margin_model": {
-          "3": 0.4078,
-          "1": 0.2557,
-          "0": 0.3365
+          "3": 0.4022,
+          "1": 0.2581,
+          "0": 0.3397
         },
         "xg": {
-          "home": 1.94,
-          "away": 0.71
-        },
-        "low_confidence": true,
-        "pick_note": "让球三项概率接近，模型把握较低，仅供参考"
+          "home": 1.9,
+          "away": 0.7
+        }
       },
       "factors": {
         "available": [
@@ -1192,14 +1083,14 @@
       "deadline": "2027-01-02T22:00:00+08:00",
       "handicap": 1,
       "spf_odds": {
-        "3": 3.15,
-        "1": 3.55,
-        "0": 1.85
+        "3": 3.2,
+        "1": 3.6,
+        "0": 1.82
       },
       "rq_odds": {
-        "3": 1.71,
-        "1": 3.8,
-        "0": 3.43
+        "3": 1.73,
+        "1": 3.75,
+        "0": 3.4
       },
       "dynamics": {
         "home": {
@@ -1237,43 +1128,43 @@
       },
       "spf": {
         "odds": {
-          "3": 3.15,
-          "1": 3.55,
-          "0": 1.85
+          "3": 3.2,
+          "1": 3.6,
+          "0": 1.82
         },
         "probabilities": {
-          "3": 0.2464,
-          "1": 0.2472,
-          "0": 0.5064
+          "3": 0.2436,
+          "1": 0.2437,
+          "0": 0.5127
         },
         "pick": "0",
         "pick_label": "客胜",
-        "confidence": 0.5064,
-        "value_edge": -0.0632
+        "confidence": 0.5127,
+        "value_edge": -0.0669
       },
       "rq": {
         "odds": {
-          "3": 1.71,
-          "1": 3.8,
-          "0": 3.43
+          "3": 1.73,
+          "1": 3.75,
+          "0": 3.4
         },
         "probabilities": {
-          "3": 0.4551,
-          "1": 0.2328,
-          "0": 0.3122
+          "3": 0.451,
+          "1": 0.234,
+          "0": 0.315
         },
         "pick": "3",
         "pick_label": "让胜",
-        "confidence": 0.4551,
-        "value_edge": -0.2218,
+        "confidence": 0.451,
+        "value_edge": -0.2198,
         "margin_model": {
-          "3": 0.397,
-          "1": 0.2346,
-          "0": 0.3684
+          "3": 0.3945,
+          "1": 0.2338,
+          "0": 0.3717
         },
         "xg": {
-          "home": 1.05,
-          "away": 2.04
+          "home": 1.06,
+          "away": 2.06
         }
       },
       "factors": {
@@ -1946,40 +1837,6 @@
         "1": 4.25,
         "0": 1.95
       },
-      "dynamics": {
-        "home": {
-          "form_last10": {
-            "played": 10,
-            "w": 3,
-            "d": 5,
-            "l": 2,
-            "points": 14,
-            "gf": 10,
-            "ga": 8
-          },
-          "rest_days": 15,
-          "last_match_date": "2026-12-19"
-        },
-        "away": {
-          "form_last10": {
-            "played": 10,
-            "w": 10,
-            "d": 0,
-            "l": 0,
-            "points": 30,
-            "gf": 34,
-            "ga": 8
-          },
-          "rest_days": 14,
-          "last_match_date": "2026-12-20"
-        },
-        "head_to_head": {
-          "meetings": 59,
-          "home_wins": 5,
-          "draws": 15,
-          "away_wins": 39
-        }
-      },
       "spf": null,
       "rq": {
         "odds": {
@@ -2450,6 +2307,40 @@
         "1": 3.65,
         "0": 3.45
       },
+      "dynamics": {
+        "home": {
+          "form_last10": {
+            "played": 10,
+            "w": 6,
+            "d": 2,
+            "l": 2,
+            "points": 20,
+            "gf": 25,
+            "ga": 11
+          },
+          "rest_days": 4,
+          "last_match_date": "2026-12-30"
+        },
+        "away": {
+          "form_last10": {
+            "played": 10,
+            "w": 4,
+            "d": 3,
+            "l": 3,
+            "points": 15,
+            "gf": 16,
+            "ga": 11
+          },
+          "rest_days": 7,
+          "last_match_date": "2026-12-27"
+        },
+        "head_to_head": {
+          "meetings": 19,
+          "home_wins": 15,
+          "draws": 2,
+          "away_wins": 2
+        }
+      },
       "spf": {
         "odds": {
           "3": 1.19,
@@ -2457,14 +2348,14 @@
           "0": 9.5
         },
         "probabilities": {
-          "3": 0.7198,
+          "3": 0.7031,
           "1": 0.169,
-          "0": 0.1112
+          "0": 0.1279
         },
         "pick": "3",
         "pick_label": "主胜",
-        "confidence": 0.7198,
-        "value_edge": -0.1434
+        "confidence": 0.7031,
+        "value_edge": -0.1633
       },
       "rq": {
         "odds": {
@@ -2473,30 +2364,33 @@
           "0": 3.45
         },
         "probabilities": {
-          "3": 0.4982,
-          "1": 0.2345,
-          "0": 0.2674
+          "3": 0.4632,
+          "1": 0.2367,
+          "0": 0.3001
         },
         "pick": "3",
         "pick_label": "让胜",
-        "confidence": 0.4982,
-        "value_edge": -0.1331,
+        "confidence": 0.4632,
+        "value_edge": -0.194,
         "margin_model": {
-          "3": 0.4915,
-          "1": 0.2283,
-          "0": 0.2802
+          "3": 0.4216,
+          "1": 0.2328,
+          "0": 0.3456
         },
         "xg": {
-          "home": 2.38,
-          "away": 0.82
+          "home": 2.21,
+          "away": 0.97
         }
       },
       "factors": {
         "available": [
           "market",
-          "home_away"
+          "home_away",
+          "recent_form",
+          "head_to_head",
+          "rest_days"
         ],
-        "data_completeness": 0.2857
+        "data_completeness": 0.7143
       }
     },
     {
@@ -2520,6 +2414,40 @@
         "1": 3.47,
         "0": 1.91
       },
+      "dynamics": {
+        "home": {
+          "form_last10": {
+            "played": 10,
+            "w": 1,
+            "d": 7,
+            "l": 2,
+            "points": 10,
+            "gf": 12,
+            "ga": 13
+          },
+          "rest_days": 5,
+          "last_match_date": "2026-12-29"
+        },
+        "away": {
+          "form_last10": {
+            "played": 10,
+            "w": 3,
+            "d": 1,
+            "l": 6,
+            "points": 10,
+            "gf": 13,
+            "ga": 13
+          },
+          "rest_days": 4,
+          "last_match_date": "2026-12-30"
+        },
+        "head_to_head": {
+          "meetings": 58,
+          "home_wins": 27,
+          "draws": 12,
+          "away_wins": 19
+        }
+      },
       "spf": {
         "odds": {
           "3": 1.64,
@@ -2527,14 +2455,14 @@
           "0": 4.03
         },
         "probabilities": {
-          "3": 0.5265,
+          "3": 0.4911,
           "1": 0.2472,
-          "0": 0.2263
+          "0": 0.2617
         },
         "pick": "3",
         "pick_label": "主胜",
-        "confidence": 0.5265,
-        "value_edge": -0.1365
+        "confidence": 0.4911,
+        "value_edge": -0.1946
       },
       "rq": {
         "odds": {
@@ -2543,30 +2471,33 @@
           "0": 1.91
         },
         "probabilities": {
-          "3": 0.2841,
-          "1": 0.249,
-          "0": 0.4668
+          "3": 0.2564,
+          "1": 0.2407,
+          "0": 0.5028
         },
         "pick": "0",
         "pick_label": "让负",
-        "confidence": 0.4668,
-        "value_edge": -0.1084,
+        "confidence": 0.5028,
+        "value_edge": -0.0397,
         "margin_model": {
-          "3": 0.2806,
-          "1": 0.2452,
-          "0": 0.4742
+          "3": 0.2252,
+          "1": 0.2286,
+          "0": 0.5463
         },
         "xg": {
-          "home": 1.62,
-          "away": 0.97
+          "home": 1.49,
+          "away": 1.14
         }
       },
       "factors": {
         "available": [
           "market",
-          "home_away"
+          "home_away",
+          "recent_form",
+          "head_to_head",
+          "rest_days"
         ],
-        "data_completeness": 0.2857
+        "data_completeness": 0.7143
       }
     },
     {
@@ -3304,6 +3235,40 @@
         "1": 3.35,
         "0": 1.89
       },
+      "dynamics": {
+        "home": {
+          "form_last10": {
+            "played": 10,
+            "w": 5,
+            "d": 2,
+            "l": 3,
+            "points": 17,
+            "gf": 11,
+            "ga": 9
+          },
+          "rest_days": 15,
+          "last_match_date": "2026-12-20"
+        },
+        "away": {
+          "form_last10": {
+            "played": 10,
+            "w": 2,
+            "d": 0,
+            "l": 8,
+            "points": 6,
+            "gf": 12,
+            "ga": 19
+          },
+          "rest_days": 22,
+          "last_match_date": "2026-12-13"
+        },
+        "head_to_head": {
+          "meetings": 34,
+          "home_wins": 14,
+          "draws": 10,
+          "away_wins": 10
+        }
+      },
       "spf": {
         "odds": {
           "3": 1.67,
@@ -3311,14 +3276,14 @@
           "0": 4.05
         },
         "probabilities": {
-          "3": 0.517,
+          "3": 0.5371,
           "1": 0.258,
-          "0": 0.225
+          "0": 0.2049
         },
         "pick": "3",
         "pick_label": "主胜",
-        "confidence": 0.517,
-        "value_edge": -0.1366
+        "confidence": 0.5371,
+        "value_edge": -0.103
       },
       "rq": {
         "odds": {
@@ -3327,30 +3292,33 @@
           "0": 1.89
         },
         "probabilities": {
-          "3": 0.2704,
-          "1": 0.2561,
-          "0": 0.4735
+          "3": 0.3002,
+          "1": 0.2608,
+          "0": 0.439
         },
         "pick": "0",
         "pick_label": "让负",
-        "confidence": 0.4735,
-        "value_edge": -0.1051,
+        "confidence": 0.439,
+        "value_edge": -0.1703,
         "margin_model": {
-          "3": 0.2674,
-          "1": 0.2502,
-          "0": 0.4825
+          "3": 0.3269,
+          "1": 0.2595,
+          "0": 0.4136
         },
         "xg": {
-          "home": 1.53,
-          "away": 0.91
+          "home": 1.68,
+          "away": 0.79
         }
       },
       "factors": {
         "available": [
           "market",
-          "home_away"
+          "home_away",
+          "recent_form",
+          "head_to_head",
+          "rest_days"
         ],
-        "data_completeness": 0.2857
+        "data_completeness": 0.7143
       }
     },
     {
@@ -3374,40 +3342,6 @@
         "1": 3.5,
         "0": 2.07
       },
-      "dynamics": {
-        "home": {
-          "form_last10": {
-            "played": 10,
-            "w": 2,
-            "d": 1,
-            "l": 7,
-            "points": 7,
-            "gf": 8,
-            "ga": 20
-          },
-          "rest_days": 16,
-          "last_match_date": "2026-12-19"
-        },
-        "away": {
-          "form_last10": {
-            "played": 10,
-            "w": 2,
-            "d": 6,
-            "l": 2,
-            "points": 12,
-            "gf": 11,
-            "ga": 13
-          },
-          "rest_days": 14,
-          "last_match_date": "2026-12-21"
-        },
-        "head_to_head": {
-          "meetings": 28,
-          "home_wins": 8,
-          "draws": 6,
-          "away_wins": 14
-        }
-      },
       "spf": {
         "odds": {
           "3": 6.6,
@@ -3415,14 +3349,14 @@
           "0": 1.33
         },
         "probabilities": {
-          "3": 0.1662,
+          "3": 0.151,
           "1": 0.2066,
-          "0": 0.6272
+          "0": 0.6424
         },
         "pick": "0",
         "pick_label": "客胜",
-        "confidence": 0.6272,
-        "value_edge": -0.1658
+        "confidence": 0.6424,
+        "value_edge": -0.1456
       },
       "rq": {
         "odds": {
@@ -3431,35 +3365,30 @@
           "0": 2.07
         },
         "probabilities": {
-          "3": 0.3762,
-          "1": 0.2497,
-          "0": 0.3741
+          "3": 0.3415,
+          "1": 0.2485,
+          "0": 0.41
         },
         "pick": "3",
         "pick_label": "让胜",
-        "confidence": 0.3762,
-        "value_edge": 0.0157,
+        "confidence": 0.3415,
+        "value_edge": -0.0779,
         "margin_model": {
-          "3": 0.4273,
-          "1": 0.2485,
-          "0": 0.3241
+          "3": 0.3579,
+          "1": 0.2462,
+          "0": 0.3959
         },
         "xg": {
-          "home": 0.92,
-          "away": 1.76
-        },
-        "low_confidence": true,
-        "pick_note": "让球三项概率接近，模型把握较低，仅供参考"
+          "home": 0.85,
+          "away": 2.0
+        }
       },
       "factors": {
         "available": [
           "market",
-          "home_away",
-          "recent_form",
-          "head_to_head",
-          "rest_days"
+          "home_away"
         ],
-        "data_completeness": 0.7143
+        "data_completeness": 0.2857
       }
     },
     {
@@ -3483,6 +3412,40 @@
         "1": 3.6,
         "0": 2.6
       },
+      "dynamics": {
+        "home": {
+          "form_last10": {
+            "played": 10,
+            "w": 5,
+            "d": 1,
+            "l": 4,
+            "points": 16,
+            "gf": 15,
+            "ga": 18
+          },
+          "rest_days": 16,
+          "last_match_date": "2026-12-19"
+        },
+        "away": {
+          "form_last10": {
+            "played": 10,
+            "w": 6,
+            "d": 3,
+            "l": 1,
+            "points": 21,
+            "gf": 25,
+            "ga": 10
+          },
+          "rest_days": 13,
+          "last_match_date": "2026-12-22"
+        },
+        "head_to_head": {
+          "meetings": 32,
+          "home_wins": 7,
+          "draws": 8,
+          "away_wins": 17
+        }
+      },
       "spf": {
         "odds": {
           "3": 4.2,
@@ -3490,14 +3453,14 @@
           "0": 1.53
         },
         "probabilities": {
-          "3": 0.2219,
+          "3": 0.2085,
           "1": 0.2169,
-          "0": 0.5612
+          "0": 0.5746
         },
         "pick": "0",
         "pick_label": "客胜",
-        "confidence": 0.5612,
-        "value_edge": -0.1414
+        "confidence": 0.5746,
+        "value_edge": -0.1209
       },
       "rq": {
         "odds": {
@@ -3506,30 +3469,35 @@
           "0": 2.6
         },
         "probabilities": {
-          "3": 0.4287,
-          "1": 0.2367,
-          "0": 0.3346
+          "3": 0.3964,
+          "1": 0.238,
+          "0": 0.3656
         },
         "pick": "3",
         "pick_label": "让胜",
-        "confidence": 0.4287,
-        "value_edge": -0.0997,
+        "confidence": 0.3964,
+        "value_edge": -0.1676,
         "margin_model": {
-          "3": 0.4392,
-          "1": 0.2295,
-          "0": 0.3314
+          "3": 0.3746,
+          "1": 0.232,
+          "0": 0.3933
         },
         "xg": {
-          "home": 1.17,
-          "away": 1.97
-        }
+          "home": 1.04,
+          "away": 2.15
+        },
+        "low_confidence": true,
+        "pick_note": "让球三项概率接近，模型把握较低，仅供参考"
       },
       "factors": {
         "available": [
           "market",
-          "home_away"
+          "home_away",
+          "recent_form",
+          "head_to_head",
+          "rest_days"
         ],
-        "data_completeness": 0.2857
+        "data_completeness": 0.7143
       }
     },
     {
@@ -3660,40 +3628,6 @@
         "1": 3.45,
         "0": 3.73
       },
-      "dynamics": {
-        "home": {
-          "form_last10": {
-            "played": 10,
-            "w": 6,
-            "d": 3,
-            "l": 1,
-            "points": 21,
-            "gf": 17,
-            "ga": 9
-          },
-          "rest_days": 15,
-          "last_match_date": "2026-12-20"
-        },
-        "away": {
-          "form_last10": {
-            "played": 10,
-            "w": 7,
-            "d": 1,
-            "l": 2,
-            "points": 22,
-            "gf": 27,
-            "ga": 11
-          },
-          "rest_days": 15,
-          "last_match_date": "2026-12-20"
-        },
-        "head_to_head": {
-          "meetings": 49,
-          "home_wins": 1,
-          "draws": 15,
-          "away_wins": 33
-        }
-      },
       "spf": {
         "odds": {
           "3": 3.5,
@@ -3701,14 +3635,14 @@
           "0": 1.85
         },
         "probabilities": {
-          "3": 0.2534,
+          "3": 0.2592,
           "1": 0.2744,
-          "0": 0.4722
+          "0": 0.4664
         },
         "pick": "0",
         "pick_label": "客胜",
-        "confidence": 0.4722,
-        "value_edge": -0.1264
+        "confidence": 0.4664,
+        "value_edge": -0.1372
       },
       "rq": {
         "odds": {
@@ -3717,33 +3651,30 @@
           "0": 3.73
         },
         "probabilities": {
-          "3": 0.544,
-          "1": 0.2401,
-          "0": 0.2159
+          "3": 0.5219,
+          "1": 0.2492,
+          "0": 0.2289
         },
         "pick": "3",
         "pick_label": "让胜",
-        "confidence": 0.544,
-        "value_edge": -0.0643,
+        "confidence": 0.5219,
+        "value_edge": -0.1023,
         "margin_model": {
-          "3": 0.5777,
-          "1": 0.2258,
-          "0": 0.1965
+          "3": 0.5334,
+          "1": 0.2441,
+          "0": 0.2225
         },
         "xg": {
-          "home": 1.12,
-          "away": 1.36
+          "home": 0.94,
+          "away": 1.37
         }
       },
       "factors": {
         "available": [
           "market",
-          "home_away",
-          "recent_form",
-          "head_to_head",
-          "rest_days"
+          "home_away"
         ],
-        "data_completeness": 0.7143
+        "data_completeness": 0.2857
       }
     },
     {
@@ -3767,40 +3698,6 @@
         "1": 3.85,
         "0": 2.17
       },
-      "dynamics": {
-        "home": {
-          "form_last10": {
-            "played": 10,
-            "w": 4,
-            "d": 1,
-            "l": 5,
-            "points": 13,
-            "gf": 17,
-            "ga": 20
-          },
-          "rest_days": 14,
-          "last_match_date": "2026-12-21"
-        },
-        "away": {
-          "form_last10": {
-            "played": 10,
-            "w": 8,
-            "d": 2,
-            "l": 0,
-            "points": 26,
-            "gf": 27,
-            "ga": 5
-          },
-          "rest_days": 15,
-          "last_match_date": "2026-12-20"
-        },
-        "head_to_head": {
-          "meetings": 40,
-          "home_wins": 10,
-          "draws": 12,
-          "away_wins": 18
-        }
-      },
       "spf": {
         "odds": {
           "3": 5.05,
@@ -3808,14 +3705,14 @@
           "0": 1.4
         },
         "probabilities": {
-          "3": 0.1771,
+          "3": 0.1894,
           "1": 0.1994,
-          "0": 0.6235
+          "0": 0.6112
         },
         "pick": "0",
         "pick_label": "客胜",
-        "confidence": 0.6235,
-        "value_edge": -0.1271
+        "confidence": 0.6112,
+        "value_edge": -0.1443
       },
       "rq": {
         "odds": {
@@ -3824,33 +3721,32 @@
           "0": 2.17
         },
         "probabilities": {
-          "3": 0.3158,
-          "1": 0.2258,
-          "0": 0.4584
+          "3": 0.3782,
+          "1": 0.2275,
+          "0": 0.3943
         },
         "pick": "0",
         "pick_label": "让负",
-        "confidence": 0.4584,
-        "value_edge": -0.0053,
+        "confidence": 0.3943,
+        "value_edge": -0.1444,
         "margin_model": {
-          "3": 0.2643,
-          "1": 0.2236,
-          "0": 0.5121
+          "3": 0.389,
+          "1": 0.2269,
+          "0": 0.384
         },
         "xg": {
-          "home": 0.81,
-          "away": 2.46
-        }
+          "home": 1.14,
+          "away": 2.18
+        },
+        "low_confidence": true,
+        "pick_note": "让球三项概率接近，模型把握较低，仅供参考"
       },
       "factors": {
         "available": [
           "market",
-          "home_away",
-          "recent_form",
-          "head_to_head",
-          "rest_days"
+          "home_away"
         ],
-        "data_completeness": 0.7143
+        "data_completeness": 0.2857
       }
     },
     {
@@ -4133,6 +4029,6 @@
   "source": {
     "name": "澳客网竞彩赛程与固定奖金（与官方同步）",
     "url": "https://www.okooo.com/jingcai/",
-    "checked_at": "2027-01-01T16:18:53.109362+08:00"
+    "checked_at": "2027-01-01T21:59:02.805176+08:00"
   }
 }
