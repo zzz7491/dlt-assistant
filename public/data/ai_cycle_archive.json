@@ -4771,6 +4771,175 @@
       "editorial_policy": "grounded-editorial-v1",
       "editorial_removed_clauses": 0,
       "reviewed_at": "2026-12-28T14:05:56.468118+00:00"
+    },
+    {
+      "status": "completed",
+      "model": "qwen4:35b-a3b-local",
+      "route": "qwen3.6:35b-a3b",
+      "prompt_version": "dlt-ai-cycle-v6",
+      "generated_at": "2027-01-02T17:12:58.655717+00:00",
+      "input_hash": "30d3329cdf34ccb822adb64d9bdee58bb987247887162497855de252879122f5",
+      "sections": {
+        "overview": {
+          "evidence_ids": [
+            "single_selection",
+            "candidate_comparison",
+            "compound_budget",
+            "history_window",
+            "single_structure",
+            "compound_structure"
+          ],
+          "text": "本期分析基于截止27001期的五十期样本窗口，候选池共六组单注方案，综合评分从38.76到47.0不等。正式单注与候选5并列排名第一，评分由策略基础、历史表现、近期表现和结构贴合四个维度加权构成，其中近期表现维度得分明显偏低，说明该方案在短期频率指标上并不突出，而是依靠策略基础分拉高综合排名。候选比较中，排名靠后的方案与正式单注在综合分上存在数分级差，这一差距反映了不同号码组合在多维指标上的取舍差异。复式方案以8+4结构展开，投注成本显著高于单注，覆盖更广但预算投入成倍增加，需在覆盖面与支出之间权衡。"
+        },
+        "single_reason": {
+          "evidence_ids": [
+            "single_selection",
+            "single_structure",
+            "single_front_11",
+            "single_back_9",
+            "single_identity"
+          ],
+          "text": "该正式单注在候选池中综合评分并列最高，策略基础与历史表现两项得分相对突出，但近期表现维度得分明显偏低，说明算法在长周期频率与短期活跃之间做了取舍，最终选择了历史积累充分但近期并非最热的号码组合。前区奇偶比为三比二，和值处于中间区间，跨度较大，结构上偏向分散覆盖而非集中某一区段。后区所选两枚号码在样本窗口内出现频率均处于较高水平，但当前遗漏状态不同，反映出后区选取兼顾了高频与间隔差异。需要指出的是，综合评分仅反映算法对多维指标的加权排序结果，并非对中奖概率的估计，近期表现维度的低分提示该组合在短周期内并未获得算法的优先认可，这是评审时应当正视的局限。"
+        },
+        "compound_reason": {
+          "evidence_ids": [
+            "compound_front_6",
+            "compound_structure",
+            "compound_budget",
+            "compound_identity"
+          ],
+          "text": "复式前区纳入遗漏较长的号码，目的是扩大覆盖区间以容纳更多组合可能，但代价是单注均摊成本上升。前区奇偶各半、和值与跨度处于中间区间，说明该复式在结构上追求分散而非集中押注某一区段。展开注数较多导致基本投注金额显著高于单注方案，取舍核心在于用更高投入换取更宽的号码覆盖面，而非提升单注命中概率。"
+        },
+        "risk": {
+          "evidence_ids": [
+            "uncertainty",
+            "single_selection",
+            "compound_budget",
+            "history_window"
+          ],
+          "text": "每期开奖相互独立，历史频率与综合评分均不构成中奖概率的保证，任何组合在下一期被抽中的可能性不受过往出现次数影响。正式单注综合分虽在候选中排名第一，但该分数仅反映算法对历史特征的加权匹配程度，并非对结果的预判能力。复式方案展开注数较多，对应投入金额显著高于单注，覆盖范围扩大的同时资金消耗也成倍增加，需在参与前充分认知这一取舍关系。"
+        },
+        "next_focus": {
+          "evidence_ids": [
+            "candidate_comparison",
+            "compound_front_6",
+            "compound_structure",
+            "previous_review",
+            "history_window",
+            "single_identity",
+            "compound_identity"
+          ],
+          "text": "本期尚无可用的上期AI复盘记录，下一期关注点需从零建立参照。候选比较中，排名靠前的若干候选与正式单注在前区存在多个共享号码，这种重叠程度反映了算法评分对特定号码的偏好集中方向，可作为后续评审时判断候选间差异度的参考。复式前区中个别号码当前遗漏值明显高于其余号码，遗漏指标在评审中用于衡量号码近期出现的间隔，但遗漏本身不构成下期出现的依据，需结合出现频率综合审视。复式前区奇偶各半、和值与跨度的结构特征，在下一期评审中可作为结构贴合度评分的对照基准，观察新候选是否延续或偏离当前结构取向。由于缺乏历史复盘，下一期应重点积累事前AI理由记录，以便后续进行理由核验与取舍回溯。"
+        }
+      },
+      "model_evidence_ids": {
+        "overview": [
+          "single_selection",
+          "candidate_comparison",
+          "compound_budget",
+          "history_window"
+        ],
+        "single_reason": [
+          "single_selection",
+          "single_structure",
+          "single_front_11",
+          "single_back_9"
+        ],
+        "compound_reason": [
+          "compound_front_6",
+          "compound_structure",
+          "compound_budget"
+        ],
+        "risk": [
+          "uncertainty",
+          "single_selection",
+          "compound_budget"
+        ],
+        "next_focus": [
+          "candidate_comparison",
+          "compound_front_6",
+          "compound_structure",
+          "previous_review"
+        ]
+      },
+      "evidence_policy": "model-plus-canonical-v1",
+      "kind": "analysis",
+      "issue": "27002",
+      "identity": {
+        "target_issue": "27002",
+        "single": {
+          "front": [
+            2,
+            11,
+            17,
+            25,
+            32
+          ],
+          "back": [
+            9,
+            12
+          ]
+        },
+        "compound": {
+          "format": "8+4",
+          "front": [
+            1,
+            2,
+            6,
+            11,
+            17,
+            18,
+            25,
+            32
+          ],
+          "back": [
+            4,
+            6,
+            9,
+            12
+          ]
+        }
+      },
+      "history_cutoff": "27001",
+      "evidence": {
+        "history_window": "样本50期，截止27001期，目标27002期。",
+        "selection_role": "号码由现有算法构造并已冻结；本次AI负责综合分析、候选评审和解释，不重新选号，不把候选的随机构造冒称为AI选号。",
+        "uncertainty": "每期开奖相互独立；历史频率和评分不是中奖概率；不保证任何组合中奖。",
+        "single_identity": "已冻结正式单注：前区[2, 11, 17, 25, 32]，后区[9, 12]。",
+        "compound_identity": "已冻结复式：前区[1, 2, 6, 11, 17, 18, 25, 32]，后区[4, 6, 9, 12]。",
+        "single_front_2": "前区 02：近50期出现12次，当前遗漏1期。",
+        "single_front_11": "前区 11：近50期出现8次，当前遗漏5期。",
+        "single_front_17": "前区 17：近50期出现12次，当前遗漏4期。",
+        "single_front_25": "前区 25：近50期出现11次，当前遗漏5期。",
+        "single_front_32": "前区 32：近50期出现10次，当前遗漏1期。",
+        "single_back_9": "后区 09：近50期出现13次，当前遗漏1期。",
+        "single_back_12": "后区 12：近50期出现12次，当前遗漏4期。",
+        "single_structure": "前区奇数3个、偶数2个，和值87，跨度30。",
+        "compound_front_1": "前区 01：近50期出现12次，当前遗漏2期。",
+        "compound_front_2": "前区 02：近50期出现12次，当前遗漏1期。",
+        "compound_front_6": "前区 06：近50期出现9次，当前遗漏10期。",
+        "compound_front_11": "前区 11：近50期出现8次，当前遗漏5期。",
+        "compound_front_17": "前区 17：近50期出现12次，当前遗漏4期。",
+        "compound_front_18": "前区 18：近50期出现9次，当前遗漏2期。",
+        "compound_front_25": "前区 25：近50期出现11次，当前遗漏5期。",
+        "compound_front_32": "前区 32：近50期出现10次，当前遗漏1期。",
+        "compound_back_4": "后区 04：近50期出现11次，当前遗漏3期。",
+        "compound_back_6": "后区 06：近50期出现12次，当前遗漏2期。",
+        "compound_back_9": "后区 09：近50期出现13次，当前遗漏1期。",
+        "compound_back_12": "后区 12：近50期出现12次，当前遗漏4期。",
+        "compound_structure": "前区奇数4个、偶数4个，和值112，跨度31。",
+        "single_selection": "正式单注综合分47.0，候选排名1；策略基础60.0、历史表现50.0、近期表现20.0、结构贴合50.0。分数不是概率。",
+        "candidate_comparison": "候选1：前区[1, 2, 17, 25, 32]、后区[9, 12]，综合分41.55，排名4；候选2：前区[6, 7, 14, 20, 22]、后区[3, 12]，综合分38.76，排名6；候选3：前区[2, 11, 22, 25, 32]、后区[7, 9]，综合分40.85，排名5；候选4：前区[1, 2, 17, 18, 25]、后区[9, 12]，综合分43.51，排名3；候选5：前区[10, 11, 23, 25, 33]、后区[8, 12]，综合分47.0，排名1；候选6：前区[2, 11, 17, 25, 32]、后区[9, 12]，综合分47.0，排名1",
+        "compound_budget": "复式8+4，展开336注，基本投注672元，全部追加合计1008元。",
+        "previous_review": "尚无可用的上期AI复盘；不编造历史AI建议。"
+      },
+      "previous_review": null,
+      "created_before_draw": true,
+      "historical_data_hash": "c06f7730d83153ad5ef2c977749017f245415fdb4c33987f35f28e0e469e7296",
+      "raw_source_hash": "aca28e3b63cb41f58b66bbf8f564f3187d9c194b2d313a33ead09c2988465968",
+      "editorial_policy": "grounded-editorial-v1",
+      "editorial_removed_clauses": 0,
+      "reviewed_at": "2027-01-02T17:12:58.656371+00:00"
     }
   ],
   "reviews": [
@@ -9650,6 +9819,234 @@
         },
         "improvement": {
           "source_issue": "26149",
+          "text": "本期前区推荐无连号，实际无连号。持续对照同期开奖与推荐的连号比例，不因单期结果强求间距或追补连号。"
+        },
+        "verdict": null
+      }
+    },
+    {
+      "status": "completed",
+      "model": "qwen4:35b-a3b-local",
+      "route": "qwen3.6:35b-a3b",
+      "prompt_version": "dlt-ai-cycle-v6",
+      "generated_at": "2027-01-02T17:12:10.144456+00:00",
+      "input_hash": "1ff6ad39faaa399a82530215bd6cb1619d4ecc526aa4642da614455cf3b8eaf1",
+      "sections": {
+        "summary": {
+          "evidence_ids": [
+            "single_outcome",
+            "compound_outcome",
+            "structure_comparison",
+            "reason_audit"
+          ],
+          "text": "本期单注前区命中一个号码、后区两个号码全部命中，后区双中的贡献直接体现在奖级上；前区和值偏差较大，结构贴合子项中奇偶比虽一致但和值偏离显著，印证了事前分析中奇偶比维度区分力有限的判断。复式方案展开后命中分布集中在前区单号搭配后区单号与双号的组合区间，前区两个号码命中的注次贡献了较高奖级的注数，但整体成本与奖金的差额反映了宽幅覆盖策略在单期结算中的实际回报水平。以上均为假设投注结算，不构成对策略有效性的证明。"
+        },
+        "reason_check": {
+          "evidence_ids": [
+            "structure_comparison",
+            "single_frozen",
+            "prior_analysis"
+          ],
+          "text": "事前AI理由对正式单注提出了三项核心判断：近期表现子项得分偏低、前区结构偏向偶数端且和值处于中低区间、综合分并列最高但区分力有限。对照实际开奖，前区和值偏差达三十六，说明事前对和值区间的结构描述虽准确刻画了该注特征，但结构贴合本身并未转化为号码命中。事前指出的奇偶比判断——三偶两奇——与实际前区奇数个数一致，验证了结构贴合子项在该维度上的描述准确性，但事前AI也明确承认结构贴合不等于号码命中，这一局限在本期得到印证。事前对综合分并列第一但区分力不足的警示，在事后复盘视角下同样成立：评分排名未能预示命中结果，排名先后不应被理解为命中概率差异。整体而言，事前理由在结构特征描述层面与实际开奖可观察事实基本一致，但在命中预测层面未提供有效支撑，这与事前AI自身对评分体系局限性的声明相吻合。"
+        },
+        "limitations": {
+          "evidence_ids": [
+            "structure_comparison",
+            "uncertainty",
+            "original_statistical_basis",
+            "prior_analysis"
+          ],
+          "text": "结构贴合指标衡量的是推荐号码与实际开奖在奇偶比、和值等维度上的接近程度，但结构贴合不等于号码命中，两者之间不存在因果关联。统计依据基于最近十期已开奖表现对候选加权，历史频率与综合评分均不构成对下期结果的概率估计，任何单期结算结果都无法证明或否定预测能力。候选间综合分差距有限，排名先后不应被理解为命中概率的差异，评分体系各子项权重的可追溯性尚不完整，总分排序的可靠性判断存在局限。"
+        },
+        "next_focus": {
+          "evidence_ids": [
+            "structure_comparison",
+            "prior_analysis",
+            "uncertainty",
+            "draw"
+          ],
+          "text": "上期复盘明确了三项待跟踪方向：近期表现子项得分能否改善、结构贴合子项在奇偶比维度的区分力、以及候选间各子项得分离散程度是否收窄。本期结构比较显示，推荐前区和值与实际和值之间存在较大绝对偏差，而奇偶比恰好一致，说明结构贴合子项在不同维度上的区分力并不均匀——奇偶比仅两个取值，天然筛选粒度有限，和值偏差则能反映更细的分布差异，下一期应关注该子项在偏差幅度较大时能否提供有效的筛选参考。候选间综合分差距有限这一特征在本期依然存在，总分排序对候选的区分力不足是评分体系层面的结构性问题，下一期需继续观察各子项得分的离散程度是否收窄，而非仅依赖总分排名做取舍。此外，每期开奖相互独立，上述子项的改善或收窄均不构成对下期命中概率的估计，跟踪方向的意义在于评估评分体系本身的迭代效果，而非预测号码。"
+        }
+      },
+      "model_evidence_ids": {
+        "summary": [
+          "single_outcome",
+          "compound_outcome",
+          "structure_comparison",
+          "reason_audit"
+        ],
+        "reason_check": [
+          "structure_comparison",
+          "single_frozen",
+          "prior_analysis"
+        ],
+        "limitations": [
+          "structure_comparison",
+          "uncertainty",
+          "original_statistical_basis",
+          "prior_analysis"
+        ],
+        "next_focus": [
+          "structure_comparison",
+          "prior_analysis",
+          "uncertainty"
+        ]
+      },
+      "evidence_policy": "model-plus-canonical-v1",
+      "kind": "review",
+      "issue": "26150",
+      "identity": {
+        "issue": "26150",
+        "single": {
+          "front": [
+            2,
+            6,
+            11,
+            17,
+            25
+          ],
+          "back": [
+            8,
+            9
+          ]
+        },
+        "actual": {
+          "front": [
+            2,
+            5,
+            23,
+            32,
+            35
+          ],
+          "back": [
+            8,
+            9
+          ]
+        },
+        "snapshot_hash": "0c68b2c2e5f5f21bd05f9a823fbeb0d5bbdccbfa5c2ac17cca559f98adaacddd",
+        "compound": {
+          "format": "8+4",
+          "front": [
+            1,
+            2,
+            6,
+            11,
+            17,
+            18,
+            25,
+            32
+          ],
+          "back": [
+            6,
+            8,
+            9,
+            12
+          ]
+        }
+      },
+      "evidence": {
+        "single_outcome": "展开1注，命中分布（前区+后区）：1+2命中1注；奖级：七等奖1注；基本成本2元，税前基本奖金5元。是假设投注结算，不是客户真实收益。",
+        "draw": "实际开奖前区[2, 5, 23, 32, 35]，后区[8, 9]；期号26150，日期2026-12-30。",
+        "single_frozen": "当期冻结单注前区[2, 6, 11, 17, 25]，后区[8, 9]；当时评分47.0；当期冻结记录完整性已校验。",
+        "uncertainty": "本次结果不能证明预测能力或策略优势；不能把命中等级当作中奖奖级；成本与回报均为按公告结算的假设投注，不是客户真实投注。",
+        "original_statistical_basis": "依据最近十期已开奖表现，前后区分别给各路候选加权，AI 合成意见占一份平均权重。下列记录可核对每个号码的候选来源与历史表现，未在其他候选中出现的号码单独标明。",
+        "structure_comparison": "推荐前区和值61、实际和值97，绝对偏差36；推荐前区奇数3个，实际前区奇数3个。结构贴合不等于号码命中。",
+        "compound_outcome": "展开336注，命中分布（前区+后区）：0+0命中6注、0+1命中24注、0+2命中6注、1+0命中30注、1+1命中120注、1+2命中30注、2+0命中20注、2+1命中80注、2+2命中20注；奖级：六等奖20注、七等奖116注；基本成本672元，税前基本奖金880元。是假设投注结算，不是客户真实收益。",
+        "prior_analysis": "overview：本次分析基于截止26149期的五十期样本窗口，面向26150期进行候选评审。六个候选中，正式单注与候选5并列综合分最高、排名并列第一，但两者前区与后区号码完全不同，说明评分体系在该分数段内存在区分力不足的问题——相同总分对应了截然不同的号码结构，取舍时需结合结构特征而非仅依赖排名。正式单注前区和值偏低、跨度紧凑，而复式前区和值与跨度均明显更大，奇偶比从偏奇转为均分，两者在结构集中度上代表了不同取向。候选间综合分跨度有限，排名差异更多反映子项得分的微小波动，而非号码质量的显著分层。；single_reason：该正式单注在候选中综合分并列最高，但近期表现子项得分明显偏低，说明算法在短期频率维度未能给出积极评价，这是取舍中需正视的短板。前区奇偶比为三偶两奇，和值处于中低区间，整体结构偏向偶数端。前区部分号码当前遗漏期数较长，后区亦有号码处于较高遗漏状态，这些遗漏指标反映的是历史间隔而非未来趋势，但在评审中作为结构多样性参考，提示该注在号码间隔分布上存在一定集中度风险。综合分并列第一意味着与其他候选的区分力有限，排名本身不构成优先选择的充分依据。；compound_reason：复式方案将前区扩展至八个号码，展开注数与对应投注金额同步放大，核心取舍在于以更高成本换取更宽的号码覆盖面，而非提升单注命中概率。前区奇偶各半、跨度覆盖整个号码区间，说明选号在结构维度上追求宽幅分布，但宽跨度也意味着和值集中度降低，组合内部离散程度较大。新增号码中既有近期高频且刚开出的号码，也有频率偏低、遗漏较短的号码，两者在历史频率子项上的贡献差异明显，体现了在有限复式名额内平衡频率与覆盖广度的取舍。；risk：每期开奖相互独立，历史频率与综合评分均不构成对下期结果的概率估计，任何组合都不保证中奖。正式单注综合分在候选中并列最高，但候选间总分差距有限，排名先后不应被理解为命中概率的差异。上期复盘已指出结构贴合子项在奇偶比维度区分力不足、统计依据缺失等问题，意味着当前评分体系各子项权重的可追溯性尚不完整，总分排序的可靠性判断存在局限。以上不确定性应在决策时充分认知，而非仅凭排名做单一取舍。；next_focus：上期复盘提出三项待跟踪方向：近期表现子项得分能否改善、结构贴合子项在奇偶比维度的区分力、以及候选间各子项得分离散程度是否收窄。本期候选比较中，排名靠前的两组综合分相同，而排名末位与首位之间差距有限，说明总分排序对候选的区分力仍然不足，下一期应继续观察各子项得分的离散程度是否收窄，而非仅依赖总分排名做取舍。正式单注的近期表现子项得分偏低，该子项能否改善仍是核心观察点。此外，前区奇偶比在结构贴合维度上的评分区分力有限，下一期需关注该子项在不同偏差模式下能否提供更有效的筛选参考。",
+        "reason_audit": "必须对照上述真实事前AI理由逐项核验；区分可观察的结构是否满足和未被证实的未来倾向，不得用事后走势编新理由。"
+      },
+      "settlement": {
+        "single": {
+          "matches": {
+            "1+2": 1
+          },
+          "prizes": [
+            {
+              "tier": "七等奖",
+              "tickets": 1,
+              "per_ticket_yuan": 5
+            }
+          ],
+          "tickets": 1,
+          "basic_cost_yuan": 2,
+          "basic_payout_yuan": "5",
+          "all_additional_cost_yuan": 3,
+          "all_additional_payout_yuan": "5",
+          "payout_status": "verified",
+          "rule_version": "26014-seven-tiers",
+          "rule_source": "https://m.lottery.gov.cn/ksjz/m/yxgz_dlt/",
+          "simulation": true
+        },
+        "compound": {
+          "matches": {
+            "0+0": 6,
+            "0+1": 24,
+            "0+2": 6,
+            "1+0": 30,
+            "1+1": 120,
+            "1+2": 30,
+            "2+0": 20,
+            "2+1": 80,
+            "2+2": 20
+          },
+          "prizes": [
+            {
+              "tier": "六等奖",
+              "tickets": 20,
+              "per_ticket_yuan": 15
+            },
+            {
+              "tier": "七等奖",
+              "tickets": 116,
+              "per_ticket_yuan": 5
+            }
+          ],
+          "tickets": 336,
+          "basic_cost_yuan": 672,
+          "basic_payout_yuan": "880",
+          "all_additional_cost_yuan": 1008,
+          "all_additional_payout_yuan": "880",
+          "payout_status": "verified",
+          "rule_version": "26014-seven-tiers",
+          "rule_source": "https://m.lottery.gov.cn/ksjz/m/yxgz_dlt/",
+          "simulation": true
+        }
+      },
+      "has_pre_draw_ai": true,
+      "prior_analysis_hash": "024b9316ff137ba69c5ae69463346f198f68c178393d081a6538586531659a42",
+      "raw_source_hash": "02ddf7b873a87f14362cd5eb0129a175f1e3724714c0165140be3843284634a8",
+      "editorial_policy": "grounded-editorial-v1",
+      "editorial_removed_clauses": 0,
+      "reviewed_at": "2027-01-02T17:12:10.145283+00:00",
+      "reflection": {
+        "version": "reflection-math-v2",
+        "generated_at": "2027-01-02T17:12:10.146193+00:00",
+        "model": "math-v2",
+        "front_hits": 1,
+        "back_hits": 2,
+        "causes": [
+          {
+            "code": "sum_bias",
+            "text": "和值偏差：推荐和值61、实际97，推荐偏低36。"
+          },
+          {
+            "code": "far_miss",
+            "text": "前区命中1个，另有1个未命中号码与最近推荐号相差一位。"
+          },
+          {
+            "code": "front_distance",
+            "text": "前区开奖号与最近推荐号的差值为 2 差 0、5 差 1、23 差 2、32 差 7、35 差 10。仅差值为零计入命中。"
+          }
+        ],
+        "front_distances": {
+          "2": 0,
+          "5": 1,
+          "23": 2,
+          "32": 7,
+          "35": 10
+        },
+        "improvement": {
+          "source_issue": "26150",
           "text": "本期前区推荐无连号，实际无连号。持续对照同期开奖与推荐的连号比例，不因单期结果强求间距或追补连号。"
         },
         "verdict": null
@@ -19079,6 +19476,362 @@
       },
       "created_before_draw": true,
       "historical_data_hash": "c242ad231327fd48588bc8feaffb494c7b548994c3200069fbd11702eccfe866"
+    },
+    "02ddf7b873a87f14362cd5eb0129a175f1e3724714c0165140be3843284634a8": {
+      "status": "completed",
+      "model": "qwen4:35b-a3b-local",
+      "route": "qwen3.6:35b-a3b",
+      "prompt_version": "dlt-ai-cycle-v6",
+      "generated_at": "2027-01-02T17:12:10.144456+00:00",
+      "input_hash": "1ff6ad39faaa399a82530215bd6cb1619d4ecc526aa4642da614455cf3b8eaf1",
+      "sections": {
+        "summary": {
+          "evidence_ids": [
+            "single_outcome",
+            "compound_outcome",
+            "structure_comparison",
+            "reason_audit"
+          ],
+          "text": "本期单注前区命中一个号码、后区两个号码全部命中，后区双中的贡献直接体现在奖级上；前区和值偏差较大，结构贴合子项中奇偶比虽一致但和值偏离显著，印证了事前分析中奇偶比维度区分力有限的判断。复式方案展开后命中分布集中在前区单号搭配后区单号与双号的组合区间，前区两个号码命中的注次贡献了较高奖级的注数，但整体成本与奖金的差额反映了宽幅覆盖策略在单期结算中的实际回报水平。以上均为假设投注结算，不构成对策略有效性的证明。"
+        },
+        "reason_check": {
+          "evidence_ids": [
+            "structure_comparison",
+            "single_frozen",
+            "prior_analysis"
+          ],
+          "text": "事前AI理由对正式单注提出了三项核心判断：近期表现子项得分偏低、前区结构偏向偶数端且和值处于中低区间、综合分并列最高但区分力有限。对照实际开奖，前区和值偏差达三十六，说明事前对和值区间的结构描述虽准确刻画了该注特征，但结构贴合本身并未转化为号码命中。事前指出的奇偶比判断——三偶两奇——与实际前区奇数个数一致，验证了结构贴合子项在该维度上的描述准确性，但事前AI也明确承认结构贴合不等于号码命中，这一局限在本期得到印证。事前对综合分并列第一但区分力不足的警示，在事后复盘视角下同样成立：评分排名未能预示命中结果，排名先后不应被理解为命中概率差异。整体而言，事前理由在结构特征描述层面与实际开奖可观察事实基本一致，但在命中预测层面未提供有效支撑，这与事前AI自身对评分体系局限性的声明相吻合。"
+        },
+        "limitations": {
+          "evidence_ids": [
+            "structure_comparison",
+            "uncertainty",
+            "original_statistical_basis",
+            "prior_analysis"
+          ],
+          "text": "结构贴合指标衡量的是推荐号码与实际开奖在奇偶比、和值等维度上的接近程度，但结构贴合不等于号码命中，两者之间不存在因果关联。统计依据基于最近十期已开奖表现对候选加权，历史频率与综合评分均不构成对下期结果的概率估计，任何单期结算结果都无法证明或否定预测能力。候选间综合分差距有限，排名先后不应被理解为命中概率的差异，评分体系各子项权重的可追溯性尚不完整，总分排序的可靠性判断存在局限。"
+        },
+        "next_focus": {
+          "evidence_ids": [
+            "structure_comparison",
+            "prior_analysis",
+            "uncertainty",
+            "draw"
+          ],
+          "text": "上期复盘明确了三项待跟踪方向：近期表现子项得分能否改善、结构贴合子项在奇偶比维度的区分力、以及候选间各子项得分离散程度是否收窄。本期结构比较显示，推荐前区和值与实际和值之间存在较大绝对偏差，而奇偶比恰好一致，说明结构贴合子项在不同维度上的区分力并不均匀——奇偶比仅两个取值，天然筛选粒度有限，和值偏差则能反映更细的分布差异，下一期应关注该子项在偏差幅度较大时能否提供有效的筛选参考。候选间综合分差距有限这一特征在本期依然存在，总分排序对候选的区分力不足是评分体系层面的结构性问题，下一期需继续观察各子项得分的离散程度是否收窄，而非仅依赖总分排名做取舍。此外，每期开奖相互独立，上述子项的改善或收窄均不构成对下期命中概率的估计，跟踪方向的意义在于评估评分体系本身的迭代效果，而非预测号码。"
+        }
+      },
+      "model_evidence_ids": {
+        "summary": [
+          "single_outcome",
+          "compound_outcome",
+          "structure_comparison",
+          "reason_audit"
+        ],
+        "reason_check": [
+          "structure_comparison",
+          "single_frozen",
+          "prior_analysis"
+        ],
+        "limitations": [
+          "structure_comparison",
+          "uncertainty",
+          "original_statistical_basis",
+          "prior_analysis"
+        ],
+        "next_focus": [
+          "structure_comparison",
+          "prior_analysis",
+          "uncertainty"
+        ]
+      },
+      "evidence_policy": "model-plus-canonical-v1",
+      "kind": "review",
+      "issue": "26150",
+      "identity": {
+        "issue": "26150",
+        "single": {
+          "front": [
+            2,
+            6,
+            11,
+            17,
+            25
+          ],
+          "back": [
+            8,
+            9
+          ]
+        },
+        "actual": {
+          "front": [
+            2,
+            5,
+            23,
+            32,
+            35
+          ],
+          "back": [
+            8,
+            9
+          ]
+        },
+        "snapshot_hash": "0c68b2c2e5f5f21bd05f9a823fbeb0d5bbdccbfa5c2ac17cca559f98adaacddd",
+        "compound": {
+          "format": "8+4",
+          "front": [
+            1,
+            2,
+            6,
+            11,
+            17,
+            18,
+            25,
+            32
+          ],
+          "back": [
+            6,
+            8,
+            9,
+            12
+          ]
+        }
+      },
+      "evidence": {
+        "single_outcome": "展开1注，命中分布（前区+后区）：1+2命中1注；奖级：七等奖1注；基本成本2元，税前基本奖金5元。是假设投注结算，不是客户真实收益。",
+        "draw": "实际开奖前区[2, 5, 23, 32, 35]，后区[8, 9]；期号26150，日期2026-12-30。",
+        "single_frozen": "当期冻结单注前区[2, 6, 11, 17, 25]，后区[8, 9]；当时评分47.0；当期冻结记录完整性已校验。",
+        "uncertainty": "本次结果不能证明预测能力或策略优势；不能把命中等级当作中奖奖级；成本与回报均为按公告结算的假设投注，不是客户真实投注。",
+        "original_statistical_basis": "依据最近十期已开奖表现，前后区分别给各路候选加权，AI 合成意见占一份平均权重。下列记录可核对每个号码的候选来源与历史表现，未在其他候选中出现的号码单独标明。",
+        "structure_comparison": "推荐前区和值61、实际和值97，绝对偏差36；推荐前区奇数3个，实际前区奇数3个。结构贴合不等于号码命中。",
+        "compound_outcome": "展开336注，命中分布（前区+后区）：0+0命中6注、0+1命中24注、0+2命中6注、1+0命中30注、1+1命中120注、1+2命中30注、2+0命中20注、2+1命中80注、2+2命中20注；奖级：六等奖20注、七等奖116注；基本成本672元，税前基本奖金880元。是假设投注结算，不是客户真实收益。",
+        "prior_analysis": "overview：本次分析基于截止26149期的五十期样本窗口，面向26150期进行候选评审。六个候选中，正式单注与候选5并列综合分最高、排名并列第一，但两者前区与后区号码完全不同，说明评分体系在该分数段内存在区分力不足的问题——相同总分对应了截然不同的号码结构，取舍时需结合结构特征而非仅依赖排名。正式单注前区和值偏低、跨度紧凑，而复式前区和值与跨度均明显更大，奇偶比从偏奇转为均分，两者在结构集中度上代表了不同取向。候选间综合分跨度有限，排名差异更多反映子项得分的微小波动，而非号码质量的显著分层。；single_reason：该正式单注在候选中综合分并列最高，但近期表现子项得分明显偏低，说明算法在短期频率维度未能给出积极评价，这是取舍中需正视的短板。前区奇偶比为三偶两奇，和值处于中低区间，整体结构偏向偶数端。前区部分号码当前遗漏期数较长，后区亦有号码处于较高遗漏状态，这些遗漏指标反映的是历史间隔而非未来趋势，但在评审中作为结构多样性参考，提示该注在号码间隔分布上存在一定集中度风险。综合分并列第一意味着与其他候选的区分力有限，排名本身不构成优先选择的充分依据。；compound_reason：复式方案将前区扩展至八个号码，展开注数与对应投注金额同步放大，核心取舍在于以更高成本换取更宽的号码覆盖面，而非提升单注命中概率。前区奇偶各半、跨度覆盖整个号码区间，说明选号在结构维度上追求宽幅分布，但宽跨度也意味着和值集中度降低，组合内部离散程度较大。新增号码中既有近期高频且刚开出的号码，也有频率偏低、遗漏较短的号码，两者在历史频率子项上的贡献差异明显，体现了在有限复式名额内平衡频率与覆盖广度的取舍。；risk：每期开奖相互独立，历史频率与综合评分均不构成对下期结果的概率估计，任何组合都不保证中奖。正式单注综合分在候选中并列最高，但候选间总分差距有限，排名先后不应被理解为命中概率的差异。上期复盘已指出结构贴合子项在奇偶比维度区分力不足、统计依据缺失等问题，意味着当前评分体系各子项权重的可追溯性尚不完整，总分排序的可靠性判断存在局限。以上不确定性应在决策时充分认知，而非仅凭排名做单一取舍。；next_focus：上期复盘提出三项待跟踪方向：近期表现子项得分能否改善、结构贴合子项在奇偶比维度的区分力、以及候选间各子项得分离散程度是否收窄。本期候选比较中，排名靠前的两组综合分相同，而排名末位与首位之间差距有限，说明总分排序对候选的区分力仍然不足，下一期应继续观察各子项得分的离散程度是否收窄，而非仅依赖总分排名做取舍。正式单注的近期表现子项得分偏低，该子项能否改善仍是核心观察点。此外，前区奇偶比在结构贴合维度上的评分区分力有限，下一期需关注该子项在不同偏差模式下能否提供更有效的筛选参考。",
+        "reason_audit": "必须对照上述真实事前AI理由逐项核验；区分可观察的结构是否满足和未被证实的未来倾向，不得用事后走势编新理由。"
+      },
+      "settlement": {
+        "single": {
+          "matches": {
+            "1+2": 1
+          },
+          "prizes": [
+            {
+              "tier": "七等奖",
+              "tickets": 1,
+              "per_ticket_yuan": 5
+            }
+          ],
+          "tickets": 1,
+          "basic_cost_yuan": 2,
+          "basic_payout_yuan": "5",
+          "all_additional_cost_yuan": 3,
+          "all_additional_payout_yuan": "5",
+          "payout_status": "verified",
+          "rule_version": "26014-seven-tiers",
+          "rule_source": "https://m.lottery.gov.cn/ksjz/m/yxgz_dlt/",
+          "simulation": true
+        },
+        "compound": {
+          "matches": {
+            "0+0": 6,
+            "0+1": 24,
+            "0+2": 6,
+            "1+0": 30,
+            "1+1": 120,
+            "1+2": 30,
+            "2+0": 20,
+            "2+1": 80,
+            "2+2": 20
+          },
+          "prizes": [
+            {
+              "tier": "六等奖",
+              "tickets": 20,
+              "per_ticket_yuan": 15
+            },
+            {
+              "tier": "七等奖",
+              "tickets": 116,
+              "per_ticket_yuan": 5
+            }
+          ],
+          "tickets": 336,
+          "basic_cost_yuan": 672,
+          "basic_payout_yuan": "880",
+          "all_additional_cost_yuan": 1008,
+          "all_additional_payout_yuan": "880",
+          "payout_status": "verified",
+          "rule_version": "26014-seven-tiers",
+          "rule_source": "https://m.lottery.gov.cn/ksjz/m/yxgz_dlt/",
+          "simulation": true
+        }
+      },
+      "has_pre_draw_ai": true,
+      "prior_analysis_hash": "024b9316ff137ba69c5ae69463346f198f68c178393d081a6538586531659a42"
+    },
+    "aca28e3b63cb41f58b66bbf8f564f3187d9c194b2d313a33ead09c2988465968": {
+      "status": "completed",
+      "model": "qwen4:35b-a3b-local",
+      "route": "qwen3.6:35b-a3b",
+      "prompt_version": "dlt-ai-cycle-v6",
+      "generated_at": "2027-01-02T17:12:58.655717+00:00",
+      "input_hash": "30d3329cdf34ccb822adb64d9bdee58bb987247887162497855de252879122f5",
+      "sections": {
+        "overview": {
+          "evidence_ids": [
+            "single_selection",
+            "candidate_comparison",
+            "compound_budget",
+            "history_window",
+            "single_structure",
+            "compound_structure"
+          ],
+          "text": "本期分析基于截止27001期的五十期样本窗口，候选池共六组单注方案，综合评分从38.76到47.0不等。正式单注与候选5并列排名第一，评分由策略基础、历史表现、近期表现和结构贴合四个维度加权构成，其中近期表现维度得分明显偏低，说明该方案在短期频率指标上并不突出，而是依靠策略基础分拉高综合排名。候选比较中，排名靠后的方案与正式单注在综合分上存在数分级差，这一差距反映了不同号码组合在多维指标上的取舍差异。复式方案以8+4结构展开，投注成本显著高于单注，覆盖更广但预算投入成倍增加，需在覆盖面与支出之间权衡。"
+        },
+        "single_reason": {
+          "evidence_ids": [
+            "single_selection",
+            "single_structure",
+            "single_front_11",
+            "single_back_9",
+            "single_identity"
+          ],
+          "text": "该正式单注在候选池中综合评分并列最高，策略基础与历史表现两项得分相对突出，但近期表现维度得分明显偏低，说明算法在长周期频率与短期活跃之间做了取舍，最终选择了历史积累充分但近期并非最热的号码组合。前区奇偶比为三比二，和值处于中间区间，跨度较大，结构上偏向分散覆盖而非集中某一区段。后区所选两枚号码在样本窗口内出现频率均处于较高水平，但当前遗漏状态不同，反映出后区选取兼顾了高频与间隔差异。需要指出的是，综合评分仅反映算法对多维指标的加权排序结果，并非对中奖概率的估计，近期表现维度的低分提示该组合在短周期内并未获得算法的优先认可，这是评审时应当正视的局限。"
+        },
+        "compound_reason": {
+          "evidence_ids": [
+            "compound_front_6",
+            "compound_structure",
+            "compound_budget",
+            "compound_identity"
+          ],
+          "text": "复式前区纳入遗漏较长的号码，目的是扩大覆盖区间以容纳更多组合可能，但代价是单注均摊成本上升。前区奇偶各半、和值与跨度处于中间区间，说明该复式在结构上追求分散而非集中押注某一区段。展开注数较多导致基本投注金额显著高于单注方案，取舍核心在于用更高投入换取更宽的号码覆盖面，而非提升单注命中概率。"
+        },
+        "risk": {
+          "evidence_ids": [
+            "uncertainty",
+            "single_selection",
+            "compound_budget",
+            "history_window"
+          ],
+          "text": "每期开奖相互独立，历史频率与综合评分均不构成中奖概率的保证，任何组合在下一期被抽中的可能性不受过往出现次数影响。正式单注综合分虽在候选中排名第一，但该分数仅反映算法对历史特征的加权匹配程度，并非对结果的预判能力。复式方案展开注数较多，对应投入金额显著高于单注，覆盖范围扩大的同时资金消耗也成倍增加，需在参与前充分认知这一取舍关系。"
+        },
+        "next_focus": {
+          "evidence_ids": [
+            "candidate_comparison",
+            "compound_front_6",
+            "compound_structure",
+            "previous_review",
+            "history_window",
+            "single_identity",
+            "compound_identity"
+          ],
+          "text": "本期尚无可用的上期AI复盘记录，下一期关注点需从零建立参照。候选比较中，排名靠前的若干候选与正式单注在前区存在多个共享号码，这种重叠程度反映了算法评分对特定号码的偏好集中方向，可作为后续评审时判断候选间差异度的参考。复式前区中个别号码当前遗漏值明显高于其余号码，遗漏指标在评审中用于衡量号码近期出现的间隔，但遗漏本身不构成下期出现的依据，需结合出现频率综合审视。复式前区奇偶各半、和值与跨度的结构特征，在下一期评审中可作为结构贴合度评分的对照基准，观察新候选是否延续或偏离当前结构取向。由于缺乏历史复盘，下一期应重点积累事前AI理由记录，以便后续进行理由核验与取舍回溯。"
+        }
+      },
+      "model_evidence_ids": {
+        "overview": [
+          "single_selection",
+          "candidate_comparison",
+          "compound_budget",
+          "history_window"
+        ],
+        "single_reason": [
+          "single_selection",
+          "single_structure",
+          "single_front_11",
+          "single_back_9"
+        ],
+        "compound_reason": [
+          "compound_front_6",
+          "compound_structure",
+          "compound_budget"
+        ],
+        "risk": [
+          "uncertainty",
+          "single_selection",
+          "compound_budget"
+        ],
+        "next_focus": [
+          "candidate_comparison",
+          "compound_front_6",
+          "compound_structure",
+          "previous_review"
+        ]
+      },
+      "evidence_policy": "model-plus-canonical-v1",
+      "kind": "analysis",
+      "issue": "27002",
+      "identity": {
+        "target_issue": "27002",
+        "single": {
+          "front": [
+            2,
+            11,
+            17,
+            25,
+            32
+          ],
+          "back": [
+            9,
+            12
+          ]
+        },
+        "compound": {
+          "format": "8+4",
+          "front": [
+            1,
+            2,
+            6,
+            11,
+            17,
+            18,
+            25,
+            32
+          ],
+          "back": [
+            4,
+            6,
+            9,
+            12
+          ]
+        }
+      },
+      "history_cutoff": "27001",
+      "evidence": {
+        "history_window": "样本50期，截止27001期，目标27002期。",
+        "selection_role": "号码由现有算法构造并已冻结；本次AI负责综合分析、候选评审和解释，不重新选号，不把候选的随机构造冒称为AI选号。",
+        "uncertainty": "每期开奖相互独立；历史频率和评分不是中奖概率；不保证任何组合中奖。",
+        "single_identity": "已冻结正式单注：前区[2, 11, 17, 25, 32]，后区[9, 12]。",
+        "compound_identity": "已冻结复式：前区[1, 2, 6, 11, 17, 18, 25, 32]，后区[4, 6, 9, 12]。",
+        "single_front_2": "前区 02：近50期出现12次，当前遗漏1期。",
+        "single_front_11": "前区 11：近50期出现8次，当前遗漏5期。",
+        "single_front_17": "前区 17：近50期出现12次，当前遗漏4期。",
+        "single_front_25": "前区 25：近50期出现11次，当前遗漏5期。",
+        "single_front_32": "前区 32：近50期出现10次，当前遗漏1期。",
+        "single_back_9": "后区 09：近50期出现13次，当前遗漏1期。",
+        "single_back_12": "后区 12：近50期出现12次，当前遗漏4期。",
+        "single_structure": "前区奇数3个、偶数2个，和值87，跨度30。",
+        "compound_front_1": "前区 01：近50期出现12次，当前遗漏2期。",
+        "compound_front_2": "前区 02：近50期出现12次，当前遗漏1期。",
+        "compound_front_6": "前区 06：近50期出现9次，当前遗漏10期。",
+        "compound_front_11": "前区 11：近50期出现8次，当前遗漏5期。",
+        "compound_front_17": "前区 17：近50期出现12次，当前遗漏4期。",
+        "compound_front_18": "前区 18：近50期出现9次，当前遗漏2期。",
+        "compound_front_25": "前区 25：近50期出现11次，当前遗漏5期。",
+        "compound_front_32": "前区 32：近50期出现10次，当前遗漏1期。",
+        "compound_back_4": "后区 04：近50期出现11次，当前遗漏3期。",
+        "compound_back_6": "后区 06：近50期出现12次，当前遗漏2期。",
+        "compound_back_9": "后区 09：近50期出现13次，当前遗漏1期。",
+        "compound_back_12": "后区 12：近50期出现12次，当前遗漏4期。",
+        "compound_structure": "前区奇数4个、偶数4个，和值112，跨度31。",
+        "single_selection": "正式单注综合分47.0，候选排名1；策略基础60.0、历史表现50.0、近期表现20.0、结构贴合50.0。分数不是概率。",
+        "candidate_comparison": "候选1：前区[1, 2, 17, 25, 32]、后区[9, 12]，综合分41.55，排名4；候选2：前区[6, 7, 14, 20, 22]、后区[3, 12]，综合分38.76，排名6；候选3：前区[2, 11, 22, 25, 32]、后区[7, 9]，综合分40.85，排名5；候选4：前区[1, 2, 17, 18, 25]、后区[9, 12]，综合分43.51，排名3；候选5：前区[10, 11, 23, 25, 33]、后区[8, 12]，综合分47.0，排名1；候选6：前区[2, 11, 17, 25, 32]、后区[9, 12]，综合分47.0，排名1",
+        "compound_budget": "复式8+4，展开336注，基本投注672元，全部追加合计1008元。",
+        "previous_review": "尚无可用的上期AI复盘；不编造历史AI建议。"
+      },
+      "previous_review": null,
+      "created_before_draw": true,
+      "historical_data_hash": "c06f7730d83153ad5ef2c977749017f245415fdb4c33987f35f28e0e469e7296"
     }
   }
 }

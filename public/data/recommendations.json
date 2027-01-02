@@ -1,26 +1,29 @@
 [
   {
-    "date": "2026-12-28",
-    "target_issue": "26150",
+    "date": "2027-01-02",
+    "target_issue": "27002",
     "strategy": "A-均衡统计型",
     "idx": 0,
     "front": [
       1,
       2,
-      11,
       17,
-      25
+      25,
+      32
     ],
     "back": [
       9,
       12
     ],
     "score": null,
-    "final_score": 41.08,
+    "reason": null,
+    "is_primary": false,
+    "source": "reports/recommendations.json",
+    "final_score": 41.55,
     "final_breakdown": {
       "base": 64.0,
-      "history": 14.54,
-      "recent": 17.14,
+      "history": 14.77,
+      "recent": 20.0,
       "structure": 50.0,
       "risk": 0.0,
       "weights": {
@@ -31,112 +34,34 @@
       },
       "degraded": false,
       "stage": "stable",
-      "effective_sample": 57
+      "effective_sample": 58
     },
-    "final_rank": 4,
-    "is_primary": false,
-    "reason": null,
-    "source": "reports/recommendations.json"
+    "final_rank": 4
   },
   {
-    "date": "2026-12-28",
-    "target_issue": "26150",
+    "date": "2027-01-02",
+    "target_issue": "27002",
     "strategy": "B-冷热组合型",
     "idx": 0,
     "front": [
       6,
       7,
-      9,
       14,
+      20,
       22
     ],
     "back": [
       3,
-      8
+      12
     ],
     "score": null,
-    "final_score": 38.32,
+    "reason": null,
+    "is_primary": false,
+    "source": "reports/recommendations.json",
+    "final_score": 38.76,
     "final_breakdown": {
       "base": 60.0,
-      "history": 13.03,
-      "recent": 11.43,
-      "structure": 50.0,
-      "risk": 0.0,
-      "weights": {
-        "base": 0.4,
-        "history": 0.2,
-        "recent": 0.15,
-        "structure": 0.2
-      },
-      "degraded": false,
-      "stage": "stable",
-      "effective_sample": 57
-    },
-    "final_rank": 6,
-    "is_primary": false,
-    "reason": null,
-    "source": "reports/recommendations.json"
-  },
-  {
-    "date": "2026-12-28",
-    "target_issue": "26150",
-    "strategy": "C-AI智能型",
-    "idx": 0,
-    "front": [
-      2,
-      11,
-      18,
-      22,
-      25
-    ],
-    "back": [
-      7,
-      9
-    ],
-    "score": null,
-    "final_score": 40.34,
-    "final_breakdown": {
-      "base": 60.0,
-      "history": 18.86,
-      "recent": 17.14,
-      "structure": 50.0,
-      "risk": 0.0,
-      "weights": {
-        "base": 0.4,
-        "history": 0.2,
-        "recent": 0.15,
-        "structure": 0.2
-      },
-      "degraded": false,
-      "stage": "stable",
-      "effective_sample": 57
-    },
-    "final_rank": 5,
-    "is_primary": false,
-    "reason": null,
-    "source": "reports/recommendations.json"
-  },
-  {
-    "date": "2026-12-28",
-    "target_issue": "26150",
-    "strategy": "D-综合评分型",
-    "idx": 0,
-    "front": [
-      6,
-      12,
-      14,
-      19,
-      27
-    ],
-    "back": [
-      8,
-      11
-    ],
-    "score": 36.23,
-    "final_score": 42.61,
-    "final_breakdown": {
-      "base": 68.0,
-      "history": 16.33,
+      "history": 13.06,
       "recent": 14.29,
       "structure": 50.0,
       "risk": 0.0,
@@ -148,30 +73,108 @@
       },
       "degraded": false,
       "stage": "stable",
-      "effective_sample": 57
+      "effective_sample": 58
     },
-    "final_rank": 3,
-    "is_primary": false,
-    "reason": "和值/跨度贴合历史高频区间",
-    "source": "reports/recommendations.json"
+    "final_rank": 6
   },
   {
-    "date": "2026-12-28",
-    "target_issue": "26150",
-    "strategy": "E-走势AI型",
+    "date": "2027-01-02",
+    "target_issue": "27002",
+    "strategy": "C-AI智能型",
     "idx": 0,
     "front": [
-      3,
-      10,
-      17,
-      23,
-      29
+      2,
+      11,
+      22,
+      25,
+      32
     ],
     "back": [
-      6,
+      7,
       9
     ],
     "score": null,
+    "reason": null,
+    "is_primary": false,
+    "source": "reports/recommendations.json",
+    "final_score": 40.85,
+    "final_breakdown": {
+      "base": 60.0,
+      "history": 19.23,
+      "recent": 20.0,
+      "structure": 50.0,
+      "risk": 0.0,
+      "weights": {
+        "base": 0.4,
+        "history": 0.2,
+        "recent": 0.15,
+        "structure": 0.2
+      },
+      "degraded": false,
+      "stage": "stable",
+      "effective_sample": 58
+    },
+    "final_rank": 5
+  },
+  {
+    "date": "2027-01-02",
+    "target_issue": "27002",
+    "strategy": "D-综合评分型",
+    "idx": 0,
+    "front": [
+      1,
+      2,
+      17,
+      18,
+      25
+    ],
+    "back": [
+      9,
+      12
+    ],
+    "score": 36.44,
+    "reason": null,
+    "is_primary": false,
+    "source": "reports/recommendations.json",
+    "final_score": 43.51,
+    "final_breakdown": {
+      "base": 68.0,
+      "history": 16.54,
+      "recent": 20.0,
+      "structure": 50.0,
+      "risk": 0.0,
+      "weights": {
+        "base": 0.4,
+        "history": 0.2,
+        "recent": 0.15,
+        "structure": 0.2
+      },
+      "degraded": false,
+      "stage": "stable",
+      "effective_sample": 58
+    },
+    "final_rank": 3
+  },
+  {
+    "date": "2027-01-02",
+    "target_issue": "27002",
+    "strategy": "E-走势AI型",
+    "idx": 0,
+    "front": [
+      10,
+      11,
+      23,
+      25,
+      33
+    ],
+    "back": [
+      8,
+      12
+    ],
+    "score": null,
+    "reason": null,
+    "is_primary": false,
+    "source": "reports/recommendations.json",
     "final_score": 47.0,
     "final_breakdown": {
       "base": 60.0,
@@ -187,30 +190,30 @@
       },
       "degraded": false,
       "stage": "stable",
-      "effective_sample": 57
+      "effective_sample": 58
     },
-    "final_rank": 1,
-    "is_primary": false,
-    "reason": null,
-    "source": "reports/recommendations.json"
+    "final_rank": 1
   },
   {
-    "date": "2026-12-28",
-    "target_issue": "26150",
+    "date": "2027-01-02",
+    "target_issue": "27002",
     "strategy": "F-综合AI型",
     "idx": 0,
     "front": [
       2,
-      6,
       11,
       17,
-      25
+      25,
+      32
     ],
     "back": [
-      8,
-      9
+      9,
+      12
     ],
     "score": null,
+    "reason": "依据最近十期已开奖表现，前后区分别给各路候选加权，AI 合成意见占一份平均权重。下列记录可核对每个号码的候选来源与历史表现，未在其他候选中出现的号码单独标明。",
+    "is_primary": true,
+    "source": "reports/recommendations.json",
     "final_score": 47.0,
     "final_breakdown": {
       "base": 60.0,
@@ -226,40 +229,41 @@
       },
       "degraded": false,
       "stage": "stable",
-      "effective_sample": 57
+      "effective_sample": 58
     },
     "final_rank": 1,
-    "is_primary": true,
-    "reason": "依据最近十期已开奖表现，前后区分别给各路候选加权，AI 合成意见占一份平均权重。下列记录可核对每个号码的候选来源与历史表现，未在其他候选中出现的号码单独标明。",
     "explanation": {
       "explanation_version": "1.1",
       "strategy_type": "ai_synthesis",
       "strategy": "F-综合AI型",
-      "target_issue": "26150",
+      "target_issue": "27002",
       "summary": "依据最近十期已开奖表现，前后区分别给各路候选加权，AI 合成意见占一份平均权重。下列记录可核对每个号码的候选来源与历史表现，未在其他候选中出现的号码单独标明。",
       "factors": [
         {
           "type": "support",
           "label": "前区同期候选",
-          "detail": "02（A、C）；06（B、D）；11（A、C）；17（A、E）；25（A、C）",
+          "detail": "02（A、C、D）；11（C、E）；17（A、D）；25（A、C、D、E）；32（A、C）",
           "evidence": {
             "2": [
               "A",
-              "C"
-            ],
-            "6": [
-              "B",
+              "C",
               "D"
             ],
             "11": [
-              "A",
-              "C"
+              "C",
+              "E"
             ],
             "17": [
               "A",
-              "E"
+              "D"
             ],
             "25": [
+              "A",
+              "C",
+              "D",
+              "E"
+            ],
+            "32": [
               "A",
               "C"
             ]
@@ -268,32 +272,27 @@
         {
           "type": "frequency",
           "label": "前区近50期频次与当前遗漏",
-          "detail": "02 出现12次，当前遗漏2期，近期见于26141、26146、26147期；06 出现10次，当前遗漏8期，近期见于26137、26138、26141期；11 出现10次，当前遗漏3期，近期见于26133、26144、26146期；17 出现12次，当前遗漏2期，近期见于26139、26145、26147期；25 出现11次，当前遗漏3期，近期见于26143、26145、26146期",
+          "detail": "02 出现12次，当前遗漏1期，近期见于26146、26147、26150期；11 出现8次，当前遗漏5期，近期见于26133、26144、26146期；17 出现12次，当前遗漏4期，近期见于26139、26145、26147期；25 出现11次，当前遗漏5期，近期见于26143、26145、26146期；32 出现10次，当前遗漏1期，近期见于26139、26147、26150期",
           "evidence": {
             "freq": {
               "2": 12,
-              "6": 10,
-              "11": 10,
+              "11": 8,
               "17": 12,
-              "25": 11
+              "25": 11,
+              "32": 10
             },
             "omit": {
-              "2": 2,
-              "6": 8,
-              "11": 3,
-              "17": 2,
-              "25": 3
+              "2": 1,
+              "11": 5,
+              "17": 4,
+              "25": 5,
+              "32": 1
             },
             "trail": {
               "2": [
-                "26141",
                 "26146",
-                "26147"
-              ],
-              "6": [
-                "26137",
-                "26138",
-                "26141"
+                "26147",
+                "26150"
               ],
               "11": [
                 "26133",
@@ -309,6 +308,11 @@
                 "26143",
                 "26145",
                 "26146"
+              ],
+              "32": [
+                "26139",
+                "26147",
+                "26150"
               ]
             }
           }
@@ -316,15 +320,17 @@
         {
           "type": "support",
           "label": "后区同期候选",
-          "detail": "08（B、D）；09（A、C、E）",
+          "detail": "09（A、C、D）；12（A、B、D、E）",
           "evidence": {
-            "8": [
-              "B",
-              "D"
-            ],
             "9": [
               "A",
               "C",
+              "D"
+            ],
+            "12": [
+              "A",
+              "B",
+              "D",
               "E"
             ]
           }
@@ -332,26 +338,26 @@
         {
           "type": "frequency",
           "label": "后区近50期频次与当前遗漏",
-          "detail": "08 出现8次，当前遗漏8期，近期见于26136、26138、26141期；09 出现13次，当前遗漏1期，近期见于26134、26142、26148期",
+          "detail": "09 出现13次，当前遗漏1期，近期见于26142、26148、26150期；12 出现12次，当前遗漏4期，近期见于26144、26146、26147期",
           "evidence": {
             "freq": {
-              "8": 8,
-              "9": 13
+              "9": 13,
+              "12": 12
             },
             "omit": {
-              "8": 8,
-              "9": 1
+              "9": 1,
+              "12": 4
             },
             "trail": {
-              "8": [
-                "26136",
-                "26138",
-                "26141"
-              ],
               "9": [
-                "26134",
                 "26142",
-                "26148"
+                "26148",
+                "26150"
+              ],
+              "12": [
+                "26144",
+                "26146",
+                "26147"
               ]
             }
           }
@@ -365,8 +371,7 @@
       ],
       "reason_status": "ok",
       "disclaimer": "本解释仅描述内部算法如何构造候选组合，不代表任何号码会中奖，亦不构成预测。",
-      "explanation_hash": "3263c01d13e66b84"
-    },
-    "source": "reports/recommendations.json"
+      "explanation_hash": "97af955588269cb7"
+    }
   }
 ]

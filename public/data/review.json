@@ -1,70 +1,195 @@
 {
-  "updated_at": "2026-12-28 14:03:12",
+  "updated_at": "2027-01-02 17:11:17",
   "empty": false,
-  "issue": "26149",
+  "issue": "26150",
   "snapshot_status": "ok",
   "authoritative": true,
-  "snapshot_hash": "c9c160afc61235fdeb5650b754b2712e487c0bc0b8647d45c88a7aa3c9ad363e",
+  "snapshot_hash": "0c68b2c2e5f5f21bd05f9a823fbeb0d5bbdccbfa5c2ac17cca559f98adaacddd",
   "recommendation": {
     "strategy": "F-综合AI型",
     "front": [
+      2,
       6,
       11,
-      22,
-      26,
-      29
+      17,
+      25
     ],
     "back": [
-      7,
+      8,
       9
     ],
-    "score_total": 46.57,
+    "score_total": 47.0,
     "model_version": null
   },
-  "reason": "本期推荐理由暂未生成（缺少可追溯的统计依据）。",
+  "reason": "依据最近十期已开奖表现，前后区分别给各路候选加权，AI 合成意见占一份平均权重。下列记录可核对每个号码的候选来源与历史表现，未在其他候选中出现的号码单独标明。",
   "explanation": {
     "explanation_version": "1.1",
-    "strategy_type": "unknown",
+    "strategy_type": "ai_synthesis",
     "strategy": "F-综合AI型",
-    "target_issue": "26149",
-    "summary": "本期推荐理由暂未生成（缺少可追溯的统计依据）。",
-    "factors": [],
-    "generated_from": [],
-    "reason_status": "unavailable",
-    "disclaimer": "本解释仅描述内部算法如何构造候选组合，不代表任何号码会中奖，亦不构成预测。"
+    "target_issue": "26150",
+    "summary": "依据最近十期已开奖表现，前后区分别给各路候选加权，AI 合成意见占一份平均权重。下列记录可核对每个号码的候选来源与历史表现，未在其他候选中出现的号码单独标明。",
+    "factors": [
+      {
+        "type": "support",
+        "label": "前区同期候选",
+        "detail": "02（A、C）；06（B、D）；11（A、C）；17（A、E）；25（A、C）",
+        "evidence": {
+          "2": [
+            "A",
+            "C"
+          ],
+          "6": [
+            "B",
+            "D"
+          ],
+          "11": [
+            "A",
+            "C"
+          ],
+          "17": [
+            "A",
+            "E"
+          ],
+          "25": [
+            "A",
+            "C"
+          ]
+        }
+      },
+      {
+        "type": "frequency",
+        "label": "前区近50期频次与当前遗漏",
+        "detail": "02 出现12次，当前遗漏2期，近期见于26141、26146、26147期；06 出现10次，当前遗漏8期，近期见于26137、26138、26141期；11 出现10次，当前遗漏3期，近期见于26133、26144、26146期；17 出现12次，当前遗漏2期，近期见于26139、26145、26147期；25 出现11次，当前遗漏3期，近期见于26143、26145、26146期",
+        "evidence": {
+          "freq": {
+            "2": 12,
+            "6": 10,
+            "11": 10,
+            "17": 12,
+            "25": 11
+          },
+          "omit": {
+            "2": 2,
+            "6": 8,
+            "11": 3,
+            "17": 2,
+            "25": 3
+          },
+          "trail": {
+            "2": [
+              "26141",
+              "26146",
+              "26147"
+            ],
+            "6": [
+              "26137",
+              "26138",
+              "26141"
+            ],
+            "11": [
+              "26133",
+              "26144",
+              "26146"
+            ],
+            "17": [
+              "26139",
+              "26145",
+              "26147"
+            ],
+            "25": [
+              "26143",
+              "26145",
+              "26146"
+            ]
+          }
+        }
+      },
+      {
+        "type": "support",
+        "label": "后区同期候选",
+        "detail": "08（B、D）；09（A、C、E）",
+        "evidence": {
+          "8": [
+            "B",
+            "D"
+          ],
+          "9": [
+            "A",
+            "C",
+            "E"
+          ]
+        }
+      },
+      {
+        "type": "frequency",
+        "label": "后区近50期频次与当前遗漏",
+        "detail": "08 出现8次，当前遗漏8期，近期见于26136、26138、26141期；09 出现13次，当前遗漏1期，近期见于26134、26142、26148期",
+        "evidence": {
+          "freq": {
+            "8": 8,
+            "9": 13
+          },
+          "omit": {
+            "8": 8,
+            "9": 1
+          },
+          "trail": {
+            "8": [
+              "26136",
+              "26138",
+              "26141"
+            ],
+            "9": [
+              "26134",
+              "26142",
+              "26148"
+            ]
+          }
+        }
+      }
+    ],
+    "generated_from": [
+      "dlt_history.json",
+      "window=50",
+      "strategy_type=ai_synthesis",
+      "recommendations.json"
+    ],
+    "reason_status": "ok",
+    "disclaimer": "本解释仅描述内部算法如何构造候选组合，不代表任何号码会中奖，亦不构成预测。",
+    "explanation_hash": "3263c01d13e66b84"
   },
   "actual_result": {
     "front": [
-      1,
-      15,
-      18,
+      2,
+      5,
       23,
-      33
+      32,
+      35
     ],
     "back": [
-      6,
-      7
+      8,
+      9
     ]
   },
   "hit_count": {
-    "front": 0,
-    "back": 1,
-    "total": 1,
-    "level": 1
+    "front": 1,
+    "back": 2,
+    "total": 3,
+    "level": 2
   },
   "prize": {
-    "tier": null,
-    "amount": 0
+    "tier": "九等奖",
+    "amount": 5
   },
   "analysis": {
-    "sum_diff": 4,
+    "sum_diff": 36,
     "factor_review": {}
   },
   "next_adjustment": [
     {
-      "type": "keep",
-      "text": "维持和值区间",
-      "reason": "上期和值贴合历史高频区间"
+      "type": "reduce",
+      "text": "收缩和值区间",
+      "reason": "上期和值偏差较大（差 36）"
     }
   ],
   "disclaimer": "复盘读取当期已发布不可变快照，仅为娱乐回顾，不代表预测中奖"
