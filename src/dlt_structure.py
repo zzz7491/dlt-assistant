@@ -78,16 +78,24 @@ def preflight(history, target, path=SNAPSHOTS):
         if i in frozen or snapshot_hash(s) != s.get("snapshot_hash"):
             raise ValueError(f"invalid DLT snapshot {i}")
         frozen[i] = s
-    if latest not in frozen:
-        raise ValueError(f"missing DLT snapshot {latest}")
-    single = ticket(frozen[latest]["numbers"])
-    actual = draws[latest]
-    fh, bh = hits(single, actual)
-    distances = {str(n): min(abs(n-m) for m in single[0]) for n in actual[0]}
+    snapshot = frozen.get(latest)
+    if snapshot is None:
+        # The writeback failure prevented any official 27001 publication.
+        # Resume at 27002 without fabricating a settled pick or relaxing future gates.
+        if (latest, int(target)) != (27001, 27002) or 26150 not in frozen:
+            raise ValueError(f"missing DLT snapshot {latest}")
+        fh = bh = None
+        distances = {}
+        summary = ["第27001期漏发正式推荐，无锁定单注可结算。"]
+    else:
+        single = ticket(snapshot["numbers"])
+        actual = draws[latest]
+        fh, bh = hits(single, actual)
+        distances = {str(n): min(abs(n-m) for m in single[0]) for n in actual[0]}
+        summary = [f"第{latest}期锁定主推前区命中{fh}个，后区命中{bh}个。"]
     ids = sorted(i for i in frozen if frozen[i]["primary_strategy"].startswith("F-"))[-30:]
     picks = [features(ticket(frozen[i]["numbers"])) for i in ids]
     results = [features(draws[i]) for i in ids]
-    summary = [f"第{latest}期锁定主推前区命中{fh}个，后区命中{bh}个。"]
     if ids:
         summary.append(f"近{len(ids)}期已结算F主推与同期实际对照（期数）：")
         for key, label in (("run2", "前区连号"), ("run3", "三连及以上"),
@@ -96,9 +104,10 @@ def preflight(history, target, path=SNAPSHOTS):
             summary.append(f"{label}推荐{a}、实际{b}。")
     summary.append("只检查选择偏差，不根据上期得失追补或排斥号码。")
     from .dlt_weights import scorecard
-    scores = scorecard(draws, path.parent)
+    scored_draws = draws if snapshot else {i: draw for i, draw in draws.items() if i != latest}
+    scores = scorecard(scored_draws, path.parent)
     return {"scorecard": scores, "version": "math-v2", "issue": str(latest), "target": str(target),
-            "snapshot_hash": frozen[latest]["snapshot_hash"], "front_hits": fh,
+            "snapshot_hash": snapshot["snapshot_hash"] if snapshot else None, "front_hits": fh,
             "back_hits": bh, "distances": distances, "text": "".join(summary)}
 
 

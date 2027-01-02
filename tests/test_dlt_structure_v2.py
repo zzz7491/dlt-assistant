@@ -64,6 +64,29 @@ class TestStructure(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     ds.preflight(h, "26149", path)
 
+    def test_resume_after_missed_27001_publication(self):
+        history = [
+            dict(issue="26150", date="2026-12-30", front=[2, 5, 23, 32, 35], back=[8, 9]),
+            dict(issue="27001", date="2027-01-02", front=[5, 15, 16, 33, 34], back=[8, 10]),
+        ]
+        snap = dict(issue="26150", numbers=PICK, primary_strategy="F-AI")
+        snap["snapshot_hash"] = snapshot_hash(snap)
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            path = folder / "snapshots.json"
+            path.write_text(json.dumps(dict(items=[snap])))
+            with ds.reviewed(history, "27002", folder, path) as review:
+                self.assertIsNone(review["snapshot_hash"])
+                self.assertIsNone(review["front_hits"])
+                self.assertIsNone(review["back_hits"])
+                self.assertIn("漏发", review["text"])
+            self.assertEqual(json.loads(path.read_text())["items"], [snap])
+            self.assertFalse((folder / "27001.json").exists())
+
+            history.append(dict(DRAW, issue="27002", date="2027-01-04"))
+            with self.assertRaisesRegex(ValueError, "missing DLT snapshot 27002"):
+                ds.preflight(history, "27003", path)
+
     def test_prompt(self):
         for game in ("dlt", "ssq"):
             sink = []

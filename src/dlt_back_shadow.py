@@ -46,5 +46,7 @@ def observe(history, target, folder):
                 hits = [len(set(pair).intersection(rows[-1][1])) for pair in pairs]
                 settled[mode] = {"hits": sum(hits)/len(hits),
                                  "both": hits.count(2)/len(hits)}
+    pairs = {mode: [list(pair) for pair in choices]
+             for mode, choices in predict(rows).items()}
     return dict(version=1, cutoff=last, target=str(target), settled=settled,
-                pairs=predict(rows), created_at=datetime.now(timezone.utc).isoformat())
+                pairs=pairs, created_at=datetime.now(timezone.utc).isoformat())
