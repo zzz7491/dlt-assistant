@@ -19,6 +19,8 @@ on:
       - public/ai-cycle.js
       - scripts/official_details.py
       - src/scraper.py
+      - src/dlt_back_shadow.py
+      - src/dlt_structure.py
   schedule:
     # 每日北京时间 10:00 运行（兜底）
     # GitHub Actions 的 cron 使用 UTC，北京时间 = UTC+8，故 02:00 UTC = 10:00 CST
